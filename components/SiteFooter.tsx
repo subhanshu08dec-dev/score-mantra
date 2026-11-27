@@ -5,12 +5,14 @@ import { Logo, navLinks } from "./SiteHeader";
 const columns = [
   { title: "Study", links: navLinks },
   {
-    title: "Classes",
+    title: "Classes & Exams",
     links: [
-      { href: "/class/class-9", label: "Class 9" },
       { href: "/class/class-10", label: "Class 10" },
-      { href: "/class/class-11", label: "Class 11" },
       { href: "/class/class-12", label: "Class 12" },
+      { href: "/exams/jee", label: "JEE · Soon" },
+      { href: "/exams/neet", label: "NEET · Soon" },
+      { href: "/exams/cuet", label: "CUET · Soon" },
+      { href: "/exams/ssc", label: "SSC · Soon" },
     ],
   },
   {

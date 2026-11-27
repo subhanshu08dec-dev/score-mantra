@@ -18,6 +18,7 @@ import {
   ClassCard,
   Divider,
   Eyebrow,
+  ExamCard,
   FeatureCard,
   IconTile,
   Pill,
@@ -49,7 +50,7 @@ export default function DesignSystemPage() {
       {/* 1. Hero sample */}
       <section className="pb-16 pt-14 sm:pb-24 sm:pt-20">
         <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
-          <Badge dot>Design system preview · Phase 3</Badge>
+          <Badge dot>By Disaster Classes</Badge>
           <h1 className="mt-8 text-5xl font-extrabold tracking-tight sm:text-7xl">
             SCORE <span className="text-brand">MANTRA</span>
           </h1>
@@ -62,6 +63,10 @@ export default function DesignSystemPage() {
             <Button href="#classes" icon={BookOpen}>Explore E-Books</Button>
             <Button href="#cards" variant="secondary" iconRight={Eye}>Free Previews</Button>
           </div>
+          <p className="mt-10 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.35em] text-muted">
+            Learn <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Prepare{" "}
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Crack
+          </p>
         </div>
       </section>
 
@@ -70,10 +75,18 @@ export default function DesignSystemPage() {
         <div className="mx-auto max-w-3xl px-5">
           <Eyebrow icon={GraduationCap}>Choose your class</Eyebrow>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5">
-            <ClassCard href="#" numeral="IX" title="Class 9" meta="5+ subjects" tone="blue" />
-            <ClassCard href="#" numeral="X" title="Class 10" meta="5+ subjects" tone="purple" />
-            <ClassCard href="#" numeral="XI" title="Class 11" meta="8+ subjects" tone="orange" />
-            <ClassCard href="#" numeral="XII" title="Class 12" meta="8+ subjects" tone="green" />
+            <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="E-books & sample papers" tone="purple" />
+            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="E-books & sample papers" tone="green" />
+          </div>
+
+          <div className="mt-14">
+            <Eyebrow icon={Star}>Competitive exams</Eyebrow>
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <ExamCard href="/exams/jee" short="JEE" title="JEE" meta="Main & Advanced" tone="orange" />
+              <ExamCard href="/exams/neet" short="NEET" title="NEET" meta="Medical entrance" tone="pink" />
+              <ExamCard href="/exams/cuet" short="CUET" title="CUET" meta="University entrance" tone="blue" />
+              <ExamCard href="/exams/ssc" short="SSC" title="SSC" meta="CGL, CHSL & more" tone="yellow" />
+            </div>
           </div>
         </div>
       </section>
@@ -85,7 +98,7 @@ export default function DesignSystemPage() {
             stats={[
               { value: "50+", label: "E-books" },
               { value: "10K+", label: "Students" },
-              { value: "9", label: "Subjects" },
+              { value: "2", label: "Classes" },
               { value: "2026-27", label: "Latest syllabus" },
             ]}
           />

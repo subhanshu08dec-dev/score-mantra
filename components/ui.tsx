@@ -86,9 +86,20 @@ export function SectionHeading({
 }) {
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+      <SlashAccent />
       <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
       {subtitle && <p className="mt-3 text-lg leading-relaxed text-muted">{subtitle}</p>}
     </div>
+  );
+}
+
+/** Angled yellow stroke taken from the Score Mantra logo. */
+export function SlashAccent({ className = "" }: { className?: string }) {
+  return (
+    <span aria-hidden="true" className={`mb-4 inline-flex gap-1.5 ${className}`}>
+      <span className="h-1.5 w-8 -skew-x-[35deg] rounded-sm bg-brand" />
+      <span className="h-1.5 w-3 -skew-x-[35deg] rounded-sm bg-brand/40" />
+    </span>
   );
 }
 
@@ -152,7 +163,11 @@ export function IconTile({
   tone?: Tone;
   size?: "md" | "lg";
 }) {
-  const s = size === "lg" ? "h-16 w-16 text-xl" : "h-12 w-12 text-base";
+  const long = (label?.length ?? 0) > 3;
+  const s =
+    size === "lg"
+      ? `h-16 w-16 ${long ? "text-base" : "text-xl"}`
+      : `h-12 w-12 ${long ? "text-xs" : "text-base"}`;
   return (
     <span
       className={`inline-flex ${s} items-center justify-center rounded-xl bg-gradient-to-br ${tones[tone].tile} font-extrabold text-white shadow-lg shadow-black/30`}
@@ -249,5 +264,33 @@ export function StatGrid({ stats }: { stats: { value: string; label: string }[] 
         </div>
       ))}
     </div>
+  );
+}
+
+export function ExamCard({
+  href,
+  short,
+  title,
+  meta,
+  tone,
+}: {
+  href: string;
+  short: string;
+  title: string;
+  meta: string;
+  tone: Tone;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group relative flex flex-col rounded-card border bg-gradient-to-b p-5 opacity-80 transition duration-300 hover:-translate-y-1 hover:opacity-100 ${tones[tone].card}`}
+    >
+      <span className="absolute right-3 top-3 rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand">
+        Coming soon
+      </span>
+      <IconTile label={short} tone={tone} />
+      <h3 className="mt-4 text-lg font-bold">{title}</h3>
+      <p className="mt-0.5 text-xs text-muted">{meta}</p>
+    </Link>
   );
 }
