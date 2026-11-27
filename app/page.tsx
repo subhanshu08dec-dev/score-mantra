@@ -14,6 +14,7 @@ import {
 } from "@/components/icons";
 import {
   Badge,
+  BookCover,
   Button,
   ClassCard,
   Divider,
@@ -21,6 +22,7 @@ import {
   ExamCard,
   FeatureCard,
   IconTile,
+  Marquee,
   Pill,
   Section,
   SectionHeading,
@@ -48,11 +50,23 @@ export default function DesignSystemPage() {
   return (
     <>
       {/* 1. Hero sample */}
-      <section className="pb-16 pt-14 sm:pb-24 sm:pt-20">
+      <section className="relative isolate overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-20">
+        {/* slow moving glow */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <div className="aurora left-1/2 top-0 h-72 w-72 -translate-x-1/2 bg-brand/20 sm:h-96 sm:w-96" />
+          <div
+            className="aurora left-[10%] top-24 h-64 w-64 bg-purple-600/25"
+            style={{ animationDelay: "-8s", animationDuration: "28s" }}
+          />
+          <div
+            className="aurora right-[5%] top-10 h-56 w-56 bg-blue-600/20"
+            style={{ animationDelay: "-14s", animationDuration: "32s" }}
+          />
+        </div>
         <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
           <Badge dot>By Disaster Classes</Badge>
           <h1 className="mt-8 text-5xl font-extrabold tracking-tight sm:text-7xl">
-            SCORE <span className="text-brand">MANTRA</span>
+            SCORE <span className="text-shine">MANTRA</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
             Premium e-books &amp; sample papers.
@@ -67,8 +81,26 @@ export default function DesignSystemPage() {
             Learn <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Prepare{" "}
             <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Crack
           </p>
+
+          {/* floating e-books */}
+          <div className="mt-14 flex items-end justify-center gap-4 sm:gap-6">
+            <div className="float w-24 sm:w-32" style={{ ["--tilt" as string]: "-8deg", animationDelay: "-1s" }}>
+              <BookCover klass="Class 10" subject="Mathematics" tone="purple" />
+            </div>
+            <div className="float w-28 sm:w-40" style={{ animationDelay: "-3s" }}>
+              <BookCover klass="Class 12" subject="Physics" tone="green" />
+            </div>
+            <div className="float w-24 sm:w-32" style={{ ["--tilt" as string]: "8deg", animationDelay: "-5s" }}>
+              <BookCover klass="Class 10" subject="Science" tone="blue" />
+            </div>
+          </div>
         </div>
       </section>
+
+      <Marquee
+        items={["Mathematics", "Science", "Physics", "Chemistry", "Biology", "English", "Social Science", "Sample Papers"]}
+      />
+      <div className="h-16" />
 
       {/* 2. Class cards */}
       <section id="classes" className="pb-16">

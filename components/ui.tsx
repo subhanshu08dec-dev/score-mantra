@@ -216,7 +216,7 @@ export function ClassCard({
   return (
     <Link
       href={href}
-      className={`group flex flex-col rounded-card border bg-gradient-to-b p-5 transition duration-300 hover:-translate-y-1 sm:p-6 ${tones[tone].card}`}
+      className={`reveal group flex flex-col rounded-card border bg-gradient-to-b p-5 transition duration-300 hover:-translate-y-1 sm:p-6 ${tones[tone].card}`}
     >
       <IconTile label={numeral} tone={tone} size="lg" />
       <h3 className="mt-5 text-2xl font-bold">{title}</h3>
@@ -241,7 +241,7 @@ export function FeatureCard({
   tone?: Tone;
 }) {
   return (
-    <div className={`rounded-card border bg-gradient-to-b p-6 transition duration-300 sm:p-7 ${tones[tone].card}`}>
+    <div className={`reveal rounded-card border bg-gradient-to-b p-6 transition duration-300 sm:p-7 ${tones[tone].card}`}>
       <IconTile icon={icon} tone={tone} />
       <h3 className="mt-6 text-xl font-semibold sm:text-2xl">{title}</h3>
       <p className="mt-3 leading-relaxed text-muted">{children}</p>
@@ -283,7 +283,7 @@ export function ExamCard({
   return (
     <Link
       href={href}
-      className={`group relative flex flex-col rounded-card border bg-gradient-to-b p-5 opacity-80 transition duration-300 hover:-translate-y-1 hover:opacity-100 ${tones[tone].card}`}
+      className={`reveal group relative flex flex-col rounded-card border bg-gradient-to-b p-5 opacity-80 transition duration-300 hover:-translate-y-1 hover:opacity-100 ${tones[tone].card}`}
     >
       <span className="absolute right-3 top-3 rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand">
         Coming soon
@@ -292,5 +292,70 @@ export function ExamCard({
       <h3 className="mt-4 text-lg font-bold">{title}</h3>
       <p className="mt-0.5 text-xs text-muted">{meta}</p>
     </Link>
+  );
+}
+
+/* ---------- E-book cover (CSS-drawn, reused for real books later) ---------- */
+const coverTones: Record<Tone, string> = {
+  blue: "from-blue-500 via-blue-700 to-[#0b1229]",
+  purple: "from-fuchsia-500 via-purple-700 to-[#170a28]",
+  orange: "from-orange-400 via-red-600 to-[#1f0c07]",
+  green: "from-green-400 via-emerald-700 to-[#07180f]",
+  yellow: "from-yellow-300 via-amber-600 to-[#1a1406]",
+  pink: "from-pink-400 via-rose-600 to-[#1f0817]",
+};
+
+export function BookCover({
+  klass,
+  subject,
+  tone,
+  className = "",
+}: {
+  klass: string;
+  subject: string;
+  tone: Tone;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`relative aspect-[3/4] overflow-hidden rounded-r-lg rounded-l-sm bg-gradient-to-br shadow-[12px_18px_40px_-12px_rgb(0_0_0/0.8)] ring-1 ring-white/15 ${coverTones[tone]} ${className}`}
+    >
+      {/* spine */}
+      <span className="absolute inset-y-0 left-0 w-2.5 bg-black/30" />
+      <span className="absolute inset-y-0 left-2.5 w-px bg-white/25" />
+      {/* gloss */}
+      <span className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent" />
+      <div className="relative flex h-full flex-col justify-between p-3 pl-5">
+        <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/80">
+          Score <span className="text-brand">Mantra</span>
+        </span>
+        <div>
+          <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/70">{klass}</span>
+          <span className="block text-base font-extrabold leading-tight text-white">{subject}</span>
+          <span className="mt-2 block h-1 w-6 -skew-x-[35deg] bg-brand" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Endless scrolling strip ---------- */
+export function Marquee({ items }: { items: string[] }) {
+  const row = [...items, ...items];
+  return (
+    <div className="marquee relative overflow-hidden border-y border-line py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+      <div className="marquee-track flex w-max gap-10">
+        {row.map((item, i) => (
+          <span
+            key={i}
+            aria-hidden={i >= items.length}
+            className="flex items-center gap-10 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.25em] text-muted"
+          >
+            {item}
+            <span className="h-1.5 w-4 -skew-x-[35deg] bg-brand/70" />
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
