@@ -77,9 +77,10 @@ summary {
   33%      { transform: translate(8%, 6%) scale(1.15); }
   66%      { transform: translate(-4%, 10%) scale(0.95); }
 }
+/* Seamless loop: moving exactly one tile (200%) so there is no jump */
 @keyframes shine {
-  0%, 70% { background-position: 200% 0; }
-  100%    { background-position: -200% 0; }
+  from { background-position: 0% 50%; }
+  to   { background-position: 200% 50%; }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
@@ -103,12 +104,25 @@ summary {
 
 /* Yellow shine passing across text */
 .text-shine {
-  background: linear-gradient(110deg, var(--color-brand) 40%, #fff6cf 50%, var(--color-brand) 60%);
-  background-size: 250% 100%;
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand) 0%,
+    var(--color-brand) 30%,
+    #ffe27a 40%,
+    #fff8dc 50%,
+    #ffe27a 60%,
+    var(--color-brand) 70%,
+    var(--color-brand) 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shine 6s ease-in-out infinite;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgb(250 193 14 / 0.25));
+  animation: shine 5s linear infinite;
+  will-change: background-position;
 }
 
 .float {
