@@ -95,9 +95,9 @@ export function SectionHeading({
 }
 
 /** Angled yellow stroke taken from the Score Mantra logo. */
-export function SlashAccent({ className = "" }: { className?: string }) {
+export function SlashAccent({ className = "mb-4" }: { className?: string }) {
   return (
-    <span aria-hidden="true" className={`mb-4 inline-flex gap-1.5 ${className}`}>
+    <span aria-hidden="true" className={`inline-flex gap-1.5 ${className}`}>
       <span className="h-1.5 w-8 -skew-x-[35deg] rounded-sm bg-brand" />
       <span className="h-1.5 w-3 -skew-x-[35deg] rounded-sm bg-brand/40" />
     </span>
