@@ -121,7 +121,7 @@ export default function DesignSystemPage() {
           <Eyebrow icon={GraduationCap}>Choose your class</Eyebrow>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5">
             <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="E-books & sample papers" tone="purple" />
-            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="E-books & sample papers" tone="green" />
+            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tone="green" />
           </div>
 
           <div className="mt-14">
