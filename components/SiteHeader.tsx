@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./ui";
-import { Close, Instagram, LogIn, Menu, Send, XLogo, Youtube } from "./icons";
+import { Close, LogIn, Menu } from "./icons";
+import { contact, TelegramLogo, WhatsAppLogo } from "./brand";
 
 export const navLinks = [
   { href: "/#classes", label: "Classes" },
@@ -11,10 +12,8 @@ export const navLinks = [
 ];
 
 const socials = [
-  { href: "#", label: "YouTube", icon: Youtube },
-  { href: "#", label: "Telegram", icon: Send },
-  { href: "#", label: "X", icon: XLogo },
-  { href: "#", label: "Instagram", icon: Instagram },
+  { href: contact.whatsappUrl, label: "WhatsApp", icon: WhatsAppLogo },
+  { href: contact.telegramUrl, label: "Telegram", icon: TelegramLogo },
 ];
 
 export function Logo() {
@@ -45,7 +44,14 @@ export function SiteHeader() {
           </nav>
           <div className="flex items-center gap-4">
             {socials.map(({ href, label, icon: IconC }) => (
-              <a key={label} href={href} aria-label={label} className="transition hover:text-text">
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="transition hover:text-text"
+              >
                 <IconC className="h-[18px] w-[18px]" />
               </a>
             ))}
