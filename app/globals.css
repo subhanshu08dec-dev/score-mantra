@@ -145,6 +145,73 @@ summary {
   }
 }
 
+/* ============================================================
+   3D floating book
+   --w: cover width, --t: thickness, --ry: base turn angle
+   ============================================================ */
+.book-scene {
+  perspective: 1400px;
+}
+.book3d {
+  --h: calc(var(--w) * 1.4125);
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateY(var(--ry));
+  animation: book-float 7s ease-in-out infinite;
+}
+.book3d-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 4px 4px 2px;
+  overflow: hidden;
+  transform: translateZ(calc(var(--t) / 2));
+  box-shadow: inset 4px 0 6px -2px rgb(255 255 255 / 0.25);
+}
+.book3d-front::after {
+  /* light gloss + spine crease */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.35) 0, rgb(255 255 255 / 0.18) 2.5%, transparent 6%),
+    linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.12) 50%, transparent 60%);
+}
+.book3d-pages {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: calc(var(--t) - 2px);
+  height: calc(var(--h) - 6px);
+  transform: translateX(calc(var(--w) - var(--t) / 2 - 3px)) rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #fdfcf7 0 2px, #d9d6cc 2px 3px);
+}
+.book3d-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 4px 4px 2px;
+  background: #0b1430;
+  transform: translateZ(calc(var(--t) / -2));
+  box-shadow: -12px 10px 40px 4px rgb(0 0 0 / 0.7);
+}
+.book3d-floor {
+  margin: 26px auto 0;
+  width: 80%;
+  height: 14px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.8), transparent);
+  animation: book-floor 7s ease-in-out infinite;
+}
+@keyframes book-float {
+  0%, 100% { transform: translateY(0) rotateY(var(--ry)); }
+  50%      { transform: translateY(-14px) rotateY(calc(var(--ry) + 10deg)); }
+}
+@keyframes book-floor {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%      { transform: scale(0.8); opacity: 0.55; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

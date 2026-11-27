@@ -1,4 +1,5 @@
 // SCORE MANTRA — reusable UI building blocks.
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, ReactNode, SVGProps } from "react";
 import { ArrowRight } from "./icons";
@@ -356,6 +357,37 @@ export function Marquee({ items }: { items: string[] }) {
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* ---------- 3D floating book with real cover image ---------- */
+export function Book3D({
+  src,
+  alt,
+  angle = -25,
+  delay = 0,
+  className = "",
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  angle?: number;
+  delay?: number;
+  className?: string; // set size with [--w:120px] and thickness with [--t:22px]
+  priority?: boolean;
+}) {
+  const timing = { animationDelay: `${delay}s` };
+  return (
+    <div className={`book-scene ${className}`}>
+      <div className="book3d" style={{ ["--ry" as string]: `${angle}deg`, ...timing }}>
+        <div className="book3d-back" />
+        <div className="book3d-pages" />
+        <div className="book3d-front">
+          <Image src={src} alt={alt} fill sizes="(min-width: 640px) 200px, 130px" priority={priority} className="object-cover" />
+        </div>
+      </div>
+      <div className="book3d-floor" style={timing} />
     </div>
   );
 }

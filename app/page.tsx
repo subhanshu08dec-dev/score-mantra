@@ -14,7 +14,7 @@ import {
 } from "@/components/icons";
 import {
   Badge,
-  BookCover,
+  Book3D,
   Button,
   ClassCard,
   Divider,
@@ -82,17 +82,30 @@ export default function DesignSystemPage() {
             <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Crack
           </p>
 
-          {/* floating e-books */}
-          <div className="mt-14 flex items-end justify-center gap-4 sm:gap-6">
-            <div className="float w-24 sm:w-32" style={{ ["--tilt" as string]: "-8deg", animationDelay: "-1s" }}>
-              <BookCover klass="Class 10" subject="Mathematics" tone="purple" />
-            </div>
-            <div className="float w-28 sm:w-40" style={{ animationDelay: "-3s" }}>
-              <BookCover klass="Class 12" subject="Physics" tone="green" />
-            </div>
-            <div className="float w-24 sm:w-32" style={{ ["--tilt" as string]: "8deg", animationDelay: "-5s" }}>
-              <BookCover klass="Class 10" subject="Science" tone="blue" />
-            </div>
+          {/* floating 3D e-books */}
+          <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
+            <Book3D
+              src="/books/maths.webp"
+              alt="Score Mantra Mathematics e-book cover"
+              angle={-32}
+              delay={-1}
+              className="hidden [--t:18px] [--w:120px] sm:block sm:[--t:24px] sm:[--w:160px]"
+            />
+            <Book3D
+              src="/books/science.webp"
+              alt="Score Mantra Science e-book cover"
+              angle={-24}
+              delay={-3.5}
+              priority
+              className="[--t:22px] [--w:150px] sm:[--t:28px] sm:[--w:200px]"
+            />
+            <Book3D
+              src="/books/social-science.webp"
+              alt="Score Mantra Social Science e-book cover"
+              angle={-16}
+              delay={-5.5}
+              className="[--t:18px] [--w:120px] sm:[--t:24px] sm:[--w:160px]"
+            />
           </div>
         </div>
       </section>
