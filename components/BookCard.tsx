@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Book } from "@/lib/catalog";
+import { AddToCartButton } from "./cart";
 import { Eye } from "./icons";
 import { BookCover, Pill } from "./ui";
 
@@ -46,7 +47,7 @@ export function BookCard({ book }: { book: Book }) {
         <div className="mt-auto pt-3">
           <p className="flex items-baseline gap-2">
             <span className="text-lg font-bold">₹{book.price}</span>
-            <span className="text-sm text-faint line-through">₹{book.mrp}</span>
+            {book.mrp > book.price && <span className="text-sm text-faint line-through">₹{book.mrp}</span>}
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Link
@@ -56,12 +57,7 @@ export function BookCard({ book }: { book: Book }) {
               <Eye className="h-4 w-4" />
               Preview
             </Link>
-            <Link
-              href={`/books/${book.slug}`}
-              className="inline-flex h-9 items-center justify-center rounded-lg bg-brand text-xs font-bold text-ink transition hover:bg-brand-strong sm:text-sm"
-            >
-              Buy Now
-            </Link>
+            <AddToCartButton slug={book.slug} label="Add" className="h-9 text-xs sm:text-sm" />
           </div>
         </div>
       </div>

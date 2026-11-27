@@ -130,3 +130,23 @@ export const XLogo = (p: IconProps) => (
     <path d="M4 4l16 16M20 4L4 20" />
   </Base>
 );
+
+export const Cart = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.7a2 2 0 001.9-1.4L21 8H6.2" />
+    <circle cx="10" cy="20.5" r="1.2" />
+    <circle cx="17" cy="20.5" r="1.2" />
+  </Base>
+);
+
+export const Trash = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+  </Base>
+);
+
+export const Check = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </Base>
+);

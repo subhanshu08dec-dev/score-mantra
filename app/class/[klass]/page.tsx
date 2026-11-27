@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookCard } from "@/components/BookCard";
+import { BundleOffer } from "@/components/BundleOffer";
 import { Badge, IconTile, SlashAccent } from "@/components/ui";
-import { booksFor, classes, streams, type Stream } from "@/lib/catalog";
+import { booksFor, bundles, classes, streams, type Stream } from "@/lib/catalog";
 
 type Klass = keyof typeof classes;
 type Props = { params: Promise<{ klass: string }> };
@@ -89,6 +90,12 @@ export default async function ClassPage({ params }: Props) {
         ) : (
           <BookGrid items={booksFor(klass as Klass)} />
         )}
+
+        {bundles
+          .filter((b) => b.klass === klass)
+          .map((b) => (
+            <BundleOffer key={b.slug} bundle={b} />
+          ))}
       </div>
     </>
   );

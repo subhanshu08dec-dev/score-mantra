@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "./ui";
 import { Close, LogIn, Menu } from "./icons";
 import { contact, TelegramLogo, WhatsAppLogo } from "./brand";
+import { CartLink } from "./cart";
 
 export const navLinks = [
   { href: "/#classes", label: "Classes" },
@@ -72,12 +73,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <CartLink />
           <Link
             href="/login"
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-ink transition hover:bg-zinc-200"
+            aria-label="Login"
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-semibold text-ink transition hover:bg-zinc-200 sm:px-4"
           >
             <LogIn className="h-4 w-4" />
-            Login
+            <span className="hidden sm:inline">Login</span>
           </Link>
 
           {/* Mobile menu (works without JavaScript) */}
