@@ -1,65 +1,194 @@
-import Image from "next/image";
+// PHASE 3 — Design system sample page.
+// This page will be replaced by the real Homepage in Phase 4.
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle,
+  Download,
+  Eye,
+  FileText,
+  GraduationCap,
+  Lock,
+  Search,
+  Star,
+} from "@/components/icons";
+import {
+  Badge,
+  Button,
+  ClassCard,
+  Divider,
+  Eyebrow,
+  FeatureCard,
+  IconTile,
+  Pill,
+  Section,
+  SectionHeading,
+  StatGrid,
+} from "@/components/ui";
 
-export default function Home() {
+const swatches = [
+  { name: "Background", hex: "#0A0A0B", className: "bg-ink border border-line" },
+  { name: "Surface", hex: "#121214", className: "bg-surface border border-line" },
+  { name: "Brand yellow", hex: "#FAC10E", className: "bg-brand" },
+  { name: "Action coral", hex: "#F25A4F", className: "bg-cta" },
+  { name: "Class 9 blue", hex: "#3B82F6", className: "bg-c9" },
+  { name: "Class 10 purple", hex: "#A855F7", className: "bg-c10" },
+  { name: "Class 11 orange", hex: "#F97316", className: "bg-c11" },
+  { name: "Class 12 green", hex: "#22C55E", className: "bg-c12" },
+];
+
+function Label({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <p className="mb-6 text-xs font-semibold uppercase tracking-[0.25em] text-brand">{children}</p>
+  );
+}
+
+export default function DesignSystemPage() {
+  return (
+    <>
+      {/* 1. Hero sample */}
+      <section className="pb-16 pt-14 sm:pb-24 sm:pt-20">
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
+          <Badge dot>Design system preview · Phase 3</Badge>
+          <h1 className="mt-8 text-5xl font-extrabold tracking-tight sm:text-7xl">
+            SCORE <span className="text-brand">MANTRA</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+            Premium e-books &amp; sample papers.
+            <br />
+            Learn with clarity. Prepare with confidence. Crack your exams.
           </p>
+          <div className="mt-10 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+            <Button href="#classes" icon={BookOpen}>Explore E-Books</Button>
+            <Button href="#cards" variant="secondary" iconRight={Eye}>Free Previews</Button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 2. Class cards */}
+      <section id="classes" className="pb-16">
+        <div className="mx-auto max-w-3xl px-5">
+          <Eyebrow icon={GraduationCap}>Choose your class</Eyebrow>
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5">
+            <ClassCard href="#" numeral="IX" title="Class 9" meta="5+ subjects" tone="blue" />
+            <ClassCard href="#" numeral="X" title="Class 10" meta="5+ subjects" tone="purple" />
+            <ClassCard href="#" numeral="XI" title="Class 11" meta="8+ subjects" tone="orange" />
+            <ClassCard href="#" numeral="XII" title="Class 12" meta="8+ subjects" tone="green" />
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 3. Stats */}
+      <section className="pb-8">
+        <div className="mx-auto max-w-5xl px-5">
+          <StatGrid
+            stats={[
+              { value: "50+", label: "E-books" },
+              { value: "10K+", label: "Students" },
+              { value: "9", label: "Subjects" },
+              { value: "2026-27", label: "Latest syllabus" },
+            ]}
+          />
+          <p className="mt-3 text-center text-xs text-faint">Sample numbers only — real figures come later.</p>
+        </div>
+      </section>
+
+      {/* 4. Feature cards */}
+      <Section id="cards">
+        <SectionHeading
+          title="Everything You Need"
+          subtitle="No fluff, no complications. Just the material that moves your marks."
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <FeatureCard icon={BookOpen} title="Chapter-wise E-Books" tone="blue">
+            Clear explanations, solved examples and quick revision notes for every chapter.
+          </FeatureCard>
+          <FeatureCard icon={FileText} title="Sample Papers" tone="purple">
+            Exam-pattern papers with detailed solutions to practise like the real thing.
+          </FeatureCard>
+          <FeatureCard icon={Eye} title="Preview Before You Buy" tone="orange">
+            Read free sample pages of every book so you know exactly what you get.
+          </FeatureCard>
+          <FeatureCard icon={Download} title="Instant Access" tone="green">
+            Your e-book is unlocked in your dashboard the moment payment is confirmed.
+          </FeatureCard>
+          <FeatureCard icon={Lock} title="Secure Payments" tone="yellow">
+            UPI, cards and net banking through a trusted Indian payment gateway.
+          </FeatureCard>
+          <FeatureCard icon={Star} title="Verified Reviews" tone="pink">
+            Ratings from students who actually bought the book — never fake reviews.
+          </FeatureCard>
+        </div>
+      </Section>
+
+      <Divider />
+
+      {/* 5. Buttons, badges, icons */}
+      <Section>
+        <Label>Buttons</Label>
+        <div className="flex flex-wrap gap-3">
+          <Button href="#" icon={BookOpen}>Primary</Button>
+          <Button href="#" variant="brand" iconRight={ArrowRight}>Buy Now · ₹149</Button>
+          <Button href="#" variant="secondary" iconRight={Eye}>Secondary</Button>
+          <Button href="#" variant="ghost">Ghost</Button>
+          <Button href="#" variant="light" size="sm">Small light</Button>
+        </div>
+
+        <div className="mt-14">
+          <Label>Badges &amp; tags</Label>
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge dot>New 2026-27 edition</Badge>
+            <Badge>
+              <CheckCircle className="h-4 w-4 text-green-400" /> Verified purchase
+            </Badge>
+            <Pill tone="blue">Class 10</Pill>
+            <Pill tone="green">Science</Pill>
+            <Pill tone="yellow">Bestseller</Pill>
+            <Pill tone="pink">-30%</Pill>
+          </div>
+        </div>
+
+        <div className="mt-14">
+          <Label>Icon tiles</Label>
+          <div className="flex flex-wrap gap-3">
+            <IconTile icon={BookOpen} tone="blue" />
+            <IconTile icon={FileText} tone="purple" />
+            <IconTile icon={Search} tone="orange" />
+            <IconTile icon={Download} tone="green" />
+            <IconTile icon={Lock} tone="yellow" />
+            <IconTile icon={Star} tone="pink" />
+          </div>
+        </div>
+      </Section>
+
+      <Divider />
+
+      {/* 6. Colours & typography */}
+      <Section>
+        <Label>Colours</Label>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {swatches.map((s) => (
+            <div key={s.name}>
+              <div className={`h-20 rounded-xl ${s.className}`} />
+              <p className="mt-2 text-sm font-medium">{s.name}</p>
+              <p className="text-xs text-faint">{s.hex}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14">
+          <Label>Typography · Poppins</Label>
+          <div className="space-y-4">
+            <p className="text-5xl font-extrabold tracking-tight">Heading 1</p>
+            <p className="text-3xl font-bold tracking-tight">Heading 2 — section titles</p>
+            <p className="text-xl font-semibold">Heading 3 — card titles</p>
+            <p className="max-w-2xl text-lg leading-relaxed text-muted">
+              Body text is calm grey on black for comfortable reading on phones, tablets and laptops.
+            </p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-faint">Small label text</p>
+          </div>
+        </div>
+      </Section>
+    </>
   );
 }
