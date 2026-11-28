@@ -30,6 +30,31 @@ function BookGrid({ items }: { items: ReturnType<typeof booksFor> }) {
   );
 }
 
+function SectionTitle({ title, sub }: { title: string; sub: string }) {
+  return (
+    <>
+      <SlashAccent />
+      <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+        <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">{sub}</p>
+      </div>
+    </>
+  );
+}
+
+function PapersSection({ papers }: { papers: typeof samplePapers }) {
+  return (
+    <section id="sample-papers" className="scroll-mt-32">
+      <SectionTitle title="Sample Papers" sub="Practice in the real exam pattern" />
+      <div className={`mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 ${papers.length > 3 ? "lg:grid-cols-5" : ""}`}>
+        {papers.map((p) => (
+          <SamplePaperCard key={p.slug} paper={p} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default async function ClassPage({ params }: Props) {
   const { klass } = await params;
   const c = classes[klass as Klass];
@@ -39,7 +64,7 @@ export default async function ClassPage({ params }: Props) {
   const order: Stream[] = ["pcb", "pcm"];
   const papers = samplePapers.filter((p) => p.klass === klass);
   const jumpLinks = isTwelve
-    ? order.map((s) => ({ id: s, label: streams[s].name }))
+    ? [{ id: "sample-papers", label: "Sample Papers" }, ...order.map((s) => ({ id: s, label: `${streams[s].name} Notes` }))]
     : [
         { id: "notes", label: "Notes" },
         { id: "sample-papers", label: "Sample Papers" },
@@ -55,17 +80,17 @@ export default async function ClassPage({ params }: Props) {
           </h1>
           <p className="max-w-xl text-lg text-muted">
             {isTwelve
-              ? "Choose your stream below to see the books for your subjects."
+              ? "Sample Papers for every subject, plus Notes for your stream: PCB or PCM."
               : "Notes for Maths, Science & Social Science, plus Sample Papers for exam practice."}
           </p>
 
           {(isTwelve || papers.length > 0) && (
-            <nav className="mt-2 flex gap-3">
+            <nav className="mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
               {jumpLinks.map((s) => (
                 <Link
                   key={s.id}
                   href={`#${s.id}`}
-                  className="rounded-full border border-line bg-white/[0.04] px-5 py-2 text-sm font-semibold transition hover:border-brand/50 hover:text-brand"
+                  className="rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-semibold sm:px-5 transition hover:border-brand/50 hover:text-brand"
                 >
                   {s.label}
                 </Link>
@@ -82,11 +107,12 @@ export default async function ClassPage({ params }: Props) {
 
         {isTwelve ? (
           <div className="space-y-20">
+            {papers.length > 0 && <PapersSection papers={papers} />}
             {order.map((s) => (
               <section key={s} id={s} className="scroll-mt-32">
                 <SlashAccent />
                 <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
-                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{streams[s].name}</h2>
+                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{streams[s].name} Notes</h2>
                   <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">
                     {streams[s].full}
                   </p>
@@ -108,22 +134,7 @@ export default async function ClassPage({ params }: Props) {
               <BookGrid items={booksFor(klass as Klass)} />
             </section>
 
-            {papers.length > 0 && (
-              <section id="sample-papers" className="scroll-mt-32">
-                <SlashAccent />
-                <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
-                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Sample Papers</h2>
-                  <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">
-                    Practice in the real exam pattern
-                  </p>
-                </div>
-                <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
-                  {papers.map((p) => (
-                    <SamplePaperCard key={p.slug} paper={p} />
-                  ))}
-                </div>
-              </section>
-            )}
+            {papers.length > 0 && <PapersSection papers={papers} />}
           </div>
         )}
 

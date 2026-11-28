@@ -20,7 +20,7 @@ export function SamplePaperCard({ paper }: { paper: SamplePaper }) {
         <h3 className="mt-2 line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-tight sm:min-h-[2.75rem] sm:text-base">
           {paper.title}
         </h3>
-        <p className="mt-1 text-xs text-faint">Class 10 · Exam-pattern practice</p>
+        <p className="mt-1 text-xs text-faint">{paper.klass === "class-10" ? "Class 10" : "Class 12"} · Exam-pattern practice</p>
         <div className="mt-auto pt-3">
           <span className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-line bg-white/[0.03] text-xs font-semibold text-muted sm:text-sm">
             <FileText className="h-4 w-4" />

@@ -19,7 +19,7 @@ export type Book = {
 
 export const classes = {
   "class-10": { name: "Class 10", numeral: "X", tone: "purple" as Tone, blurb: "Notes & Sample Papers" },
-  "class-12": { name: "Class 12", numeral: "XII", tone: "green" as Tone, blurb: "PCB & PCM streams" },
+  "class-12": { name: "Class 12", numeral: "XII", tone: "green" as Tone, blurb: "Sample Papers & Notes (PCB / PCM)" },
 };
 
 export const streams: Record<Stream, { name: string; full: string; tone: Tone }> = {
@@ -112,6 +112,11 @@ export const samplePapers: SamplePaper[] = [
   { slug: "class-10-mathematics-sample-papers", title: "Mathematics Sample Papers", subject: "Mathematics", klass: "class-10", tone: "blue", comingSoon: true },
   { slug: "class-10-science-sample-papers", title: "Science Sample Papers", subject: "Science", klass: "class-10", tone: "green", comingSoon: true },
   { slug: "class-10-social-science-sample-papers", title: "Social Science Sample Papers", subject: "Social Science", klass: "class-10", tone: "orange", comingSoon: true },
+  { slug: "class-12-physics-sample-papers", title: "Physics Sample Papers", subject: "Physics", klass: "class-12", tone: "blue", comingSoon: true },
+  { slug: "class-12-chemistry-sample-papers", title: "Chemistry Sample Papers", subject: "Chemistry", klass: "class-12", tone: "orange", comingSoon: true },
+  { slug: "class-12-biology-sample-papers", title: "Biology Sample Papers", subject: "Biology", klass: "class-12", tone: "green", comingSoon: true },
+  { slug: "class-12-mathematics-sample-papers", title: "Mathematics Sample Papers", subject: "Mathematics", klass: "class-12", tone: "purple", comingSoon: true },
+  { slug: "class-12-english-sample-papers", title: "English Sample Papers", subject: "English", klass: "class-12", tone: "pink", comingSoon: true },
 ];
 
 export function booksFor(klass: Book["klass"], stream?: Stream) {
