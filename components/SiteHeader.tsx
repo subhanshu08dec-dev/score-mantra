@@ -21,7 +21,7 @@ const socials = [
 export function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Score Mantra home">
-      <Image src="/logo-mark.png" alt="" width={327} height={183} priority className="h-6 w-auto sm:h-8" />
+      <Image src="/logo-mark.png" alt="" width={478} height={276} priority className="h-6 w-auto sm:h-8" />
       <span className="flex flex-col whitespace-nowrap leading-none">
         <span className="text-[14px] font-extrabold sm:text-lg sm:tracking-wide">
           SCORE <span className="text-brand">MANTRA</span>
