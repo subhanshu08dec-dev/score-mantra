@@ -171,5 +171,5 @@ on conflict (slug) do nothing;
 -- ---------- Make YOURSELF admin ----------
 -- Replace the email below with the Gmail you log in with, then run.
 insert into public.admins (user_id)
-select id from auth.users where email = 'YOUR-EMAIL@gmail.com'
+select id from auth.users where email = 'subhanshu08dec@gmail.com'
 on conflict do nothing;
