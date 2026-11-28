@@ -1,15 +1,12 @@
-// PHASE 3 — Design system sample page.
-// This page will be replaced by the real Homepage in Phase 4.
+// SCORE MANTRA — Homepage
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle,
   Download,
   Eye,
   FileText,
   GraduationCap,
   Lock,
-  Search,
   Star,
 } from "@/components/icons";
 import {
@@ -17,36 +14,56 @@ import {
   Book3D,
   Button,
   ClassCard,
+  Container,
   Divider,
   Eyebrow,
   ExamCard,
   FeatureCard,
   IconTile,
   Marquee,
-  Pill,
   Section,
   SectionHeading,
   StatGrid,
 } from "@/components/ui";
 
-const swatches = [
-  { name: "Background", hex: "#0A0A0B", className: "bg-ink border border-line" },
-  { name: "Surface", hex: "#121214", className: "bg-surface border border-line" },
-  { name: "Brand yellow", hex: "#FAC10E", className: "bg-brand" },
-  { name: "Action coral", hex: "#F25A4F", className: "bg-cta" },
-  { name: "Class 9 blue", hex: "#3B82F6", className: "bg-c9" },
-  { name: "Class 10 purple", hex: "#A855F7", className: "bg-c10" },
-  { name: "Class 11 orange", hex: "#F97316", className: "bg-c11" },
-  { name: "Class 12 green", hex: "#22C55E", className: "bg-c12" },
+const steps = [
+  { icon: GraduationCap, title: "Choose your class", text: "Pick Class 10, or Class 12 PCB / PCM, and find your subject." },
+  { icon: Eye, title: "Preview for free", text: "Read sample pages first, so you know exactly what you're buying." },
+  { icon: BookOpen, title: "Buy & read instantly", text: "Pay securely and read right away from ☰ → My Purchases." },
 ];
 
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mb-6 text-xs font-semibold uppercase tracking-[0.25em] text-brand">{children}</p>
-  );
-}
+const faqs = [
+  {
+    q: "How do I read a book after buying it?",
+    a: "Log in, open the ☰ menu and tap My Purchases. Your book opens in our secure reader on phone, tablet or laptop.",
+  },
+  {
+    q: "Will the book be sent to my email?",
+    a: "No. All your books stay safely in your account on this website, so you can't lose them.",
+  },
+  {
+    q: "Can I see the book before buying?",
+    a: "Yes. Every book has free preview pages so you can check the content and language first.",
+  },
+  {
+    q: "Are the books based on NCERT?",
+    a: "Yes. Every Score Mantra book is 100% NCERT based, with concepts, exam-oriented notes and chapter-wise cheat sheets.",
+  },
+  {
+    q: "What language are the books in?",
+    a: "Concepts are explained simply, and the revision format is in easy Hinglish.",
+  },
+  {
+    q: "How can I pay?",
+    a: "UPI, debit/credit cards and net banking through a secure Indian payment gateway (being set up).",
+  },
+  {
+    q: "I need help with my order. Whom do I contact?",
+    a: "Message us on WhatsApp or Telegram from the Contact Us page. Share your registered email or order ID.",
+  },
+];
 
-export default function DesignSystemPage() {
+export default function HomePage() {
   return (
     <>
       {/* 1. Hero sample */}
@@ -64,7 +81,7 @@ export default function DesignSystemPage() {
           />
         </div>
         <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
-          <Badge dot>By Disaster Classes</Badge>
+          <Badge dot>By Disaster Classes · CBSE 2027</Badge>
           <h1 className="mt-8 whitespace-nowrap text-[clamp(2rem,10vw,4.75rem)] font-extrabold leading-none tracking-tight">
             SCORE <span className="text-shine">MANTRA</span>
           </h1>
@@ -141,13 +158,12 @@ export default function DesignSystemPage() {
         <div className="mx-auto max-w-5xl px-5">
           <StatGrid
             stats={[
-              { value: "50+", label: "E-books" },
-              { value: "10K+", label: "Students" },
-              { value: "2", label: "Classes" },
-              { value: "2026-27", label: "Latest syllabus" },
+              { value: "100%", label: "NCERT based" },
+              { value: "₹99", label: "Per book" },
+              { value: "2027", label: "Board exam ready" },
+              { value: "Hinglish", label: "Revision format" },
             ]}
           />
-          <p className="mt-3 text-center text-xs text-faint">Sample numbers only — real figures come later.</p>
         </div>
       </section>
 
@@ -168,85 +184,94 @@ export default function DesignSystemPage() {
             Read free sample pages of every book so you know exactly what you get.
           </FeatureCard>
           <FeatureCard icon={Download} title="Instant Access" tone="green">
-            Your e-book is unlocked in your dashboard the moment payment is confirmed.
+            Your book unlocks in My Purchases the moment payment is confirmed. Read it right away.
           </FeatureCard>
           <FeatureCard icon={Lock} title="Secure Payments" tone="yellow">
             UPI, cards and net banking through a trusted Indian payment gateway.
           </FeatureCard>
-          <FeatureCard icon={Star} title="Verified Reviews" tone="pink">
-            Ratings from students who actually bought the book — never fake reviews.
+          <FeatureCard icon={FileText} title="Chapter-wise Cheat Sheets" tone="pink">
+            One-glance summaries of every chapter for quick revision before the exam.
           </FeatureCard>
         </div>
       </Section>
 
       <Divider />
 
-      {/* 5. Buttons, badges, icons */}
+      <Divider />
+
+      {/* 5. How it works */}
       <Section>
-        <Label>Buttons</Label>
-        <div className="flex flex-wrap gap-3">
-          <Button href="#" icon={BookOpen}>Primary</Button>
-          <Button href="#" variant="brand" iconRight={ArrowRight}>Buy Now · ₹149</Button>
-          <Button href="#" variant="secondary" iconRight={Eye}>Secondary</Button>
-          <Button href="#" variant="ghost">Ghost</Button>
-          <Button href="#" variant="light" size="sm">Small light</Button>
-        </div>
-
-        <div className="mt-14">
-          <Label>Badges &amp; tags</Label>
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge dot>New 2026-27 edition</Badge>
-            <Badge>
-              <CheckCircle className="h-4 w-4 text-green-400" /> Verified purchase
-            </Badge>
-            <Pill tone="blue">Class 10</Pill>
-            <Pill tone="green">Science</Pill>
-            <Pill tone="yellow">Bestseller</Pill>
-            <Pill tone="pink">-30%</Pill>
-          </div>
-        </div>
-
-        <div className="mt-14">
-          <Label>Icon tiles</Label>
-          <div className="flex flex-wrap gap-3">
-            <IconTile icon={BookOpen} tone="blue" />
-            <IconTile icon={FileText} tone="purple" />
-            <IconTile icon={Search} tone="orange" />
-            <IconTile icon={Download} tone="green" />
-            <IconTile icon={Lock} tone="yellow" />
-            <IconTile icon={Star} tone="pink" />
-          </div>
-        </div>
+        <SectionHeading
+          title="How Score Mantra Works"
+          subtitle="From choosing your book to reading it, in three simple steps."
+          align="center"
+        />
+        <ol className="mt-12 grid gap-5 md:grid-cols-3">
+          {steps.map(({ icon, title, text }, i) => (
+            <li key={title} className="reveal relative h-full rounded-card border border-line bg-white/[0.02] p-6 sm:p-7">
+              <span className="absolute right-5 top-4 text-5xl font-extrabold text-white/[0.06]">0{i + 1}</span>
+              <IconTile icon={icon} tone={(["blue", "yellow", "green"] as const)[i]} />
+              <h3 className="mt-5 text-xl font-semibold">{title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{text}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
+
+      {/* 6. Combo teaser */}
+      <section className="pb-16 sm:pb-24">
+        <Container>
+          <div className="reveal relative overflow-hidden rounded-3xl border border-brand/30 bg-gradient-to-br from-[#2a2108] via-[#141006] to-ink p-6 text-center sm:p-12">
+            <div aria-hidden="true" className="aurora -left-16 -top-16 h-64 w-64 bg-brand/20" />
+            <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-brand">Class 10 combo</p>
+            <h2 className="relative mx-auto mt-3 max-w-2xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              Maths + Science + Social Science for just <span className="text-shine">₹199</span>
+            </h2>
+            <p className="relative mt-3 text-muted">₹99 each, or all three together and save ₹98.</p>
+            <Button href="/class/class-10" variant="brand" className="relative mt-8" iconRight={ArrowRight}>
+              View Class 10 Books
+            </Button>
+          </div>
+        </Container>
+      </section>
 
       <Divider />
 
-      {/* 6. Colours & typography */}
-      <Section>
-        <Label>Colours</Label>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {swatches.map((s) => (
-            <div key={s.name}>
-              <div className={`h-20 rounded-xl ${s.className}`} />
-              <p className="mt-2 text-sm font-medium">{s.name}</p>
-              <p className="text-xs text-faint">{s.hex}</p>
-            </div>
+      {/* 7. FAQ */}
+      <Section id="faq">
+        <SectionHeading title="Frequently Asked Questions" align="center" />
+        <div className="mx-auto mt-10 max-w-3xl divide-y divide-line rounded-card border border-line bg-white/[0.02]">
+          {faqs.map((f) => (
+            <details key={f.q} className="group px-5 sm:px-6">
+              <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 text-left font-semibold">
+                {f.q}
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-brand transition group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="-mt-1 pb-5 leading-relaxed text-muted">{f.a}</p>
+            </details>
           ))}
         </div>
-
-        <div className="mt-14">
-          <Label>Typography · Poppins</Label>
-          <div className="space-y-4">
-            <p className="text-5xl font-extrabold tracking-tight">Heading 1</p>
-            <p className="text-3xl font-bold tracking-tight">Heading 2 — section titles</p>
-            <p className="text-xl font-semibold">Heading 3 — card titles</p>
-            <p className="max-w-2xl text-lg leading-relaxed text-muted">
-              Body text is calm grey on black for comfortable reading on phones, tablets and laptops.
-            </p>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-faint">Small label text</p>
-          </div>
-        </div>
       </Section>
+
+      {/* 8. Final call to action */}
+      <section className="pb-20 sm:pb-28">
+        <Container>
+          <div className="reveal rounded-3xl border border-line bg-gradient-to-b from-[#0f1d42] to-ink p-8 text-center sm:p-14">
+            <h2 className="mx-auto max-w-2xl text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
+              Start scoring more, <span className="text-brand">today</span>.
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-muted">
+              Preview any book for free. Buy only when you are sure.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button href="/class/class-10" icon={BookOpen}>Class 10 Books</Button>
+              <Button href="/class/class-12" variant="ghost" iconRight={ArrowRight}>Class 12 (PCB / PCM)</Button>
+            </div>
+          </div>
+        </Container>
+      </section>
     </>
   );
 }
