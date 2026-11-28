@@ -7,10 +7,18 @@ const PROTECTED = ["/my-purchases", "/reader"];
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  // Never take the whole site down if auth settings are missing.
+  if (!url || !key) {
+    console.error("[auth] Supabase env vars missing — skipping session refresh");
+    return supabaseResponse;
+  }
+
   // New client per request — never store it globally.
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    url,
+    key,
     {
       cookies: {
         getAll() {
@@ -27,8 +35,13 @@ export async function updateSession(request: NextRequest) {
   );
 
   // Do not run code between createServerClient and getClaims().
-  const { data } = await supabase.auth.getClaims();
-  const user = data?.claims;
+  let user: unknown = null;
+  try {
+    const { data } = await supabase.auth.getClaims();
+    user = data?.claims ?? null;
+  } catch (err) {
+    console.error("[auth] getClaims failed", err);
+  }
 
   const path = request.nextUrl.pathname;
   if (!user && PROTECTED.some((p) => path.startsWith(p))) {
