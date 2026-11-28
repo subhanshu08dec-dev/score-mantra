@@ -1,27 +1,22 @@
 -- =====================================================================
--- SCORE MANTRA — permissions fix
--- Newer Supabase projects don't give table access automatically.
--- Run once in Supabase → SQL Editor → New query → paste → Run.
+-- SCORE MANTRA — table permissions (least privilege)
+-- Writes happen ONLY on the server (service_role). Browsers can only read
+-- what the website needs, and row-level security still applies.
 -- =====================================================================
 
-grant usage on schema public to anon, authenticated, service_role;
+-- 1) Server (secret key): the tables it reads/writes
+grant select, insert, update on table public.settings to service_role;
+grant select, insert, update, delete on table public.books, public.bundles to service_role;
+grant select, insert, update on table public.orders, public.purchases to service_role;
 
--- Server (secret key) can do everything
-grant all on all tables in schema public to service_role;
-grant all on all routines in schema public to service_role;
-
--- Public website: read books (except the private PDF path) and combos
-revoke select on public.books from anon, authenticated;
+-- 2) Public website (read only): book list without the private PDF path, and combos
 grant select (id, slug, title, subject, klass, streams, kind, price, mrp, description, chapters,
               cover_path, preview_path, tone, published, sort, created_at, updated_at)
   on public.books to anon, authenticated;
-grant select on public.bundles to anon, authenticated;
+grant select on table public.bundles to anon, authenticated;
 
--- Logged-in users: row-level security still limits what each person sees
-grant insert, update, delete on public.books, public.bundles to authenticated;
-grant select on public.orders, public.purchases, public.admins to authenticated;
+-- 3) Logged-in students (read only, RLS = own rows only): My Purchases + reader check
+grant select on table public.purchases to authenticated;
+grant select on table public.orders to authenticated;
 
-grant execute on function public.is_admin() to anon, authenticated, service_role;
-
--- Private settings: server only (no access for anon / authenticated)
-revoke all on public.settings from anon, authenticated;
+-- (No grants on public.settings for anon/authenticated — server only.)
