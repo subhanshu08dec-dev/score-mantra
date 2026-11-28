@@ -45,24 +45,25 @@ function loadPdfJs(): Promise<PdfJs> {
 }
 
 function paintWatermark(ctx: CanvasRenderingContext2D, w: number, h: number, text: string) {
+  // Subtle: one faint diagonal name in the middle + a tiny footer line.
+  const name = text.split(" · ")[0] || text;
   ctx.save();
-  const size = Math.max(14, Math.round(w / 28));
-  ctx.font = `600 ${size}px sans-serif`;
-  ctx.fillStyle = "rgba(110, 110, 110, 0.16)";
-  ctx.translate(w / 2, h / 2);
-  ctx.rotate(-Math.PI / 6);
-  const stepY = size * 7;
-  const stepX = ctx.measureText(text).width + size * 4;
-  for (let y = -h; y < h; y += stepY) {
-    for (let x = -w * 1.2; x < w * 1.2; x += stepX) ctx.fillText(text, x, y);
-  }
-  ctx.restore();
-  // footer line
-  ctx.save();
-  ctx.font = `500 ${Math.max(10, Math.round(w / 70))}px sans-serif`;
-  ctx.fillStyle = "rgba(80, 80, 80, 0.55)";
+  const size = Math.round(w / 14);
+  ctx.font = `700 ${size}px sans-serif`;
+  ctx.fillStyle = "rgba(120, 120, 120, 0.07)";
   ctx.textAlign = "center";
-  ctx.fillText(`Licensed to ${text} · Sharing is not allowed`, w / 2, h - Math.max(10, w / 80));
+  ctx.textBaseline = "middle";
+  ctx.translate(w / 2, h / 2);
+  ctx.rotate(-Math.PI / 7);
+  ctx.fillText(name, 0, 0, w * 0.9);
+  ctx.restore();
+
+  ctx.save();
+  const small = Math.max(9, Math.round(w / 95));
+  ctx.font = `500 ${small}px sans-serif`;
+  ctx.fillStyle = "rgba(90, 90, 90, 0.4)";
+  ctx.textAlign = "right";
+  ctx.fillText(`Licensed to ${text}`, w - small * 1.5, h - small * 1.2);
   ctx.restore();
 }
 
