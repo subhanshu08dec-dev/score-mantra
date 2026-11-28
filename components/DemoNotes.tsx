@@ -18,7 +18,7 @@ export function DemoNotes() {
           <div className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
             <div className="flex justify-center">
               <Book3D
-                src="/books/science.webp"
+                src="/covers/science.webp"
                 alt="Score Mantra Science demo notes"
                 angle={-20}
                 className="[--t:18px] [--w:140px] sm:[--t:22px] sm:[--w:170px]"

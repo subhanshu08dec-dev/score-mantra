@@ -106,7 +106,7 @@ export default function HomePage() {
           {/* floating 3D e-books */}
           <div className="mt-14 flex items-end justify-center gap-6 sm:gap-12">
             <Book3D
-              src="/books/maths.webp"
+              src="/covers/maths.webp"
               alt="Score Mantra Mathematics e-book cover"
               angle={-32}
               delay={-1}
@@ -114,7 +114,7 @@ export default function HomePage() {
               className="hidden [--t:18px] [--w:120px] sm:block sm:[--t:24px] sm:[--w:160px]"
             />
             <Book3D
-              src="/books/science.webp"
+              src="/covers/science.webp"
               alt="Score Mantra Science e-book cover"
               angle={-24}
               delay={-3.5}
@@ -122,7 +122,7 @@ export default function HomePage() {
               className="[--t:22px] [--w:150px] sm:[--t:28px] sm:[--w:200px]"
             />
             <Book3D
-              src="/books/social-science.webp"
+              src="/covers/social-science.webp"
               alt="Score Mantra Social Science e-book cover"
               angle={-16}
               delay={-5.5}

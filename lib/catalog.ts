@@ -65,9 +65,9 @@ const paper = (slug: string, subject: string, klass: Klass, tone: Tone): Book =>
 export const sampleCatalog: Catalog = {
   source: "sample",
   books: [
-    note({ slug: "class-10-mathematics", title: "Score Mantra Mathematics", subject: "Mathematics", klass: "class-10", price: 99, mrp: 99, cover: "/books/maths.webp", tone: "blue", sampleRating: 4.3 }),
-    note({ slug: "class-10-science", title: "Score Mantra Science", subject: "Science", klass: "class-10", price: 99, mrp: 99, cover: "/books/science.webp", tone: "blue", sampleRating: 4.5 }),
-    note({ slug: "class-10-social-science", title: "Score Mantra Social Science", subject: "Social Science", klass: "class-10", price: 99, mrp: 99, cover: "/books/social-science.webp", tone: "orange", sampleRating: 4.1 }),
+    note({ slug: "class-10-mathematics", title: "Score Mantra Mathematics", subject: "Mathematics", klass: "class-10", price: 99, mrp: 99, cover: "/covers/maths.webp", tone: "blue", sampleRating: 4.3 }),
+    note({ slug: "class-10-science", title: "Score Mantra Science", subject: "Science", klass: "class-10", price: 99, mrp: 99, cover: "/covers/science.webp", tone: "blue", sampleRating: 4.5 }),
+    note({ slug: "class-10-social-science", title: "Score Mantra Social Science", subject: "Social Science", klass: "class-10", price: 99, mrp: 99, cover: "/covers/social-science.webp", tone: "orange", sampleRating: 4.1 }),
     note({ slug: "class-12-physics", title: "Score Mantra Physics", subject: "Physics", klass: "class-12", streams: ["pcb", "pcm"], price: 199, mrp: 399, tone: "blue", sampleRating: 4.2 }),
     note({ slug: "class-12-chemistry", title: "Score Mantra Chemistry", subject: "Chemistry", klass: "class-12", streams: ["pcb", "pcm"], price: 199, mrp: 399, tone: "orange", sampleRating: 4.0 }),
     note({ slug: "class-12-biology", title: "Score Mantra Biology", subject: "Biology", klass: "class-12", streams: ["pcb"], price: 199, mrp: 399, tone: "green", sampleRating: 4.4 }),
