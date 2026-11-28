@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { sampleCatalog } from "@/lib/catalog";
 import { publicFileUrl } from "@/lib/data";
 import { createAdminClient, hasAdminKey } from "@/lib/supabase/admin";
 
@@ -11,6 +12,10 @@ export default async function AdminBooks() {
     .order("sort")
     .order("title");
   const books = data ?? [];
+  const saved = new Set(books.map((b) => b.slug as string));
+  const missing = sampleCatalog.books
+    .filter((b) => !saved.has(b.slug))
+    .sort((a, b) => a.klass.localeCompare(b.klass) || a.kind.localeCompare(b.kind) || a.subject.localeCompare(b.subject));
 
   const tick = (ok: unknown, label: string) => (
     <span className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${ok ? "bg-green-500/15 text-green-300" : "bg-white/[0.05] text-faint"}`}>
@@ -65,6 +70,35 @@ export default async function AdminBooks() {
             );
           })}
         </ul>
+      )}
+
+      {missing.length > 0 && (
+        <div className="mt-12">
+          <h3 className="text-base font-bold">Not added yet ({missing.length})</h3>
+          <p className="text-sm text-muted">
+            These show as &quot;Coming soon&quot; on the website. Tap Set up, upload the PDF, set the price, and tick
+            &quot;Show on website&quot; to make it live.
+          </p>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {missing.map((b) => (
+              <li key={b.slug} className="flex items-center gap-3 rounded-xl border border-dashed border-line bg-white/[0.02] px-4 py-3">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{b.title}</p>
+                  <p className="text-xs text-faint">
+                    {b.klass === "class-10" ? "Class 10" : "Class 12"} · {b.kind === "notes" ? "Notes" : "Sample papers"}
+                    {b.streams?.length ? ` · ${b.streams.map((s) => s.toUpperCase()).join(", ")}` : ""}
+                  </p>
+                </div>
+                <Link
+                  href={`/admin/books/new?template=${b.slug}`}
+                  className="shrink-0 rounded-lg bg-white px-3 py-2 text-xs font-bold text-ink hover:bg-zinc-200"
+                >
+                  Set up
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );
