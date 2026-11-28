@@ -25,6 +25,7 @@ import {
   SectionHeading,
   StatGrid,
 } from "@/components/ui";
+import { AudioIntro } from "@/components/AudioIntro";
 import { DemoNotes } from "@/components/DemoNotes";
 import { Reviews } from "@/components/Reviews";
 
@@ -87,6 +88,7 @@ export default function HomePage() {
           <h1 className="mt-8 whitespace-nowrap text-[clamp(2rem,10vw,4.75rem)] font-extrabold leading-none tracking-tight">
             SCORE <span className="text-shine">MANTRA</span>
           </h1>
+          <AudioIntro />
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
             Premium e-books &amp; sample papers.
             <br />
