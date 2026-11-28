@@ -75,7 +75,6 @@ export const sampleCatalog: Catalog = {
     note({ slug: "class-12-english", title: "Score Mantra English", subject: "English", klass: "class-12", streams: ["pcb", "pcm"], price: 129, mrp: 249, tone: "pink", sampleRating: 4.1 }),
     paper("class-10-mathematics-sample-papers", "Mathematics", "class-10", "blue"),
     paper("class-10-science-sample-papers", "Science", "class-10", "green"),
-    paper("class-10-social-science-sample-papers", "Social Science", "class-10", "orange"),
     paper("class-12-physics-sample-papers", "Physics", "class-12", "blue"),
     paper("class-12-chemistry-sample-papers", "Chemistry", "class-12", "orange"),
     paper("class-12-biology-sample-papers", "Biology", "class-12", "green"),
