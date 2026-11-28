@@ -61,12 +61,13 @@ export function HeaderAuthButton() {
       <Link
         href="/my-purchases"
         title={`${student.name} · My Purchases`}
-        className="inline-flex h-9 items-center gap-2 rounded-xl border border-brand/40 bg-brand/10 pl-1 pr-2.5 text-xs font-semibold text-brand transition hover:bg-brand/20 sm:h-10 sm:text-sm"
+        aria-label={`${student.name} · My Purchases`}
+        className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl border border-brand/40 bg-brand/10 p-1 text-xs font-semibold text-brand transition hover:bg-brand/20 sm:h-10 sm:pr-2.5 sm:text-sm"
       >
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand text-sm font-extrabold text-ink sm:h-8 sm:w-8">
           {first.charAt(0).toUpperCase()}
         </span>
-        <span className="max-w-[5.5rem] truncate">Hi, {first}</span>
+        <span className="hidden max-w-[7rem] truncate sm:inline">Hi, {first}</span>
       </Link>
     );
   }

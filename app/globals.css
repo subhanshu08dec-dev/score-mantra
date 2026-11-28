@@ -58,7 +58,12 @@ body {
     linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
-  background-attachment: fixed, scroll, scroll;
+}
+
+/* Instant taps on phones (no double-tap-zoom delay, no grey flash) */
+a, button, summary, label, input, select, textarea, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -118,6 +123,15 @@ summary {
   filter: blur(80px);
   animation: aurora 22s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform;
+}
+/* Phones/tablets: keep the glow but stop moving it — blur animation is heavy on mobile GPUs */
+@media (max-width: 1023px), (hover: none) {
+  .aurora {
+    animation: none;
+    filter: blur(60px);
+    will-change: auto;
+  }
 }
 
 /* Yellow shine passing across text */

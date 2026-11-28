@@ -17,9 +17,9 @@ const tabs = [
 ];
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
-  const user = await getCurrentUser();
+  const [user, admin] = await Promise.all([getCurrentUser(), isAdmin()]);
   if (!user) redirect("/login?next=/admin");
-  if (!(await isAdmin())) {
+  if (!admin) {
     return (
       <section className="mx-auto max-w-lg px-5 py-24 text-center">
         <h1 className="text-2xl font-bold">Admins only</h1>

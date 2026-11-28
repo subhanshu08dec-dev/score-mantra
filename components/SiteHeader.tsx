@@ -36,7 +36,7 @@ export function Logo() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-ink/95 lg:bg-ink/80 lg:backdrop-blur-md">
       {/* Top bar */}
       <div className="border-b border-line">
         <Container className="flex h-11 items-center justify-between text-sm text-muted">
