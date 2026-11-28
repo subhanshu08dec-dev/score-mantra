@@ -152,9 +152,8 @@ summary {
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 18px rgb(250 193 14 / 0.25));
   animation: shine 5s linear infinite;
-  will-change: background-position;
+  /* No filter / will-change here: Safari (iPad/iPhone) draws a dark box behind clipped text with them */
 }
 
 .float {
