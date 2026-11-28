@@ -15,6 +15,8 @@ export type Book = {
   cover?: string; // real cover image; otherwise a styled placeholder is shown
   tone: Tone;
   dummy: boolean;
+  /** Placeholder rating for design preview. Real ratings will come from verified-buyer reviews. */
+  sampleRating?: number;
 };
 
 export const classes = {
@@ -29,16 +31,16 @@ export const streams: Record<Stream, { name: string; full: string; tone: Tone }>
 
 export const books: Book[] = [
   // ---------- Class 10 ----------
-  { slug: "class-10-mathematics", title: "Score Mantra Mathematics", subject: "Mathematics", klass: "class-10", price: 99, mrp: 99, cover: "/books/maths.webp", tone: "blue", dummy: true },
-  { slug: "class-10-science", title: "Score Mantra Science", subject: "Science", klass: "class-10", price: 99, mrp: 99, cover: "/books/science.webp", tone: "blue", dummy: true },
-  { slug: "class-10-social-science", title: "Score Mantra Social Science", subject: "Social Science", klass: "class-10", price: 99, mrp: 99, cover: "/books/social-science.webp", tone: "orange", dummy: true },
+  { slug: "class-10-mathematics", title: "Score Mantra Mathematics", subject: "Mathematics", klass: "class-10", price: 99, mrp: 99, cover: "/books/maths.webp", tone: "blue", dummy: true, sampleRating: 4.3 },
+  { slug: "class-10-science", title: "Score Mantra Science", subject: "Science", klass: "class-10", price: 99, mrp: 99, cover: "/books/science.webp", tone: "blue", dummy: true, sampleRating: 4.5 },
+  { slug: "class-10-social-science", title: "Score Mantra Social Science", subject: "Social Science", klass: "class-10", price: 99, mrp: 99, cover: "/books/social-science.webp", tone: "orange", dummy: true, sampleRating: 4.1 },
 
   // ---------- Class 12 ----------
-  { slug: "class-12-physics", title: "Score Mantra Physics", subject: "Physics", klass: "class-12", streams: ["pcb", "pcm"], price: 199, mrp: 399, tone: "blue", dummy: true },
-  { slug: "class-12-chemistry", title: "Score Mantra Chemistry", subject: "Chemistry", klass: "class-12", streams: ["pcb", "pcm"], price: 199, mrp: 399, tone: "orange", dummy: true },
-  { slug: "class-12-biology", title: "Score Mantra Biology", subject: "Biology", klass: "class-12", streams: ["pcb"], price: 199, mrp: 399, tone: "green", dummy: true },
-  { slug: "class-12-mathematics", title: "Score Mantra Mathematics", subject: "Mathematics", klass: "class-12", streams: ["pcm"], price: 199, mrp: 399, tone: "purple", dummy: true },
-  { slug: "class-12-english", title: "Score Mantra English", subject: "English", klass: "class-12", streams: ["pcb", "pcm"], price: 129, mrp: 249, tone: "pink", dummy: true },
+  { slug: "class-12-physics", title: "Score Mantra Physics", subject: "Physics", klass: "class-12", streams: ["pcb", "pcm"], price: 199, mrp: 399, tone: "blue", dummy: true, sampleRating: 4.2 },
+  { slug: "class-12-chemistry", title: "Score Mantra Chemistry", subject: "Chemistry", klass: "class-12", streams: ["pcb", "pcm"], price: 199, mrp: 399, tone: "orange", dummy: true, sampleRating: 4.0 },
+  { slug: "class-12-biology", title: "Score Mantra Biology", subject: "Biology", klass: "class-12", streams: ["pcb"], price: 199, mrp: 399, tone: "green", dummy: true, sampleRating: 4.4 },
+  { slug: "class-12-mathematics", title: "Score Mantra Mathematics", subject: "Mathematics", klass: "class-12", streams: ["pcm"], price: 199, mrp: 399, tone: "purple", dummy: true, sampleRating: 4.3 },
+  { slug: "class-12-english", title: "Score Mantra English", subject: "English", klass: "class-12", streams: ["pcb", "pcm"], price: 129, mrp: 249, tone: "pink", dummy: true, sampleRating: 4.1 },
 ];
 
 export type Bundle = {

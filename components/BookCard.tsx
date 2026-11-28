@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Book } from "@/lib/catalog";
 import { AddToCartButton } from "./cart";
-import { Eye } from "./icons";
+import { Eye, Star } from "./icons";
 import { BookCover, Pill } from "./ui";
 
 export function BookCard({ book }: { book: Book }) {
@@ -43,6 +43,25 @@ export function BookCard({ book }: { book: Book }) {
           </Link>
         </h3>
         <p className="mt-1 text-xs text-faint">{klassName} · E-book (PDF)</p>
+        {book.sampleRating && (
+          <div className="mt-1.5 flex items-center gap-1.5" title="Sample rating for preview">
+            <span className="flex gap-px" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map((i) => {
+                const fill = Math.max(0, Math.min(1, book.sampleRating! - (i - 1)));
+                return (
+                  <span key={i} className="relative h-3.5 w-3.5">
+                    <Star className="absolute inset-0 h-3.5 w-3.5 text-white/20" />
+                    <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+                      <Star className="h-3.5 w-3.5 fill-brand text-brand" />
+                    </span>
+                  </span>
+                );
+              })}
+            </span>
+            <span className="text-xs font-semibold">{book.sampleRating.toFixed(1)}</span>
+            <span className="sr-only">out of 5 (sample rating)</span>
+          </div>
+        )}
 
         <div className="mt-auto pt-3">
           <p className="flex items-baseline gap-2">
