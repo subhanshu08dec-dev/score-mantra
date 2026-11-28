@@ -206,12 +206,14 @@ export function ClassCard({
   numeral,
   title,
   meta,
+  tags,
   tone,
 }: {
   href: string;
   numeral: string;
   title: string;
   meta: string;
+  tags?: string[];
   tone: Tone;
 }) {
   return (
@@ -222,6 +224,18 @@ export function ClassCard({
       <IconTile label={numeral} tone={tone} size="lg" />
       <h3 className="mt-4 text-xl font-bold sm:mt-5 sm:text-2xl">{title}</h3>
       <p className="mt-1 text-xs text-muted sm:text-sm">{meta}</p>
+      {tags && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {tags.map((t) => (
+            <span
+              key={t}
+              className={`rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 text-[11px] font-semibold ${tones[tone].text}`}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+      )}
       <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold sm:text-base">
         Get Started
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

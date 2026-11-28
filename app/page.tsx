@@ -138,8 +138,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-3xl px-5">
           <Eyebrow icon={GraduationCap}>Choose your class</Eyebrow>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
-            <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="E-books & sample papers" tone="purple" />
-            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tone="green" />
+            <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="Maths · Science · SST" tags={["Notes", "Sample Papers"]} tone="purple" />
+            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tags={["Notes"]} tone="green" />
           </div>
 
           <div className="mt-14">

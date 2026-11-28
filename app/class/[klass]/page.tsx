@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookCard } from "@/components/BookCard";
 import { BundleOffer } from "@/components/BundleOffer";
+import { SamplePaperCard } from "@/components/SamplePaperCard";
 import { Badge, IconTile, SlashAccent } from "@/components/ui";
-import { booksFor, bundles, classes, streams, type Stream } from "@/lib/catalog";
+import { booksFor, bundles, classes, samplePapers, streams, type Stream } from "@/lib/catalog";
 
 type Klass = keyof typeof classes;
 type Props = { params: Promise<{ klass: string }> };
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function BookGrid({ items }: { items: ReturnType<typeof booksFor> }) {
   return (
-    <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+    <div className={`mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 ${items.length > 3 ? "lg:grid-cols-4" : ""}`}>
       {items.map((b) => (
         <BookCard key={b.slug} book={b} />
       ))}
@@ -36,6 +37,13 @@ export default async function ClassPage({ params }: Props) {
 
   const isTwelve = klass === "class-12";
   const order: Stream[] = ["pcb", "pcm"];
+  const papers = samplePapers.filter((p) => p.klass === klass);
+  const jumpLinks = isTwelve
+    ? order.map((s) => ({ id: s, label: streams[s].name }))
+    : [
+        { id: "notes", label: "Notes" },
+        { id: "sample-papers", label: "Sample Papers" },
+      ];
 
   return (
     <>
@@ -48,18 +56,18 @@ export default async function ClassPage({ params }: Props) {
           <p className="max-w-xl text-lg text-muted">
             {isTwelve
               ? "Choose your stream below to see the books for your subjects."
-              : "Every subject, exam-focused and 100% NCERT based. Preview before you buy."}
+              : "Notes for Maths, Science & Social Science, plus Sample Papers for exam practice."}
           </p>
 
-          {isTwelve && (
+          {(isTwelve || papers.length > 0) && (
             <nav className="mt-2 flex gap-3">
-              {order.map((s) => (
+              {jumpLinks.map((s) => (
                 <Link
-                  key={s}
-                  href={`#${s}`}
+                  key={s.id}
+                  href={`#${s.id}`}
                   className="rounded-full border border-line bg-white/[0.04] px-5 py-2 text-sm font-semibold transition hover:border-brand/50 hover:text-brand"
                 >
-                  {streams[s].name}
+                  {s.label}
                 </Link>
               ))}
             </nav>
@@ -88,7 +96,35 @@ export default async function ClassPage({ params }: Props) {
             ))}
           </div>
         ) : (
-          <BookGrid items={booksFor(klass as Klass)} />
+          <div className="space-y-20">
+            <section id="notes" className="scroll-mt-32">
+              <SlashAccent />
+              <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Notes</h2>
+                <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">
+                  Chapter-wise e-books · ₹99 each
+                </p>
+              </div>
+              <BookGrid items={booksFor(klass as Klass)} />
+            </section>
+
+            {papers.length > 0 && (
+              <section id="sample-papers" className="scroll-mt-32">
+                <SlashAccent />
+                <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Sample Papers</h2>
+                  <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">
+                    Practice in the real exam pattern
+                  </p>
+                </div>
+                <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+                  {papers.map((p) => (
+                    <SamplePaperCard key={p.slug} paper={p} />
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
         )}
 
         {bundles

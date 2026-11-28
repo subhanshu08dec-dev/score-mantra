@@ -18,7 +18,7 @@ export type Book = {
 };
 
 export const classes = {
-  "class-10": { name: "Class 10", numeral: "X", tone: "purple" as Tone, blurb: "Board exam e-books & sample papers" },
+  "class-10": { name: "Class 10", numeral: "X", tone: "purple" as Tone, blurb: "Notes & Sample Papers" },
   "class-12": { name: "Class 12", numeral: "XII", tone: "green" as Tone, blurb: "PCB & PCM streams" },
 };
 
@@ -32,8 +32,6 @@ export const books: Book[] = [
   { slug: "class-10-mathematics", title: "Score Mantra Mathematics", subject: "Mathematics", klass: "class-10", price: 99, mrp: 99, cover: "/books/maths.webp", tone: "blue", dummy: true },
   { slug: "class-10-science", title: "Score Mantra Science", subject: "Science", klass: "class-10", price: 99, mrp: 99, cover: "/books/science.webp", tone: "blue", dummy: true },
   { slug: "class-10-social-science", title: "Score Mantra Social Science", subject: "Social Science", klass: "class-10", price: 99, mrp: 99, cover: "/books/social-science.webp", tone: "orange", dummy: true },
-  { slug: "class-10-english", title: "Score Mantra English", subject: "English", klass: "class-10", price: 99, mrp: 99, tone: "pink", dummy: true },
-  { slug: "class-10-hindi", title: "Score Mantra Hindi", subject: "Hindi", klass: "class-10", price: 99, mrp: 99, tone: "yellow", dummy: true },
 
   // ---------- Class 12 ----------
   { slug: "class-12-physics", title: "Score Mantra Physics", subject: "Physics", klass: "class-12", streams: ["pcb", "pcm"], price: 199, mrp: 399, tone: "blue", dummy: true },
@@ -100,6 +98,21 @@ export function priceCart(slugs: string[]) {
 
   return { books: [...bookSet], appliedBundles, subtotal, total, savings: subtotal - total, suggestion };
 }
+
+export type SamplePaper = {
+  slug: string;
+  title: string;
+  subject: string;
+  klass: Book["klass"];
+  tone: Tone;
+  comingSoon: boolean;
+};
+
+export const samplePapers: SamplePaper[] = [
+  { slug: "class-10-mathematics-sample-papers", title: "Mathematics Sample Papers", subject: "Mathematics", klass: "class-10", tone: "blue", comingSoon: true },
+  { slug: "class-10-science-sample-papers", title: "Science Sample Papers", subject: "Science", klass: "class-10", tone: "green", comingSoon: true },
+  { slug: "class-10-social-science-sample-papers", title: "Social Science Sample Papers", subject: "Social Science", klass: "class-10", tone: "orange", comingSoon: true },
+];
 
 export function booksFor(klass: Book["klass"], stream?: Stream) {
   return books.filter((b) => b.klass === klass && (!stream || b.streams?.includes(stream)));
