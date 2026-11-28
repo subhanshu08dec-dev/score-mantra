@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Caveat } from "next/font/google";
 import { BookOpen, CheckCircle, FileText, GraduationCap } from "@/components/icons";
+import { BLUR } from "@/lib/blur";
 import { Badge, Button, FeatureCard, SectionHeading, SlashAccent } from "@/components/ui";
 
 const handwriting = Caveat({ subsets: ["latin"], weight: ["600", "700"], display: "swap" });
@@ -39,6 +40,10 @@ export default function AboutPage() {
               width={640}
               height={640}
               priority
+              quality={75}
+              sizes="(min-width: 1024px) 320px, (min-width: 640px) 288px, 224px"
+              placeholder="blur"
+              blurDataURL={BLUR["/team/anup-sir.webp"]}
               className="relative h-full w-full rounded-full object-cover ring-4 ring-ink"
             />
             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold shadow-xl">

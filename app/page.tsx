@@ -108,6 +108,7 @@ export default function HomePage() {
               alt="Score Mantra Mathematics e-book cover"
               angle={-32}
               delay={-1}
+              priority
               className="hidden [--t:18px] [--w:120px] sm:block sm:[--t:24px] sm:[--w:160px]"
             />
             <Book3D
@@ -123,6 +124,7 @@ export default function HomePage() {
               alt="Score Mantra Social Science e-book cover"
               angle={-16}
               delay={-5.5}
+              priority
               className="[--t:18px] [--w:120px] sm:[--t:24px] sm:[--w:160px]"
             />
           </div>

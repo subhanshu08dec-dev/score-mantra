@@ -1,0 +1,7 @@
+// Tiny blurred placeholders shown instantly while images load (generated from the real images).
+export const BLUR: Record<string, string> = {
+  "/books/maths.webp": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABQBQCdASoQABcAPtFUo0uoJKMhsAgBABoJbACdMoR4PxbXge4dA1xRvlK/uq3dzHCa1gAA/uwux9ibO+MBwZWuOvLhNh00e64D73w/c8GDWjBAkEVXdJE2hkIPES2tCCSsAWneRs0hQOAtJVXeohb7mnbTgjH7oDVoM1ZjFLKB7+rCKoSvbQ9OwXqja/18S/4pewruqIDVo+Ge0KJyXNxNzaLJzV0/1YFao62M1DQnlZPVe8LeqtssvGDxq4m6CxNQrTitD6AAAA==",
+  "/books/science.webp": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACwBACdASoQABcAPtFUo0uoJKMhsAgBABoJbACdMoMYJn/FsMLNH7QciO1GJbwAAP7l2vNcwsBJEUkH46dgW6jPG4+aoaowza/TfA+NTY8aGNW/dqWXAym585XMZg2QNHtY8R18JsbzFrE4L09HB+y/Wl307UffBJXYAaCSxOlEwAe6Cb4atSKpXZyOOhat/ffJGpUTR9SbL8P5/iwSYxxJDIUGt/89ssFLUL885QfmH+194ueZWS9Y6SY9ONEmoBJsoN5bPUk1Zas/Uy7xCmE0AtZH1CYqCSwAAA==",
+  "/books/social-science.webp": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAADwBACdASoQABcAPtFUo0uoJKMhsAgBABoJbACdMoMYA0b528WWs7jEAt2YKhMQ84AA/uwx+KFJyuL2KyREQRUkGcqmGvI0Dbcy9+d8g3JK2sSCzJ06BfyJFM/iIaDmA7K13nNi86FWB7j3vzt9Ei/R1+wUcZwqLOzilyfLe1Ckek+8jbhIcnf2fucYHkC0cKp+uM5+WtC+VSPk5bG1zLgl7H+5Oq/dFzOSuT2juI0OFHPZnOR7QUbAQV6V2cPvnzAt8zePFyJ4tp30AAA=",
+  "/team/anup-sir.webp": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQABAAAsBMJbACdAEUi9TZqQUAAP7zN7O1vyVAiSitrz8BXcetboieD8mhfmEw7SLi35J+vOHl/B26BJyaqQmWp1h6szP5QZniz/Hb528dwuxsz/e8IIdcsWgPgAAA"
+};

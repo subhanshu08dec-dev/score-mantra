@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, ReactNode, SVGProps } from "react";
+import { BLUR } from "@/lib/blur";
 import { ArrowRight } from "./icons";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -400,7 +401,17 @@ export function Book3D({
         <div className="book3d-back" />
         <div className="book3d-pages" />
         <div className="book3d-front">
-          <Image src={src} alt={alt} fill sizes="(min-width: 640px) 200px, 130px" priority={priority} className="object-cover" />
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(min-width: 640px) 250px, 160px"
+            quality={70}
+            priority={priority}
+            placeholder={BLUR[src] ? "blur" : "empty"}
+            blurDataURL={BLUR[src]}
+            className="object-cover"
+          />
         </div>
       </div>
       <div className="book3d-floor" style={timing} />

@@ -195,6 +195,7 @@ summary {
 }
 .book3d-front {
   position: absolute;
+  background: linear-gradient(160deg, #1e2a4a, #0b1430);
   inset: 0;
   border-radius: 2px 4px 4px 2px;
   overflow: hidden;
