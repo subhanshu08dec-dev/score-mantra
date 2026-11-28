@@ -133,15 +133,18 @@ export default async function ClassPage({ params }: Props) {
               <SectionTitle title="Notes" sub="Chapter-wise e-books" />
               <Grid items={notes} />
             </section>
+            {/* Combo: right after the notes, before sample papers */}
+            {catalog.bundles
+              .filter((b) => b.klass === klass)
+              .map((b) => (
+                <div key={b.slug} className="-mt-4">
+                  <BundleOffer bundle={b} catalog={catalog} />
+                </div>
+              ))}
             {papersSection}
           </div>
         )}
 
-        {catalog.bundles
-          .filter((b) => b.klass === klass)
-          .map((b) => (
-            <BundleOffer key={b.slug} bundle={b} catalog={catalog} />
-          ))}
       </div>
     </>
   );
