@@ -7,17 +7,13 @@ export function SamplePaperCard({ paper }: { paper: Book }) {
     <article className="reveal flex h-full flex-col rounded-card border border-line bg-white/[0.02] p-3 sm:p-4">
       <div className="relative">
         <BookCover klass="Sample Papers" subject={paper.subject} tone={paper.tone} className="rounded-xl" />
-        {paper.comingSoon && (
-          <span className="absolute left-2 top-2 rounded-md bg-brand px-2 py-0.5 text-xs font-bold text-ink">
-            Coming soon
-          </span>
-        )}
       </div>
       <div className="mt-3 flex flex-1 flex-col px-1">
         <div className="flex min-h-[1.375rem] flex-wrap gap-1.5">
           <Pill tone={paper.tone}>{paper.subject}</Pill>
+          {paper.comingSoon && <Pill tone="yellow">Coming soon</Pill>}
         </div>
-        <h3 className="mt-2 line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-tight sm:min-h-[2.75rem] sm:text-base">
+        <h3 className="mt-2 line-clamp-2 min-h-[2.6em] overflow-hidden text-sm font-semibold leading-[1.3] sm:text-base">
           {paper.title}
         </h3>
         <p className="mt-1 text-xs text-faint">{paper.klass === "class-10" ? "Class 10" : "Class 12"} · Exam-pattern practice</p>

@@ -25,11 +25,6 @@ export function BookCard({ book }: { book: Book }) {
         ) : (
           <BookCover klass={klassName} subject={book.subject} tone={book.tone} className="rounded-xl" />
         )}
-        {off > 0 && (
-          <span className="absolute left-2 top-2 rounded-md bg-brand px-2 py-0.5 text-xs font-bold text-ink">
-            {off}% OFF
-          </span>
-        )}
       </Link>
 
       <div className="mt-3 flex flex-1 flex-col px-1">
@@ -38,7 +33,7 @@ export function BookCard({ book }: { book: Book }) {
           {book.dummy && !book.comingSoon && <Pill tone="yellow">Sample</Pill>}
           {book.comingSoon && <Pill tone="yellow">Soon</Pill>}
         </div>
-        <h3 className="mt-2 line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-tight sm:min-h-[2.75rem] sm:text-base">
+        <h3 className="mt-2 line-clamp-2 min-h-[2.6em] overflow-hidden text-sm font-semibold leading-[1.3] sm:text-base">
           <Link href={`/books/${book.slug}`} className="hover:text-brand">
             {book.title}
           </Link>
@@ -65,9 +60,10 @@ export function BookCard({ book }: { book: Book }) {
         )}
 
         <div className="mt-auto pt-3">
-          <p className="flex items-baseline gap-2">
+          <p className="flex flex-wrap items-baseline gap-x-2">
             <span className="text-lg font-bold">₹{book.price}</span>
             {book.mrp > book.price && <span className="text-sm text-faint line-through">₹{book.mrp}</span>}
+            {off > 0 && <span className="text-xs font-bold text-green-300">{off}% off</span>}
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Link
