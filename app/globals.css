@@ -32,6 +32,18 @@
   --radius-card: 1rem;
 }
 
+html,
+body {
+  overflow-x: clip; /* no sideways wobble from glows on phones */
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
 html {
   color-scheme: dark;
   background: var(--color-ink);

@@ -32,7 +32,7 @@ export default async function ExamComingSoon({ params }: Props) {
       <div className="mx-auto flex max-w-xl flex-col items-center px-5 text-center">
         <SlashAccent />
         <Badge dot>Coming soon</Badge>
-        <h1 className="mt-6 text-5xl font-extrabold tracking-tight sm:text-6xl">
+        <h1 className="mt-6 text-[clamp(2.25rem,9vw,3.75rem)] font-extrabold leading-tight tracking-tight">
           {e.name} <span className="text-brand">Resources</span>
         </h1>
         <p className="mt-3 text-sm uppercase tracking-[0.2em] text-faint">{e.full}</p>

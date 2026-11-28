@@ -16,13 +16,13 @@ export function BundleOffer({ bundle }: { bundle: Bundle }) {
         <div>
           <SlashAccent />
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Combo offer</p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             Why pay more when you can get all three for <span className="text-shine">₹{bundle.price}</span>?
           </h2>
 
           <ul className="mt-6 space-y-2.5">
             {items.map((b) => (
-              <li key={b.slug} className="flex items-center gap-3 text-muted">
+              <li key={b.slug} className="flex items-center gap-3 text-sm text-muted sm:text-base">
                 <CheckCircle className="h-5 w-5 shrink-0 text-brand" />
                 {b.title}
                 <span className="ml-auto text-sm text-faint line-through">₹{b.price}</span>
@@ -32,13 +32,13 @@ export function BundleOffer({ bundle }: { bundle: Bundle }) {
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
             <p className="flex items-baseline gap-3">
-              <span className="text-4xl font-extrabold">₹{bundle.price}</span>
+              <span className="text-3xl font-extrabold sm:text-4xl">₹{bundle.price}</span>
               <span className="text-lg text-faint line-through">₹{full}</span>
               <span className="rounded-md bg-green-500/15 px-2 py-0.5 text-sm font-semibold text-green-300">
                 Save ₹{full - bundle.price}
               </span>
             </p>
-            <AddToCartButton slug={bundle.slug} label="Add Combo to Cart" className="h-12 px-6 text-base" />
+            <AddToCartButton slug={bundle.slug} label="Add Combo to Cart" className="h-12 w-full px-6 text-base sm:w-auto" />
           </div>
           <p className="mt-4 text-xs text-faint">
             Already added one or two of these? Add the rest and the combo price applies automatically.
@@ -46,11 +46,11 @@ export function BundleOffer({ bundle }: { bundle: Bundle }) {
         </div>
 
         {/* stacked covers */}
-        <div className="relative mx-auto h-56 w-64 sm:h-64 sm:w-72">
+        <div className="relative mx-auto h-48 w-56 sm:h-64 sm:w-72 md:order-none -order-1">
           {items.map((b, i) => (
             <div
               key={b.slug}
-              className="float absolute top-0 w-32 overflow-hidden rounded-md shadow-[10px_16px_30px_-10px_rgb(0_0_0/0.9)] ring-1 ring-white/15 sm:w-36"
+              className="float absolute top-0 w-28 overflow-hidden rounded-md shadow-[10px_16px_30px_-10px_rgb(0_0_0/0.9)] ring-1 ring-white/15 sm:w-36"
               style={{
                 left: `${i * 26}%`,
                 zIndex: i === 1 ? 3 : 2 - i,

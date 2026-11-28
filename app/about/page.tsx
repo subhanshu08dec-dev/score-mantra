@@ -27,7 +27,7 @@ export default function AboutPage() {
 
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[auto_1fr] lg:gap-16">
           {/* Photo in a circle with a slowly turning ring */}
-          <div className="relative mx-auto h-64 w-64 sm:h-80 sm:w-80">
+          <div className="relative mx-auto h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80">
             <div
               aria-hidden="true"
               className="absolute -inset-4 spin-slow rounded-full border-2 border-dashed border-brand/40"
@@ -48,7 +48,7 @@ export default function AboutPage() {
 
           <div className="text-center lg:text-left">
             <Badge dot>About Us</Badge>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-6xl">
+            <h1 className="mt-6 text-[clamp(2.25rem,9vw,3.75rem)] font-extrabold leading-tight tracking-tight">
               Meet <span className="text-shine">Anup Sir</span>
             </h1>
             <p className="mt-2 text-sm font-medium uppercase tracking-[0.25em] text-faint">

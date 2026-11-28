@@ -56,7 +56,7 @@ export default function ContactPage() {
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="text-center">
           <Badge dot>Contact Us</Badge>
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-6xl">
+          <h1 className="mt-6 text-[clamp(2.25rem,9vw,3.75rem)] font-extrabold leading-tight tracking-tight">
             We&apos;re here to <span className="text-shine">help</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">

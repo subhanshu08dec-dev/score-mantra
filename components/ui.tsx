@@ -88,8 +88,8 @@ export function SectionHeading({
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <SlashAccent />
-      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-3 text-lg leading-relaxed text-muted">{subtitle}</p>}
+      <h2 className="text-[1.75rem] font-bold leading-tight tracking-tight sm:text-4xl">{title}</h2>
+      {subtitle && <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">{subtitle}</p>}
     </div>
   );
 }
@@ -217,12 +217,12 @@ export function ClassCard({
   return (
     <Link
       href={href}
-      className={`reveal group flex flex-col rounded-card border bg-gradient-to-b p-5 transition duration-300 hover:-translate-y-1 sm:p-6 ${tones[tone].card}`}
+      className={`reveal group flex h-full flex-col rounded-card border bg-gradient-to-b p-4 transition duration-300 hover:-translate-y-1 sm:p-6 ${tones[tone].card}`}
     >
       <IconTile label={numeral} tone={tone} size="lg" />
-      <h3 className="mt-5 text-2xl font-bold">{title}</h3>
-      <p className="mt-1 text-sm text-muted">{meta}</p>
-      <span className="mt-6 inline-flex items-center gap-2 font-semibold">
+      <h3 className="mt-4 text-xl font-bold sm:mt-5 sm:text-2xl">{title}</h3>
+      <p className="mt-1 text-xs text-muted sm:text-sm">{meta}</p>
+      <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold sm:text-base">
         Get Started
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </span>
@@ -242,7 +242,7 @@ export function FeatureCard({
   tone?: Tone;
 }) {
   return (
-    <div className={`reveal rounded-card border bg-gradient-to-b p-6 transition duration-300 sm:p-7 ${tones[tone].card}`}>
+    <div className={`reveal h-full rounded-card border bg-gradient-to-b p-6 transition duration-300 sm:p-7 ${tones[tone].card}`}>
       <IconTile icon={icon} tone={tone} />
       <h3 className="mt-6 text-xl font-semibold sm:text-2xl">{title}</h3>
       <p className="mt-3 leading-relaxed text-muted">{children}</p>
@@ -284,14 +284,16 @@ export function ExamCard({
   return (
     <Link
       href={href}
-      className={`reveal group relative flex flex-col rounded-card border bg-gradient-to-b p-5 opacity-80 transition duration-300 hover:-translate-y-1 hover:opacity-100 ${tones[tone].card}`}
+      className={`reveal group relative flex h-full flex-col rounded-card border bg-gradient-to-b p-4 sm:p-5 opacity-80 transition duration-300 hover:-translate-y-1 hover:opacity-100 ${tones[tone].card}`}
     >
-      <span className="absolute right-3 top-3 rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand">
-        Coming soon
-      </span>
       <IconTile label={short} tone={tone} />
       <h3 className="mt-4 text-lg font-bold">{title}</h3>
       <p className="mt-0.5 text-xs text-muted">{meta}</p>
+      <span className="mt-auto w-fit pt-4">
+        <span className="block rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand">
+          Coming soon
+        </span>
+      </span>
     </Link>
   );
 }

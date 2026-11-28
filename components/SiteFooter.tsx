@@ -20,7 +20,7 @@ const columns = [
     links: [
       { href: "/about", label: "About Us" },
       { href: "/contact", label: "Contact Us" },
-      { href: "/dashboard", label: "My Dashboard" },
+      { href: "/my-purchases", label: "My Purchases" },
     ],
   },
   {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./ui";
-import { Close, LogIn, Menu } from "./icons";
+import { BookOpen, Close, LogIn, Menu } from "./icons";
 import { contact, TelegramLogo, WhatsAppLogo } from "./brand";
 import { CartLink } from "./cart";
 
@@ -19,13 +19,13 @@ const socials = [
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label="Score Mantra home">
-      <Image src="/logo-mark.png" alt="" width={327} height={183} priority className="h-8 w-auto" />
-      <span className="flex flex-col leading-none">
-        <span className="text-lg font-extrabold tracking-wide">
+    <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Score Mantra home">
+      <Image src="/logo-mark.png" alt="" width={327} height={183} priority className="h-6 w-auto sm:h-8" />
+      <span className="flex flex-col whitespace-nowrap leading-none">
+        <span className="text-[15px] font-extrabold tracking-wide sm:text-lg">
           SCORE <span className="text-brand">MANTRA</span>
         </span>
-        <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.25em] text-faint">
+        <span className="mt-1 text-[8.5px] font-medium uppercase tracking-[0.2em] text-faint sm:text-[10px] sm:tracking-[0.25em]">
           by Disaster Classes
         </span>
       </span>
@@ -61,10 +61,10 @@ export function SiteHeader() {
       </div>
 
       {/* Main bar */}
-      <Container className="flex h-16 items-center justify-between gap-4">
+      <Container className="flex h-16 items-center justify-between gap-3">
         <Logo />
 
-        <nav className="hidden items-center gap-8 text-sm font-medium text-muted md:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-muted lg:flex">
           {navLinks.map((l) => (
             <Link key={l.href} href={l.href} className="transition hover:text-text">
               {l.label}
@@ -72,7 +72,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           <CartLink />
           <Link
             href="/login"
@@ -84,7 +84,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Mobile menu (works without JavaScript) */}
-          <details className="group relative md:hidden">
+          <details className="group relative lg:hidden">
             <summary
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-line bg-white/[0.03] transition hover:bg-white/[0.08]"
               aria-label="Open menu"
@@ -92,7 +92,7 @@ export function SiteHeader() {
               <Menu className="h-5 w-5 group-open:hidden" />
               <Close className="hidden h-5 w-5 group-open:block" />
             </summary>
-            <nav className="absolute right-0 top-12 w-56 overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-2xl shadow-black/60">
+            <nav className="absolute right-0 top-12 w-60 overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-2xl shadow-black/60">
               {navLinks.map((l) => (
                 <Link
                   key={l.href}
@@ -102,6 +102,21 @@ export function SiteHeader() {
                   {l.label}
                 </Link>
               ))}
+              <div className="my-2 border-t border-line" />
+              <Link
+                href="/my-purchases"
+                className="flex items-center gap-2.5 rounded-lg px-4 py-3 text-sm font-semibold text-brand transition hover:bg-brand/10"
+              >
+                <BookOpen className="h-4 w-4" />
+                My Purchases
+              </Link>
+              <Link
+                href="/login"
+                className="flex items-center gap-2.5 rounded-lg px-4 py-3 text-sm font-medium text-muted transition hover:bg-white/[0.05] hover:text-text"
+              >
+                <LogIn className="h-4 w-4" />
+                Login / Sign up
+              </Link>
             </nav>
           </details>
         </div>

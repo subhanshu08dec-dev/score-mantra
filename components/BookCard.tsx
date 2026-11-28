@@ -10,7 +10,7 @@ export function BookCard({ book }: { book: Book }) {
   const klassName = book.klass === "class-10" ? "Class 10" : "Class 12";
 
   return (
-    <article className="reveal group flex flex-col rounded-card border border-line bg-white/[0.02] p-3 transition duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-4">
+    <article className="reveal group flex h-full flex-col rounded-card border border-line bg-white/[0.02] p-3 transition duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-4">
       <Link href={`/books/${book.slug}`} className="relative block overflow-hidden rounded-xl bg-surface">
         {book.cover ? (
           <div className="relative aspect-[3/4]">
@@ -33,11 +33,11 @@ export function BookCard({ book }: { book: Book }) {
       </Link>
 
       <div className="mt-3 flex flex-1 flex-col px-1">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex min-h-[1.375rem] flex-wrap gap-1.5">
           <Pill tone={book.tone}>{book.subject}</Pill>
           {book.dummy && <Pill tone="yellow">Sample</Pill>}
         </div>
-        <h3 className="mt-2 text-sm font-semibold leading-snug sm:text-base">
+        <h3 className="mt-2 line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-tight sm:min-h-[2.75rem] sm:text-base">
           <Link href={`/books/${book.slug}`} className="hover:text-brand">
             {book.title}
           </Link>

@@ -42,7 +42,7 @@ export default async function ClassPage({ params }: Props) {
       <section className="border-b border-line pb-10 pt-12 sm:pt-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 text-center sm:px-8">
           <IconTile label={c.numeral} tone={c.tone} size="lg" />
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="text-[clamp(2rem,8vw,3.25rem)] font-extrabold leading-tight tracking-tight">
             {c.name} <span className="text-shine">E-Books</span>
           </h1>
           <p className="max-w-xl text-lg text-muted">

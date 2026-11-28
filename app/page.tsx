@@ -65,19 +65,19 @@ export default function DesignSystemPage() {
         </div>
         <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
           <Badge dot>By Disaster Classes</Badge>
-          <h1 className="mt-8 text-5xl font-extrabold tracking-tight sm:text-7xl">
+          <h1 className="mt-8 whitespace-nowrap text-[clamp(2rem,10vw,4.75rem)] font-extrabold leading-none tracking-tight">
             SCORE <span className="text-shine">MANTRA</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
             Premium e-books &amp; sample papers.
             <br />
             Learn with clarity. Prepare with confidence. Crack your exams.
           </p>
-          <div className="mt-10 flex w-full max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+          <div className="mt-10 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
             <Button href="#classes" icon={BookOpen}>Explore E-Books</Button>
             <Button href="#cards" variant="secondary" iconRight={Eye}>Free Previews</Button>
           </div>
-          <p className="mt-10 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.35em] text-muted">
+          <p className="mt-10 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted sm:gap-3 sm:text-xs sm:tracking-[0.35em]">
             Learn <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Prepare{" "}
             <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Crack
           </p>
@@ -119,14 +119,14 @@ export default function DesignSystemPage() {
       <section id="classes" className="pb-16">
         <div className="mx-auto max-w-3xl px-5">
           <Eyebrow icon={GraduationCap}>Choose your class</Eyebrow>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
             <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="E-books & sample papers" tone="purple" />
             <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tone="green" />
           </div>
 
           <div className="mt-14">
             <Eyebrow icon={Star}>Competitive exams</Eyebrow>
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
               <ExamCard href="/exams/jee" short="JEE" title="JEE" meta="Main & Advanced" tone="orange" />
               <ExamCard href="/exams/neet" short="NEET" title="NEET" meta="Medical entrance" tone="pink" />
               <ExamCard href="/exams/cuet" short="CUET" title="CUET" meta="University entrance" tone="blue" />
