@@ -14,7 +14,19 @@ function useStudent() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const supabase = createClient();
+    // Never break the page if login isn't configured or Supabase is unreachable.
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+      setReady(true);
+      return;
+    }
+    let supabase: ReturnType<typeof createClient>;
+    try {
+      supabase = createClient();
+    } catch (err) {
+      console.error("[auth] could not start", err);
+      setReady(true);
+      return;
+    }
     const toStudent = (u: { email?: string; user_metadata?: Record<string, unknown> } | null | undefined): Student =>
       u
         ? {
@@ -24,10 +36,11 @@ function useStudent() {
           }
         : null;
 
-    supabase.auth.getSession().then(({ data }) => {
-      setStudent(toStudent(data.session?.user));
-      setReady(true);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setStudent(toStudent(data.session?.user)))
+      .catch(() => setStudent(null))
+      .finally(() => setReady(true));
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       setStudent(toStudent(session?.user));
       setReady(true);
@@ -77,7 +90,11 @@ export function MenuLogout() {
   if (!student) return null;
 
   async function logout() {
-    await createClient().auth.signOut();
+    try {
+      await createClient().auth.signOut();
+    } catch (err) {
+      console.error("[auth] logout failed", err);
+    }
     router.push("/");
     router.refresh();
   }
