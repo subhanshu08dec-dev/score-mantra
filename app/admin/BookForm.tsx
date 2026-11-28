@@ -34,12 +34,11 @@ async function upload(bucket: "covers" | "previews" | "books", file: File, prefi
   return path;
 }
 
-export function BookForm({ initial, coverUrl, previewUrl }: { initial: BookInput; coverUrl?: string; previewUrl?: string }) {
+export function BookForm({ initial, coverUrl }: { initial: BookInput; coverUrl?: string; previewUrl?: string }) {
   const router = useRouter();
   const [b, setB] = useState<BookInput>(initial);
   const [slugTouched, setSlugTouched] = useState(Boolean(initial.id));
   const [cover, setCover] = useState<File | null>(null);
-  const [preview, setPreview] = useState<File | null>(null);
   const [pdf, setPdf] = useState<File | null>(null);
   const [busy, setBusy] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -62,10 +61,6 @@ export function BookForm({ initial, coverUrl, previewUrl }: { initial: BookInput
         setBusy("Uploading cover…");
         next.cover_path = await upload("covers", cover, slug);
       }
-      if (preview) {
-        setBusy("Uploading preview PDF…");
-        next.preview_path = await upload("previews", preview, slug);
-      }
       if (pdf) {
         setBusy("Uploading full PDF (this can take a minute)…");
         next.pdf_path = await upload("books", pdf, slug);
@@ -75,7 +70,6 @@ export function BookForm({ initial, coverUrl, previewUrl }: { initial: BookInput
       if (!res.ok) throw new Error(res.error);
       setMsg({ ok: true, text: "Saved! The website updates within a few seconds." });
       setCover(null);
-      setPreview(null);
       setPdf(null);
       if (!b.id && res.id) router.replace(`/admin/books/${res.id}`);
       else {
@@ -250,9 +244,8 @@ export function BookForm({ initial, coverUrl, previewUrl }: { initial: BookInput
         />
       </Field>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-2">
         {fileRow("Cover image", "JPG / PNG / WEBP, portrait", "image/*", b.cover_path, cover, setCover, coverUrl)}
-        {fileRow("Free preview PDF", "Only the free pages (e.g. first 10). Public.", "application/pdf", b.preview_path, preview, setPreview, previewUrl)}
         {fileRow("Full book PDF", "PRIVATE. Only buyers can read it. Max 50 MB.", "application/pdf", b.pdf_path, pdf, setPdf)}
       </div>
 

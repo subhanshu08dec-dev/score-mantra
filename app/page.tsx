@@ -25,11 +25,12 @@ import {
   SectionHeading,
   StatGrid,
 } from "@/components/ui";
+import { DemoNotes } from "@/components/DemoNotes";
 import { Reviews } from "@/components/Reviews";
 
 const steps = [
   { icon: GraduationCap, title: "Choose your class", text: "Pick Class 10, or Class 12 PCB / PCM, and find your subject." },
-  { icon: Eye, title: "Preview for free", text: "Read sample pages first, so you know exactly what you're buying." },
+  { icon: Eye, title: "Try free demo notes", text: "Read or download our free demo notes to see the style first." },
   { icon: BookOpen, title: "Buy & read instantly", text: "Pay securely and read right away from ☰ → My Purchases." },
 ];
 
@@ -44,7 +45,7 @@ const faqs = [
   },
   {
     q: "Can I see the book before buying?",
-    a: "Yes. Every book has free preview pages so you can check the content and language first.",
+    a: "Yes. Read or download our free demo notes on the homepage to check the content, language and style first.",
   },
   {
     q: "Are the books based on NCERT?",
@@ -93,7 +94,7 @@ export default function HomePage() {
           </p>
           <div className="mt-10 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
             <Button href="#classes" icon={BookOpen}>Explore E-Books</Button>
-            <Button href="#cards" variant="secondary" iconRight={Eye}>Free Previews</Button>
+            <Button href="#free-demo" variant="secondary" iconRight={Eye}>Free Demo Notes</Button>
           </div>
           <p className="mt-10 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted sm:gap-3 sm:text-xs sm:tracking-[0.35em]">
             Learn <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Prepare{" "}
@@ -168,6 +169,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Free demo notes */}
+      <DemoNotes />
+
       {/* 4. Feature cards */}
       <Section id="cards">
         <SectionHeading
@@ -181,8 +185,8 @@ export default function HomePage() {
           <FeatureCard icon={FileText} title="Sample Papers" tone="purple">
             Exam-pattern papers with detailed solutions to practise like the real thing.
           </FeatureCard>
-          <FeatureCard icon={Eye} title="Preview Before You Buy" tone="orange">
-            Read free sample pages of every book so you know exactly what you get.
+          <FeatureCard icon={Eye} title="Free Demo Notes" tone="orange">
+            Read or download free demo notes so you know exactly what Score Mantra notes look like.
           </FeatureCard>
           <FeatureCard icon={Download} title="Instant Access" tone="green">
             Your book unlocks in My Purchases the moment payment is confirmed. Read it right away.
@@ -269,7 +273,7 @@ export default function HomePage() {
               Start scoring more, <span className="text-brand">today</span>.
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-muted">
-              Preview any book for free. Buy only when you are sure.
+              Try the free demo notes first. Buy only when you are sure.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button href="/class/class-10" icon={BookOpen}>Class 10 Books</Button>

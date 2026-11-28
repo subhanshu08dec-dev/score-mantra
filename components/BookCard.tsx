@@ -71,11 +71,11 @@ export function BookCard({ book }: { book: Book }) {
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Link
-              href={`/books/${book.slug}#preview`}
+              href={`/books/${book.slug}`}
               className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-white/[0.03] text-xs font-semibold transition hover:border-white/25 sm:text-sm"
             >
               <Eye className="h-4 w-4" />
-              Preview
+              Details
             </Link>
             {book.comingSoon ? (
               <span className="inline-flex h-9 items-center justify-center rounded-lg border border-line bg-white/[0.03] text-xs font-semibold text-faint sm:text-sm">

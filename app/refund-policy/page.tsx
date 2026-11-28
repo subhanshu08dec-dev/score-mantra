@@ -13,7 +13,7 @@ export default function RefundPolicyPage() {
       intro={
         <p>
           Score Mantra sells digital books that are unlocked in your account immediately after payment. Please use the
-          free preview pages to check a book before buying.
+          free demo notes on the homepage to check the style before buying.
         </p>
       }
     >

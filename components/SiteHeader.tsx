@@ -40,7 +40,8 @@ export function SiteHeader() {
       {/* Top bar */}
       <div className="border-b border-line">
         <Container className="flex h-11 items-center justify-between text-sm text-muted">
-          <nav className="flex gap-6">
+          <nav className="flex gap-4 sm:gap-6">
+            <Link href="/" className="transition hover:text-text">Home</Link>
             <Link href="/about" className="transition hover:text-text">About Us</Link>
             <Link href="/contact" className="transition hover:text-text">Contact Us</Link>
           </nav>

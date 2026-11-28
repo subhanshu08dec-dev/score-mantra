@@ -72,9 +72,9 @@ export default function TermsPage() {
         </p>
       </Clause>
 
-      <Clause n={5} title="Free previews and sample content">
+      <Clause n={5} title="Free demo notes">
         <p>
-          Free preview pages are provided so you can judge the content before buying. Previews are also protected by
+          Free demo notes are provided so you can judge the content before buying. They are also protected by
           these terms.
         </p>
       </Clause>

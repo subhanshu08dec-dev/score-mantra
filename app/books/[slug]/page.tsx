@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/cart";
-import { BookOpen, CheckCircle, Eye, FileText, Lock, Star } from "@/components/icons";
-import { PreviewViewer } from "@/components/PreviewViewer";
+import { BookOpen, CheckCircle, FileText, Lock, Star } from "@/components/icons";
 import { Book3D, BookCover, Pill, SlashAccent } from "@/components/ui";
 import { classes, findBook, streams } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
@@ -141,6 +140,13 @@ export default async function BookPage({ params }: Props) {
                   </p>
                 )}
                 <p className="mt-3 text-xs text-faint">
+                  Not sure yet?{" "}
+                  <Link href="/#free-demo" className="text-brand underline">
+                    Try our free demo notes
+                  </Link>
+                  .
+                </p>
+                <p className="mt-1 text-xs text-faint">
                   Already bought it? Open it from ☰ → <Link href="/my-purchases" className="underline">My Purchases</Link>.
                 </p>
               </>
@@ -150,24 +156,6 @@ export default async function BookPage({ params }: Props) {
       </section>
 
       <div className="mx-auto max-w-6xl space-y-16 px-5 py-14 sm:px-8 sm:py-20">
-        {/* Preview */}
-        <section id="preview" className="scroll-mt-32">
-          <SlashAccent />
-          <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:text-3xl">
-            <Eye className="h-7 w-7 text-brand" /> Free Preview
-          </h2>
-          <p className="mt-2 text-muted">Read a few pages before you buy.</p>
-          <div className="mt-6">
-            {book.previewUrl ? (
-              <PreviewViewer url={book.previewUrl} />
-            ) : (
-              <div className="rounded-2xl border border-dashed border-line bg-white/[0.02] px-6 py-14 text-center text-muted">
-                Preview pages will be added here soon.
-              </div>
-            )}
-          </div>
-        </section>
-
         {/* Chapters */}
         {book.chapters && book.chapters.length > 0 && (
           <section>
