@@ -144,7 +144,7 @@ export default function HomePage() {
           <Eyebrow icon={GraduationCap}>Choose your class</Eyebrow>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
             <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="Maths · Science · SST" tags={["Notes", "Sample Papers"]} tone="purple" offer={{ label: "Combo: 3 books for", price: 199, was: 297 }} />
-            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tags={["Sample Papers", "Notes"]} tone="green" offer={{ label: "Combo: 6 books for", price: 399, was: 594 }} />
+            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tags={["Sample Papers", "Notes"]} tone="green" offer={{ label: "Combo: 6 books for", price: 299, was: 594 }} />
           </div>
 
           <div className="mt-14">
