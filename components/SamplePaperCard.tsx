@@ -1,8 +1,8 @@
-import type { SamplePaper } from "@/lib/catalog";
+import type { Book } from "@/lib/catalog";
 import { FileText } from "./icons";
 import { BookCover, Pill } from "./ui";
 
-export function SamplePaperCard({ paper }: { paper: SamplePaper }) {
+export function SamplePaperCard({ paper }: { paper: Book }) {
   return (
     <article className="reveal flex h-full flex-col rounded-card border border-line bg-white/[0.02] p-3 sm:p-4">
       <div className="relative">

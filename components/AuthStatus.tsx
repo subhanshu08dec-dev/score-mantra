@@ -87,6 +87,15 @@ export function HeaderAuthButton() {
 export function MenuLogout() {
   const { student } = useStudent();
   const router = useRouter();
+  const [admin, setAdmin] = useState(false);
+
+  useEffect(() => {
+    if (!student) return setAdmin(false);
+    createClient()
+      .rpc("is_admin")
+      .then(({ data }) => setAdmin(data === true), () => setAdmin(false));
+  }, [student]);
+
   if (!student) return null;
 
   async function logout() {
@@ -101,6 +110,14 @@ export function MenuLogout() {
 
   return (
     <>
+      {admin && (
+        <Link
+          href="/admin"
+          className="flex items-center gap-2.5 rounded-lg px-4 py-3 text-sm font-semibold text-text transition hover:bg-white/[0.05]"
+        >
+          ⚙️ Admin Dashboard
+        </Link>
+      )}
       <p className="truncate px-4 pb-1 pt-2 text-xs text-faint">{student.email}</p>
       <button
         type="button"

@@ -236,3 +236,10 @@ summary {
     animation: none !important;
   }
 }
+
+/* Books cannot be printed from the reader */
+@media print {
+  .reader-protect {
+    display: none !important;
+  }
+}

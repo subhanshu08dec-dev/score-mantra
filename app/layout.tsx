@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppFloat } from "@/components/brand";
 import { CartProvider } from "@/components/cart";
+import { getCatalog } from "@/lib/data";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -26,15 +27,19 @@ export const viewport: Viewport = {
   themeColor: "#0a0a0b",
 };
 
-export default function RootLayout({
+// Catalogue is cached and refreshed every 5 minutes (and instantly when the admin saves).
+export const revalidate = 300;
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const catalog = await getCatalog();
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <CartProvider>
+        <CartProvider catalog={catalog}>
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

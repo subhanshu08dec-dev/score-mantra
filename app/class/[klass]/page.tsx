@@ -5,9 +5,11 @@ import { BookCard } from "@/components/BookCard";
 import { BundleOffer } from "@/components/BundleOffer";
 import { SamplePaperCard } from "@/components/SamplePaperCard";
 import { Badge, IconTile, SlashAccent } from "@/components/ui";
-import { booksFor, bundles, classes, samplePapers, streams, type Stream } from "@/lib/catalog";
+import { classes, streams, type Book, type Klass, type Stream } from "@/lib/catalog";
+import { getCatalog } from "@/lib/data";
 
-type Klass = keyof typeof classes;
+export const revalidate = 300;
+
 type Props = { params: Promise<{ klass: string }> };
 
 export function generateStaticParams() {
@@ -18,16 +20,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { klass } = await params;
   const c = classes[klass as Klass];
   return { title: c ? `${c.name} E-Books` : "Class" };
-}
-
-function BookGrid({ items }: { items: ReturnType<typeof booksFor> }) {
-  return (
-    <div className={`mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 ${items.length > 3 ? "lg:grid-cols-4" : ""}`}>
-      {items.map((b) => (
-        <BookCard key={b.slug} book={b} />
-      ))}
-    </div>
-  );
 }
 
 function SectionTitle({ title, sub }: { title: string; sub: string }) {
@@ -42,33 +34,54 @@ function SectionTitle({ title, sub }: { title: string; sub: string }) {
   );
 }
 
-function PapersSection({ papers }: { papers: typeof samplePapers }) {
+function Grid({ items, wide = false }: { items: Book[]; wide?: boolean }) {
   return (
-    <section id="sample-papers" className="scroll-mt-32">
-      <SectionTitle title="Sample Papers" sub="Practice in the real exam pattern" />
-      <div className={`mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 ${papers.length > 3 ? "lg:grid-cols-5" : ""}`}>
-        {papers.map((p) => (
-          <SamplePaperCard key={p.slug} paper={p} />
-        ))}
-      </div>
-    </section>
+    <div
+      className={`mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 ${
+        items.length > 3 ? (wide ? "lg:grid-cols-5" : "lg:grid-cols-4") : ""
+      }`}
+    >
+      {items.map((b) =>
+        b.kind === "sample-paper" && b.comingSoon ? (
+          <SamplePaperCard key={b.slug} paper={b} />
+        ) : (
+          <BookCard key={b.slug} book={b} />
+        ),
+      )}
+    </div>
   );
 }
 
 export default async function ClassPage({ params }: Props) {
-  const { klass } = await params;
-  const c = classes[klass as Klass];
+  const { klass: raw } = await params;
+  const c = classes[raw as Klass];
   if (!c) notFound();
+  const klass = raw as Klass;
 
+  const catalog = await getCatalog();
+  const inClass = catalog.books.filter((b) => b.klass === klass);
+  const notes = inClass.filter((b) => b.kind === "notes");
+  const papers = inClass.filter((b) => b.kind === "sample-paper");
   const isTwelve = klass === "class-12";
   const order: Stream[] = ["pcb", "pcm"];
-  const papers = samplePapers.filter((p) => p.klass === klass);
+  const anySample = inClass.some((b) => b.dummy || b.comingSoon);
+
   const jumpLinks = isTwelve
-    ? [{ id: "sample-papers", label: "Sample Papers" }, ...order.map((s) => ({ id: s, label: `${streams[s].name} Notes` }))]
+    ? [
+        ...(papers.length ? [{ id: "sample-papers", label: "Sample Papers" }] : []),
+        ...order.map((s) => ({ id: s, label: `${streams[s].name} Notes` })),
+      ]
     : [
         { id: "notes", label: "Notes" },
-        { id: "sample-papers", label: "Sample Papers" },
+        ...(papers.length ? [{ id: "sample-papers", label: "Sample Papers" }] : []),
       ];
+
+  const papersSection = papers.length > 0 && (
+    <section id="sample-papers" className="scroll-mt-32">
+      <SectionTitle title="Sample Papers" sub="Practice in the real exam pattern" />
+      <Grid items={papers} wide />
+    </section>
+  );
 
   return (
     <>
@@ -83,65 +96,51 @@ export default async function ClassPage({ params }: Props) {
               ? "Sample Papers for every subject, plus Notes for your stream: PCB or PCM."
               : "Notes for Maths, Science & Social Science, plus Sample Papers for exam practice."}
           </p>
-
-          {(isTwelve || papers.length > 0) && (
-            <nav className="mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
-              {jumpLinks.map((s) => (
-                <Link
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-semibold sm:px-5 transition hover:border-brand/50 hover:text-brand"
-                >
-                  {s.label}
-                </Link>
-              ))}
-            </nav>
-          )}
+          <nav className="mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
+            {jumpLinks.map((s) => (
+              <Link
+                key={s.id}
+                href={`#${s.id}`}
+                className="rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-semibold transition hover:border-brand/50 hover:text-brand sm:px-5"
+              >
+                {s.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        <div className="mb-8 flex justify-center">
-          <Badge dot>Sample books for preview — real books coming soon</Badge>
-        </div>
+        {anySample && (
+          <div className="mb-8 flex justify-center">
+            <Badge dot>Some books are coming soon — stay tuned</Badge>
+          </div>
+        )}
 
         {isTwelve ? (
           <div className="space-y-20">
-            {papers.length > 0 && <PapersSection papers={papers} />}
+            {papersSection}
             {order.map((s) => (
               <section key={s} id={s} className="scroll-mt-32">
-                <SlashAccent />
-                <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
-                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{streams[s].name} Notes</h2>
-                  <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">
-                    {streams[s].full}
-                  </p>
-                </div>
-                <BookGrid items={booksFor("class-12", s)} />
+                <SectionTitle title={`${streams[s].name} Notes`} sub={streams[s].full} />
+                <Grid items={notes.filter((b) => b.streams?.includes(s))} />
               </section>
             ))}
           </div>
         ) : (
           <div className="space-y-20">
             <section id="notes" className="scroll-mt-32">
-              <SlashAccent />
-              <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
-                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Notes</h2>
-                <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">
-                  Chapter-wise e-books · ₹99 each
-                </p>
-              </div>
-              <BookGrid items={booksFor(klass as Klass)} />
+              <SectionTitle title="Notes" sub="Chapter-wise e-books" />
+              <Grid items={notes} />
             </section>
-
-            {papers.length > 0 && <PapersSection papers={papers} />}
+            {papersSection}
           </div>
         )}
 
-        {bundles
+        {catalog.bundles
           .filter((b) => b.klass === klass)
           .map((b) => (
-            <BundleOffer key={b.slug} bundle={b} />
+            <BundleOffer key={b.slug} bundle={b} catalog={catalog} />
           ))}
       </div>
     </>

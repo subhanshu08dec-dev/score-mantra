@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { OrdersTable } from "./OrdersTable";
+import { createAdminClient, hasAdminKey } from "@/lib/supabase/admin";
+
+const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+export default async function AdminOverview() {
+  if (!hasAdminKey()) return <p className="text-muted">Add the secret key to see sales.</p>;
+  const admin = createAdminClient();
+
+  const [{ data: paid }, { count: bookCount }, { data: recent }] = await Promise.all([
+    admin.from("orders").select("amount, user_id, paid_at").eq("status", "paid"),
+    admin.from("books").select("id", { count: "exact", head: true }),
+    admin
+      .from("orders")
+      .select("id, name, email, amount, status, created_at, book_slugs")
+      .order("created_at", { ascending: false })
+      .limit(8),
+  ]);
+
+  const orders = paid ?? [];
+  const total = orders.reduce((s, o) => s + (o.amount as number), 0);
+  const students = new Set(orders.map((o) => o.user_id)).size;
+  const since = Date.now() - 30 * 24 * 3600 * 1000;
+  const last30 = orders
+    .filter((o) => o.paid_at && new Date(o.paid_at as string).getTime() > since)
+    .reduce((s, o) => s + (o.amount as number), 0);
+
+  const stats = [
+    { label: "Total sales", value: rupees(total) },
+    { label: "Last 30 days", value: rupees(last30) },
+    { label: "Paid orders", value: String(orders.length) },
+    { label: "Paying students", value: String(students) },
+    { label: "Books in store", value: String(bookCount ?? 0) },
+  ];
+
+  return (
+    <div className="space-y-10">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-card border border-line bg-white/[0.02] p-4 sm:p-5">
+            <p className="text-xs uppercase tracking-[0.15em] text-faint">{s.label}</p>
+            <p className="mt-2 text-2xl font-extrabold sm:text-3xl">{s.value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div>
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold">Recent orders</h2>
+          <Link href="/admin/orders" className="text-sm text-brand hover:underline">
+            View all
+          </Link>
+        </div>
+        <OrdersTable rows={recent ?? []} />
+      </div>
+    </div>
+  );
+}

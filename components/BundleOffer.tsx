@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { bundleFullPrice, getBook, type Bundle } from "@/lib/catalog";
+import { bundleFullPrice, findBook, type Book, type Bundle, type Catalog } from "@/lib/catalog";
 import { AddToCartButton } from "./cart";
 import { CheckCircle } from "./icons";
 import { SlashAccent } from "./ui";
 
-export function BundleOffer({ bundle }: { bundle: Bundle }) {
-  const full = bundleFullPrice(bundle);
-  const items = bundle.books.map((s) => getBook(s)!).filter(Boolean);
+export function BundleOffer({ bundle, catalog }: { bundle: Bundle; catalog: Catalog }) {
+  const full = bundleFullPrice(catalog, bundle);
+  const items = bundle.books.map((s) => findBook(catalog, s)).filter((b): b is Book => Boolean(b));
 
   return (
     <section className="reveal relative mt-16 overflow-hidden rounded-3xl border border-brand/30 bg-gradient-to-br from-[#2a2108] via-[#141006] to-ink p-6 sm:p-10">

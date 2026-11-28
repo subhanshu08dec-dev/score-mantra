@@ -3,13 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AddToCartButton, useCart } from "@/components/cart";
-import { ArrowRight, BookOpen, Cart as CartIcon, Lock, Trash } from "@/components/icons";
+import { ArrowRight, BookOpen, Cart as CartIcon, Trash } from "@/components/icons";
 import { BookCover, Button, Pill } from "@/components/ui";
-import { getBook, getBundle, priceCart } from "@/lib/catalog";
+import { CheckoutButton } from "@/components/CheckoutButton";
+import { findBook, findBundle, priceCart } from "@/lib/catalog";
 
 export default function CartPage() {
-  const { items, remove, ready } = useCart();
-  const summary = priceCart(items);
+  const { items, remove, ready, catalog } = useCart();
+  const summary = priceCart(catalog, items);
+  const getBook = (s: string) => findBook(catalog, s);
+  const getBundle = (s: string) => findBundle(catalog, s);
 
   if (!ready) return <div className="min-h-[50vh]" />;
 
@@ -119,16 +122,9 @@ export default function CartPage() {
               </div>
             </dl>
 
-            <button
-              type="button"
-              disabled
-              className="mt-6 inline-flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-cta/60 font-semibold text-white/80"
-            >
-              <Lock className="h-4 w-4" />
-              Checkout opens soon
-            </button>
+            <CheckoutButton />
             <p className="mt-3 text-center text-xs text-faint">
-              Secure payment via UPI, cards &amp; net banking is being set up.
+              Secure payment via UPI, cards &amp; net banking (Razorpay). Login required.
             </p>
             <Link
               href="/class/class-10"
