@@ -74,7 +74,9 @@ export default async function ClassPage({ params }: Props) {
   const jumpLinks = isTwelve
     ? [
         ...(papers.length ? [{ id: "sample-papers", label: "Sample Papers" }] : []),
-        ...order.map((s) => ({ id: s, label: `${streams[s].name} Notes` })),
+        ...order
+          .filter((s) => notes.some((b) => b.streams?.includes(s)))
+          .map((s) => ({ id: s, label: `${streams[s].name} Notes` })),
       ]
     : [
         { id: "notes", label: "Notes" },
@@ -125,7 +127,9 @@ export default async function ClassPage({ params }: Props) {
         {isTwelve ? (
           <div className="space-y-20">
             {papersSection}
-            {order.map((s) => (
+            {order
+              .filter((s) => notes.some((b) => b.streams?.includes(s)))
+              .map((s) => (
               <section key={s} id={s} className="scroll-mt-32">
                 <SectionTitle title={`${streams[s].name} Notes`} sub={streams[s].full} />
                 <Grid items={notes.filter((b) => b.streams?.includes(s))} />
