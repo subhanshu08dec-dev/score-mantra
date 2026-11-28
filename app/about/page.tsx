@@ -44,7 +44,7 @@ export default function AboutPage() {
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 288px, 224px"
               placeholder="blur"
               blurDataURL={BLUR["/team/anup-sir.webp"]}
-              className="relative h-full w-full rounded-full object-cover ring-4 ring-ink"
+              className="relative h-full w-full rounded-full object-cover ring-4 ring-page"
             />
             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold shadow-xl">
               CBSE Teacher · Founder

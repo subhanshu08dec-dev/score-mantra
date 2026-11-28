@@ -235,7 +235,7 @@ export default function HomePage() {
       {/* 6. Combo teaser */}
       <section className="pb-16 sm:pb-24">
         <Container>
-          <div className="reveal relative overflow-hidden rounded-3xl border border-brand/30 bg-gradient-to-br from-[#2a2108] via-[#141006] to-ink p-6 text-center sm:p-12">
+          <div className="reveal relative overflow-hidden rounded-3xl border border-brand/30 bg-gradient-to-br from-[#2a2108] via-[#141006] to-[#0a0a0b] p-6 text-center sm:p-12">
             <div aria-hidden="true" className="aurora -left-16 -top-16 h-64 w-64 bg-brand/20" />
             <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-brand">Class 10 combo</p>
             <h2 className="relative mx-auto mt-3 max-w-2xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
@@ -272,7 +272,7 @@ export default function HomePage() {
       {/* 8. Final call to action */}
       <section className="pb-20 sm:pb-28">
         <Container>
-          <div className="reveal rounded-3xl border border-line bg-gradient-to-b from-[#0f1d42] to-ink p-8 text-center sm:p-14">
+          <div className="reveal rounded-3xl border border-line bg-gradient-to-b from-[#0f1d42] to-[#0a0a0b] p-8 text-center sm:p-14">
             <h2 className="mx-auto max-w-2xl text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
               Start scoring more, <span className="text-brand">today</span>.
             </h2>

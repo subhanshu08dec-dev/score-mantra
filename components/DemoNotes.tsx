@@ -14,7 +14,7 @@ export function DemoNotes() {
   return (
     <section id="free-demo" className="scroll-mt-32 py-16 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="reveal relative overflow-hidden rounded-3xl border border-green-500/25 bg-gradient-to-br from-[#0b2c1a] via-[#0a160f] to-ink p-6 sm:p-10">
+        <div className="reveal relative overflow-hidden rounded-3xl border border-green-500/25 bg-gradient-to-br from-[#0b2c1a] via-[#0a160f] to-[#0a0a0b] p-6 sm:p-10">
           <div className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
             <div className="flex justify-center">
               <Book3D

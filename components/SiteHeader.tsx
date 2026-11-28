@@ -4,6 +4,7 @@ import { Container } from "./ui";
 import { BookOpen, Close, Menu } from "./icons";
 import { contact, TelegramLogo, WhatsAppLogo } from "./brand";
 import { CartLink } from "./cart";
+import { ThemeToggle } from "./ThemeToggle";
 import { HeaderAuthButton, MenuLogout } from "./AuthStatus";
 
 export const navLinks = [
@@ -21,7 +22,8 @@ const socials = [
 export function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Score Mantra home">
-      <Image src="/logo-mark.png" alt="" width={478} height={276} priority className="h-6 w-auto sm:h-8" />
+      <Image src="/logo-mark.png" alt="" width={478} height={276} priority className="logo-on-dark h-6 w-auto sm:h-8" />
+      <Image src="/logo-mark-dark.png" alt="" width={478} height={276} priority className="logo-on-light h-6 w-auto sm:h-8" />
       <span className="flex flex-col whitespace-nowrap leading-none">
         <span className="text-[14px] font-extrabold sm:text-lg sm:tracking-wide">
           SCORE <span className="text-brand">MANTRA</span>
@@ -36,16 +38,17 @@ export function Logo() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/95 lg:bg-ink/80 lg:backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-page/95 lg:bg-page/80 lg:backdrop-blur-md">
       {/* Top bar */}
       <div className="border-b border-line">
-        <Container className="flex h-11 items-center justify-between text-sm text-muted">
-          <nav className="flex gap-4 sm:gap-6">
+        <Container className="flex h-11 items-center justify-between text-[13px] text-muted sm:text-sm">
+          <nav className="flex gap-3 sm:gap-6">
             <Link href="/" className="transition hover:text-text">Home</Link>
             <Link href="/about" className="transition hover:text-text">About Us</Link>
             <Link href="/contact" className="transition hover:text-text">Contact Us</Link>
           </nav>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <ThemeToggle />
             {socials.map(({ href, label, icon: IconC }) => (
               <a
                 key={label}

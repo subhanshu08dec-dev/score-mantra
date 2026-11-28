@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppFloat } from "@/components/brand";
 import { CartProvider } from "@/components/cart";
 import { getCatalog } from "@/lib/data";
+import { themeInitScript } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -37,7 +38,10 @@ export default async function RootLayout({
 }>) {
   const catalog = await getCatalog();
   return (
-    <html lang="en" className={`${poppins.variable} h-full antialiased`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${poppins.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <CartProvider catalog={catalog}>
           <SiteHeader />
