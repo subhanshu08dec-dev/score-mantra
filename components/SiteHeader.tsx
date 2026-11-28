@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./ui";
-import { BookOpen, Close, LogIn, Menu } from "./icons";
+import { BookOpen, Close, Menu } from "./icons";
 import { contact, TelegramLogo, WhatsAppLogo } from "./brand";
 import { CartLink } from "./cart";
+import { HeaderAuthButton, MenuLogout } from "./AuthStatus";
 
 export const navLinks = [
   { href: "/#classes", label: "Classes" },
@@ -73,15 +74,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Always-visible Login / Sign up */}
-          <Link
-            href="/login"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-2.5 text-xs font-semibold text-ink shadow-[0_6px_20px_-8px_rgb(255_255_255/0.5)] transition hover:bg-zinc-200 sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
-          >
-            <LogIn className="h-4 w-4" />
-            <span className="sm:hidden">Login</span>
-            <span className="hidden sm:inline">Login / Sign up</span>
-          </Link>
+          <HeaderAuthButton />
           <CartLink />
 
           {/* Mobile menu (works without JavaScript) */}
@@ -111,7 +104,7 @@ export function SiteHeader() {
                 <BookOpen className="h-4 w-4" />
                 My Purchases
               </Link>
-              {/* Phase 7: "Logout" appears here once the student is logged in */}
+              <MenuLogout />
             </nav>
           </details>
         </div>

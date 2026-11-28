@@ -1,0 +1,98 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { LogIn } from "./icons";
+
+type Student = { name: string; email: string; avatar?: string } | null;
+
+/** Watches the login state in the browser (display only — the server checks access itself). */
+function useStudent() {
+  const [student, setStudent] = useState<Student>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    const toStudent = (u: { email?: string; user_metadata?: Record<string, unknown> } | null | undefined): Student =>
+      u
+        ? {
+            name: String(u.user_metadata?.full_name || u.user_metadata?.name || u.email?.split("@")[0] || "Student"),
+            email: u.email ?? "",
+            avatar: (u.user_metadata?.avatar_url as string) || undefined,
+          }
+        : null;
+
+    supabase.auth.getSession().then(({ data }) => {
+      setStudent(toStudent(data.session?.user));
+      setReady(true);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setStudent(toStudent(session?.user));
+      setReady(true);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  return { student, ready };
+}
+
+/** Header: "Login / Sign up" button, or the student's initial when logged in. */
+export function HeaderAuthButton() {
+  const { student } = useStudent();
+
+  if (student) {
+    const first = student.name.split(" ")[0];
+    return (
+      <Link
+        href="/my-purchases"
+        title={`${student.name} · My Purchases`}
+        className="inline-flex h-9 items-center gap-2 rounded-xl border border-brand/40 bg-brand/10 pl-1 pr-2.5 text-xs font-semibold text-brand transition hover:bg-brand/20 sm:h-10 sm:text-sm"
+      >
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand text-sm font-extrabold text-ink sm:h-8 sm:w-8">
+          {first.charAt(0).toUpperCase()}
+        </span>
+        <span className="max-w-[5.5rem] truncate">Hi, {first}</span>
+      </Link>
+    );
+  }
+
+  return (
+    <Link
+      href="/login"
+      className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-2.5 text-xs font-semibold text-ink shadow-[0_6px_20px_-8px_rgb(255_255_255/0.5)] transition hover:bg-zinc-200 sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
+    >
+      <LogIn className="h-4 w-4" />
+      <span className="sm:hidden">Login</span>
+      <span className="hidden sm:inline">Login / Sign up</span>
+    </Link>
+  );
+}
+
+/** ☰ menu: Logout (only when logged in). */
+export function MenuLogout() {
+  const { student } = useStudent();
+  const router = useRouter();
+  if (!student) return null;
+
+  async function logout() {
+    await createClient().auth.signOut();
+    router.push("/");
+    router.refresh();
+  }
+
+  return (
+    <>
+      <p className="truncate px-4 pb-1 pt-2 text-xs text-faint">{student.email}</p>
+      <button
+        type="button"
+        onClick={logout}
+        className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-4 py-3 text-left text-sm font-medium text-red-300 transition hover:bg-red-500/10"
+      >
+        <LogIn className="h-4 w-4 rotate-180" />
+        Logout
+      </button>
+    </>
+  );
+}
