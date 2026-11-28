@@ -11,6 +11,9 @@ type Props = { searchParams: Promise<{ next?: string; error?: string }> };
 
 export default async function LoginPage({ searchParams }: Props) {
   const sp = await searchParams;
+  const configured = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  );
   const raw = sp.next ?? "/my-purchases";
   const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/my-purchases";
   const initialError = sp.error ? "Google sign-in didn't complete. Please try again." : undefined;
@@ -32,6 +35,11 @@ export default async function LoginPage({ searchParams }: Props) {
           </h1>
           <p className="mt-3 text-muted">Log in to buy books and read them anytime in My Purchases.</p>
         </div>
+        {!configured && (
+          <p className="mb-4 rounded-xl border border-yellow-500/30 bg-yellow-500/10 px-4 py-3 text-center text-sm text-yellow-100">
+            Setup note: login settings are not connected to this website yet.
+          </p>
+        )}
         <LoginForm next={next} initialError={initialError} />
       </div>
     </section>

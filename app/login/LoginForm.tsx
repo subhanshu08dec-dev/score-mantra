@@ -39,9 +39,14 @@ export function LoginForm({ next, initialError }: { next: string; initialError?:
   const [error, setError] = useState(initialError ?? "");
   const [info, setInfo] = useState("");
 
-  const supabase = createClient();
+  const configured = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  );
+  const notReady = "Login is being set up. Please try again in a little while.";
 
   async function google() {
+    if (!configured) return setError(notReady);
+    const supabase = createClient();
     setError("");
     setBusy("google");
     const { error } = await supabase.auth.signInWithOAuth({
@@ -56,6 +61,8 @@ export function LoginForm({ next, initialError }: { next: string; initialError?:
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (!configured) return setError(notReady);
+    const supabase = createClient();
     setError("");
     setInfo("");
     setBusy("email");
