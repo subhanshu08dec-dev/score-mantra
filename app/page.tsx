@@ -25,6 +25,7 @@ import {
   SectionHeading,
   StatGrid,
 } from "@/components/ui";
+import { Reviews } from "@/components/Reviews";
 
 const steps = [
   { icon: GraduationCap, title: "Choose your class", text: "Pick Class 10, or Class 12 PCB / PCM, and find your subject." },
@@ -217,6 +218,11 @@ export default function HomePage() {
           ))}
         </ol>
       </Section>
+
+      <Divider />
+
+      {/* Reviews */}
+      <Reviews />
 
       {/* 6. Combo teaser */}
       <section className="pb-16 sm:pb-24">
