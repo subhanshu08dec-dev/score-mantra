@@ -54,7 +54,7 @@ export default function AboutPage() {
           <div className="text-center lg:text-left">
             <Badge dot>About Us</Badge>
             <h1 className="mt-6 text-[clamp(2.25rem,9vw,3.75rem)] font-extrabold leading-tight tracking-tight">
-              Meet <span className="text-shine">Anup Sir</span>
+              Meet <span className="text-shine" data-text="Anup Sir">Anup Sir</span>
             </h1>
             <p className="mt-2 text-sm font-medium uppercase tracking-[0.25em] text-faint">
               Anup Kumar · Disaster Classes

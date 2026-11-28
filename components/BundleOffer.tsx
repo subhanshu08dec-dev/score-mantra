@@ -17,7 +17,7 @@ export function BundleOffer({ bundle, catalog }: { bundle: Bundle; catalog: Cata
           <SlashAccent />
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Combo offer</p>
           <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            Why pay more when you can get all three for <span className="text-shine">₹{bundle.price}</span>?
+            Why pay more when you can get all three for <span className="text-shine" data-text={`₹${bundle.price}`}>₹{bundle.price}</span>?
           </h2>
 
           <ul className="mt-6 space-y-2.5">

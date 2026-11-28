@@ -94,66 +94,30 @@ summary {
   33%      { transform: translate(8%, 6%) scale(1.15); }
   66%      { transform: translate(-4%, 10%) scale(0.95); }
 }
-/* Seamless loop: moving exactly one tile (200%) so there is no jump */
-@keyframes shine {
-  from { background-position: 0% 50%; }
-  to   { background-position: 200% 50%; }
+/* Gold text with a soft light sweeping across it.
+   Uses a masked overlay (not background-clip:text) so iPad/iPhone Safari renders it cleanly. */
+@keyframes shine-sweep {
+  from { -webkit-mask-position: 160% 0; mask-position: 160% 0; }
+  to   { -webkit-mask-position: -60% 0; mask-position: -60% 0; }
 }
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
-  50%      { transform: translateY(-10px) rotate(var(--tilt, 0deg)); }
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-@keyframes ring-spin {
-  to { transform: rotate(360deg); }
-}
-.spin-slow {
-  animation: ring-spin 30s linear infinite;
-}
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.aurora {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  animation: aurora 22s ease-in-out infinite;
-  pointer-events: none;
-  will-change: transform;
-}
-/* Phones/tablets: keep the glow but stop moving it — blur animation is heavy on mobile GPUs */
-@media (max-width: 1023px), (hover: none) {
-  .aurora {
-    animation: none;
-    filter: blur(60px);
-    will-change: auto;
-  }
-}
-
-/* Yellow shine passing across text */
 .text-shine {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-brand) 0%,
-    var(--color-brand) 30%,
-    #ffe27a 40%,
-    #fff8dc 50%,
-    #ffe27a 60%,
-    var(--color-brand) 70%,
-    var(--color-brand) 100%
-  );
-  background-size: 200% 100%;
-  background-repeat: repeat-x;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: shine 5s linear infinite;
-  /* No filter / will-change here: Safari (iPad/iPhone) draws a dark box behind clipped text with them */
+  position: relative;
+  display: inline-block;
+  color: var(--color-brand);
+}
+.text-shine::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #fff6d0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%);
+  mask-image: linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: shine-sweep 4.5s linear infinite;
 }
 
 .float {

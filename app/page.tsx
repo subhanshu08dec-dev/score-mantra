@@ -86,7 +86,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
           <Badge dot>By Disaster Classes · CBSE 2027</Badge>
           <h1 className="mt-8 whitespace-nowrap text-[clamp(2rem,10vw,4.75rem)] font-extrabold leading-none tracking-tight">
-            SCORE <span className="text-shine">MANTRA</span>
+            SCORE <span className="text-shine" data-text="MANTRA">MANTRA</span>
           </h1>
           <AudioIntro />
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:text-xl">
@@ -239,7 +239,7 @@ export default function HomePage() {
             <div aria-hidden="true" className="aurora -left-16 -top-16 h-64 w-64 bg-brand/20" />
             <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-brand">Class 10 combo</p>
             <h2 className="relative mx-auto mt-3 max-w-2xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-              Maths + Science + Social Science for just <span className="text-shine">₹199</span>
+              Maths + Science + Social Science for just <span className="text-shine" data-text="₹199">₹199</span>
             </h2>
             <p className="relative mt-3 text-muted">₹99 each, or all three together and save ₹98.</p>
             <Button href="/class/class-10" variant="brand" className="relative mt-8" iconRight={ArrowRight}>

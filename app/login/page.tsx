@@ -31,7 +31,7 @@ export default async function LoginPage({ searchParams }: Props) {
         <div className="mb-8 text-center">
           <SlashAccent />
           <h1 className="text-[clamp(2rem,8vw,2.75rem)] font-extrabold leading-tight tracking-tight">
-            Welcome to <span className="text-shine">Score Mantra</span>
+            Welcome to <span className="text-shine" data-text="Score Mantra">Score Mantra</span>
           </h1>
           <p className="mt-3 text-muted">Log in to buy books and read them anytime in My Purchases.</p>
         </div>

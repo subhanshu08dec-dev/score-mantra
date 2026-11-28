@@ -39,7 +39,7 @@ export function PageHero({ eyebrow, title, accent, text, links }: {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 text-center sm:px-8">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">{eyebrow}</p>
         <h1 className="text-[clamp(2rem,8vw,3.25rem)] font-extrabold leading-tight tracking-tight">
-          {title} <span className="text-shine">{accent}</span>
+          {title} <span className="text-shine" data-text={`${accent}`}>{accent}</span>
         </h1>
         <p className="max-w-xl text-lg text-muted">{text}</p>
         {links && (

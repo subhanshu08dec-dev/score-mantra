@@ -28,7 +28,7 @@ export function DemoNotes() {
               <SlashAccent />
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-green-300">100% free · no login</p>
               <h2 className="mt-2 text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
-                Try our <span className="text-shine">Free Demo Notes</span>
+                Try our <span className="text-shine" data-text="Free Demo Notes">Free Demo Notes</span>
               </h2>
               <p className="mt-3 max-w-xl text-muted">
                 See exactly how Score Mantra notes look: concepts, exam-oriented points and easy Hinglish revision.

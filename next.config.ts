@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Images are already optimised WebP files; serve them directly (reliable on all devices, no quota).
+    unoptimized: true,
     // Book covers uploaded from the admin dashboard live in Supabase Storage
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
   },

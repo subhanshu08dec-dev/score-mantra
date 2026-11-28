@@ -57,7 +57,7 @@ export default function ContactPage() {
         <div className="text-center">
           <Badge dot>Contact Us</Badge>
           <h1 className="mt-6 text-[clamp(2.25rem,9vw,3.75rem)] font-extrabold leading-tight tracking-tight">
-            We&apos;re here to <span className="text-shine">help</span>
+            We&apos;re here to <span className="text-shine" data-text="help">help</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
             Talk to the Score Mantra team directly. Pick the app you use most.
