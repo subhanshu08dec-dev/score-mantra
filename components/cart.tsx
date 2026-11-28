@@ -85,7 +85,7 @@ export function CartLink() {
     <Link
       href="/cart"
       aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
-      className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03] transition hover:bg-white/[0.08]"
+      className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-line sm:h-10 sm:w-10 bg-white/[0.03] transition hover:bg-white/[0.08]"
     >
       <CartIcon className="h-5 w-5" />
       {count > 0 && (

@@ -22,10 +22,10 @@ export function Logo() {
     <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Score Mantra home">
       <Image src="/logo-mark.png" alt="" width={327} height={183} priority className="h-6 w-auto sm:h-8" />
       <span className="flex flex-col whitespace-nowrap leading-none">
-        <span className="text-[15px] font-extrabold tracking-wide sm:text-lg">
+        <span className="text-[14px] font-extrabold sm:text-lg sm:tracking-wide">
           SCORE <span className="text-brand">MANTRA</span>
         </span>
-        <span className="mt-1 text-[8.5px] font-medium uppercase tracking-[0.2em] text-faint sm:text-[10px] sm:tracking-[0.25em]">
+        <span className="mt-1 text-[8px] font-medium uppercase tracking-[0.12em] text-faint sm:text-[10px] sm:tracking-[0.25em]">
           by Disaster Classes
         </span>
       </span>
@@ -61,7 +61,7 @@ export function SiteHeader() {
       </div>
 
       {/* Main bar */}
-      <Container className="flex h-16 items-center justify-between gap-3">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-8">
         <Logo />
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-muted lg:flex">
@@ -72,21 +72,22 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <CartLink />
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Always-visible Login / Sign up */}
           <Link
             href="/login"
-            aria-label="Login"
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-semibold text-ink transition hover:bg-zinc-200 sm:px-4"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-2.5 text-xs font-semibold text-ink shadow-[0_6px_20px_-8px_rgb(255_255_255/0.5)] transition hover:bg-zinc-200 sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
           >
             <LogIn className="h-4 w-4" />
-            <span className="hidden sm:inline">Login</span>
+            <span className="sm:hidden">Login</span>
+            <span className="hidden sm:inline">Login / Sign up</span>
           </Link>
+          <CartLink />
 
           {/* Mobile menu (works without JavaScript) */}
           <details className="group relative lg:hidden">
             <summary
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-line bg-white/[0.03] transition hover:bg-white/[0.08]"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-line sm:h-10 sm:w-10 bg-white/[0.03] transition hover:bg-white/[0.08]"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5 group-open:hidden" />
@@ -110,17 +111,11 @@ export function SiteHeader() {
                 <BookOpen className="h-4 w-4" />
                 My Purchases
               </Link>
-              <Link
-                href="/login"
-                className="flex items-center gap-2.5 rounded-lg px-4 py-3 text-sm font-medium text-muted transition hover:bg-white/[0.05] hover:text-text"
-              >
-                <LogIn className="h-4 w-4" />
-                Login / Sign up
-              </Link>
+              {/* Phase 7: "Logout" appears here once the student is logged in */}
             </nav>
           </details>
         </div>
-      </Container>
+      </div>
     </header>
   );
 }
