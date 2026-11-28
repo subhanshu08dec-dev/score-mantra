@@ -3,7 +3,8 @@ import { createClient as createPlainClient } from "@supabase/supabase-js";
 import type { Tone } from "@/components/ui";
 import { sampleCatalog, type Book, type Bundle, type Catalog, type Klass, type Stream } from "./catalog";
 
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+// Trailing "/" in the setting would create broken "//storage" links — strip it.
+const URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/+$/, "");
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 export const PUBLIC_BOOK_COLUMNS =
