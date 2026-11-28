@@ -23,6 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${book.title} — ${classes[book.klass].name}`, description: book.description || undefined };
 }
 
+const paperPerks = [
+  { icon: FileText, text: "15 sample papers" },
+  { icon: CheckCircle, text: "100% latest CBSE board pattern" },
+  { icon: BookOpen, text: "Practice like the real board exam, with solutions" },
+  { icon: Lock, text: "Read anytime in My Purchases" },
+];
+
 const perks = [
   { icon: CheckCircle, text: "100% NCERT based" },
   { icon: BookOpen, text: "Concepts + exam-oriented notes" },
@@ -102,7 +109,7 @@ export default async function BookPage({ params }: Props) {
             {book.description && <p className="mt-5 max-w-xl leading-relaxed text-muted">{book.description}</p>}
 
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-              {perks.map(({ icon: IconC, text }) => (
+              {(book.kind === "sample-paper" ? paperPerks : perks).map(({ icon: IconC, text }) => (
                 <li key={text} className="flex items-center gap-2.5 text-sm text-muted">
                   <IconC className="h-5 w-5 shrink-0 text-brand" />
                   {text}
