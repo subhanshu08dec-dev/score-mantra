@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookCard } from "@/components/BookCard";
-import { BundleOffer } from "@/components/BundleOffer";
+import { ComboStrip } from "@/components/ComboStrip";
 import { SamplePaperCard } from "@/components/SamplePaperCard";
 import { Badge, IconTile, SlashAccent } from "@/components/ui";
 import { classes, streams, type Book, type Klass, type Stream } from "@/lib/catalog";
@@ -137,8 +137,8 @@ export default async function ClassPage({ params }: Props) {
             {catalog.bundles
               .filter((b) => b.klass === klass)
               .map((b) => (
-                <div key={b.slug} className="-mt-4">
-                  <BundleOffer bundle={b} catalog={catalog} />
+                <div key={b.slug} className="-mt-12">
+                  <ComboStrip bundle={b} catalog={catalog} />
                 </div>
               ))}
             {papersSection}
