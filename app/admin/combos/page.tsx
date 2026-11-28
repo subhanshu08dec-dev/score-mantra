@@ -6,7 +6,7 @@ export default async function AdminCombos() {
   const admin = createAdminClient();
   const [{ data: combos }, { data: books }] = await Promise.all([
     admin.from("bundles").select("id, slug, title, klass, book_slugs, price, published").order("created_at"),
-    admin.from("books").select("slug, title, klass, price").eq("kind", "notes").order("klass").order("sort"),
+    admin.from("books").select("slug, title, klass, price").order("klass").order("kind").order("sort"),
   ]);
   const bookList = (books ?? []).map((b) => ({
     slug: b.slug as string,

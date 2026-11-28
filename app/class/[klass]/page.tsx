@@ -64,6 +64,11 @@ export default async function ClassPage({ params }: Props) {
   const papers = inClass.filter((b) => b.kind === "sample-paper");
   const isTwelve = klass === "class-12";
   const order: Stream[] = ["pcb", "pcm"];
+  const classCombos = catalog.bundles.filter((b) => b.klass === klass);
+  const isPaperCombo = (b: (typeof classCombos)[number]) =>
+    b.books.every((slug) => papers.some((p) => p.slug === slug));
+  const paperCombos = classCombos.filter(isPaperCombo);
+  const notesCombos = classCombos.filter((b) => !isPaperCombo(b));
   const anySample = inClass.some((b) => b.dummy || b.comingSoon);
 
   const jumpLinks = isTwelve
@@ -134,14 +139,17 @@ export default async function ClassPage({ params }: Props) {
               <Grid items={notes} />
             </section>
             {/* Combo: right after the notes, before sample papers */}
-            {catalog.bundles
-              .filter((b) => b.klass === klass)
-              .map((b) => (
+            {notesCombos.map((b) => (
                 <div key={b.slug} className="-mt-12">
                   <ComboStrip bundle={b} catalog={catalog} />
                 </div>
-              ))}
+            ))}
             {papersSection}
+            {paperCombos.map((b) => (
+              <div key={b.slug} className="-mt-12">
+                <ComboStrip bundle={b} catalog={catalog} />
+              </div>
+            ))}
           </div>
         )}
 
