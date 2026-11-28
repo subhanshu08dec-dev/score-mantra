@@ -209,6 +209,7 @@ export function ClassCard({
   meta,
   tags,
   tone,
+  offer,
 }: {
   href: string;
   numeral: string;
@@ -216,12 +217,28 @@ export function ClassCard({
   meta: string;
   tags?: string[];
   tone: Tone;
+  offer?: { label: string; price: number; was: number };
 }) {
   return (
     <Link
       href={href}
       className={`reveal group flex h-full flex-col rounded-card border bg-gradient-to-b p-4 transition duration-300 hover:-translate-y-1 sm:p-6 ${tones[tone].card}`}
     >
+      {offer && (
+        <div className="-mx-1 -mt-1 mb-4 rounded-xl border border-brand/50 bg-brand/15 px-2.5 py-2 sm:-mx-2 sm:-mt-2">
+          <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand sm:text-[11px]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+            </span>
+            Offer going on
+          </p>
+          <p className="mt-1 text-xs font-semibold leading-snug text-text sm:text-sm">
+            {offer.label} <span className="font-extrabold text-brand">₹{offer.price}</span>{" "}
+            <span className="text-faint line-through">₹{offer.was}</span>
+          </p>
+        </div>
+      )}
       <IconTile label={numeral} tone={tone} size="lg" />
       <h3 className="mt-4 text-xl font-bold sm:mt-5 sm:text-2xl">{title}</h3>
       <p className="mt-1 text-xs text-muted sm:text-sm">{meta}</p>
