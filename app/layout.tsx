@@ -16,6 +16,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://scoremantra.net"),
   title: {
     default: "Score Mantra by Disaster Classes — Premium E-Books & Sample Papers",
     template: "%s | Score Mantra",

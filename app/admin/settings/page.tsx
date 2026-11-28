@@ -8,7 +8,7 @@ export default async function AdminSettings() {
   const map = Object.fromEntries((data ?? []).map((r) => [r.key as string, r.value as string]));
   const keyId = map.razorpay_key_id ?? "";
   const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "score-mantra.vercel.app";
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "scoremantra.net";
   const proto = h.get("x-forwarded-proto") ?? "https";
 
   return (

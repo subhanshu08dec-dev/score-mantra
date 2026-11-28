@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       intro={
         <p>
           This policy explains what information Score Mantra by Disaster Classes (&quot;Score Mantra&quot;, &quot;we&quot;,
-          &quot;us&quot;) collects when you use score-mantra.vercel.app (the &quot;Website&quot;), why we collect it and how
+          &quot;us&quot;) collects when you use scoremantra.net (the &quot;Website&quot;), why we collect it and how
           we protect it. By using the Website you agree to this policy.
         </p>
       }

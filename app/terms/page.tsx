@@ -13,7 +13,7 @@ export default function TermsPage() {
       title="Terms of Service"
       intro={
         <p>
-          These terms apply to your use of score-mantra.vercel.app (the &quot;Website&quot;) and the e-books, notes and
+          These terms apply to your use of scoremantra.net (the &quot;Website&quot;) and the e-books, notes and
           sample papers (&quot;Content&quot;) offered by Score Mantra by Disaster Classes (&quot;we&quot;,
           &quot;us&quot;). By creating an account or using the Website, you agree to these terms.
         </p>
