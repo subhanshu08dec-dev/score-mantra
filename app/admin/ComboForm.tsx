@@ -50,7 +50,12 @@ export function ComboForm({ initial, books }: { initial: ComboInput; books: Book
         </label>
       </div>
       <div>
-        <span className="text-sm font-semibold">Books in this combo</span>
+        <span className="text-sm font-semibold">
+          Books in this combo{" "}
+          <span className="rounded-md bg-brand/15 px-2 py-0.5 text-xs font-bold text-brand">
+            Showing {c.klass === "class-12" ? "Class 12" : "Class 10"} books only
+          </span>
+        </span>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {options.length === 0 && <p className="text-sm text-faint">Add books for this class first.</p>}
           {options.map((b) => (
@@ -66,7 +71,13 @@ export function ComboForm({ initial, books }: { initial: ComboInput; books: Book
                   })
                 }
               />
-              {b.title} <span className="ml-auto text-faint">₹{b.price}</span>
+              <span>
+                {b.title}
+                <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold text-muted">
+                  {b.klass === "class-12" ? "Class 12" : "Class 10"}
+                </span>
+              </span>
+              <span className="ml-auto text-faint">₹{b.price}</span>
             </label>
           ))}
         </div>
