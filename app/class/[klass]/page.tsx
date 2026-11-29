@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookCard } from "@/components/BookCard";
-import { ComboStrip } from "@/components/ComboStrip";
+import { SmartCombo } from "@/components/SmartCombo";
 import { SamplePaperCard } from "@/components/SamplePaperCard";
 import { Badge, IconTile, SlashAccent } from "@/components/ui";
 import { classes, streams, type Book, type Klass, type Stream } from "@/lib/catalog";
@@ -64,11 +64,10 @@ export default async function ClassPage({ params }: Props) {
   const papers = inClass.filter((b) => b.kind === "sample-paper");
   const isTwelve = klass === "class-12";
   const order: Stream[] = ["pcb", "pcm"];
-  const classCombos = catalog.bundles.filter((b) => b.klass === klass);
-  const isPaperCombo = (b: (typeof classCombos)[number]) =>
-    b.books.every((slug) => papers.some((p) => p.slug === slug));
-  const paperCombos = classCombos.filter(isPaperCombo);
-  const notesCombos = classCombos.filter((b) => !isPaperCombo(b));
+  // Show ONE combo per class: the biggest one (most books), no duplicates.
+  const bestCombo = catalog.bundles
+    .filter((b) => b.klass === klass && b.books.length > 1)
+    .sort((a, b) => b.books.length - a.books.length || a.price - b.price)[0];
   const anySample = inClass.some((b) => b.dummy || b.comingSoon);
 
   const jumpLinks = isTwelve
@@ -82,6 +81,8 @@ export default async function ClassPage({ params }: Props) {
         { id: "notes", label: "Notes" },
         ...(papers.length ? [{ id: "sample-papers", label: "Sample Papers" }] : []),
       ];
+
+  const comboCard = bestCombo && <SmartCombo bundle={bestCombo} catalog={catalog} />;
 
   const papersSection = papers.length > 0 && (
     <section id="sample-papers" className="scroll-mt-32">
@@ -126,6 +127,7 @@ export default async function ClassPage({ params }: Props) {
 
         {isTwelve ? (
           <div className="space-y-20">
+            {comboCard}
             {papersSection}
             {order
               .filter((s) => notes.some((b) => b.streams?.includes(s)))
@@ -142,18 +144,8 @@ export default async function ClassPage({ params }: Props) {
               <SectionTitle title="Notes" sub="Chapter-wise e-books" />
               <Grid items={notes} />
             </section>
-            {/* Combo: right after the notes, before sample papers */}
-            {notesCombos.map((b) => (
-                <div key={b.slug} className="-mt-12">
-                  <ComboStrip bundle={b} catalog={catalog} />
-                </div>
-            ))}
+            {comboCard}
             {papersSection}
-            {paperCombos.map((b) => (
-              <div key={b.slug} className="-mt-12">
-                <ComboStrip bundle={b} catalog={catalog} />
-              </div>
-            ))}
           </div>
         )}
 
