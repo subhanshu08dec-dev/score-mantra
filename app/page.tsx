@@ -60,7 +60,15 @@ const faqs = [
   },
   {
     q: "How can I pay?",
-    a: "UPI, debit/credit cards and net banking through a secure Indian payment gateway (being set up).",
+    a: "UPI, debit/credit cards and net banking, all through Razorpay, a secure and trusted Indian payment gateway. Your books unlock in My Purchases as soon as the payment is confirmed.",
+  },
+  {
+    q: "Do combos really save money?",
+    a: "Yes. Add all the books of a combo to your cart and the lower combo price is applied automatically. Watch the cart for extra offers too.",
+  },
+  {
+    q: "Can I download or share the books?",
+    a: "No. Purchased books are read inside our secure reader, so they stay protected and only you can read them.",
   },
   {
     q: "I need help with my order. Whom do I contact?",
