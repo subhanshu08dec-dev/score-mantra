@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { findBook, priceCart } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
+import { couponDiscount } from "@/lib/coupon";
 import { createRazorpayOrder } from "@/lib/razorpay";
 import { getRazorpayKeys } from "@/lib/settings";
 import { createAdminClient, hasAdminKey } from "@/lib/supabase/admin";
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
   if (!user) return fail("Please log in to continue.", 401);
   if (!hasAdminKey()) return fail("Payments are not set up yet.", 503);
 
-  const body = (await request.json().catch(() => ({}))) as { items?: unknown };
+  const body = (await request.json().catch(() => ({}))) as { items?: unknown; coupon?: unknown };
   const items = Array.isArray(body.items) ? body.items.filter((s): s is string => typeof s === "string").slice(0, 50) : [];
   if (items.length === 0) return fail("Your cart is empty.");
 
@@ -24,6 +25,8 @@ export async function POST(request: Request) {
   if (catalog.source !== "database") return fail("The store is being set up. Please try again soon.", 503);
   const summary = priceCart(catalog, items);
   if (summary.books.length === 0 || summary.total <= 0) return fail("These books can't be bought yet.");
+  // Coupon is checked on the server too; the amount charged is always worked out here.
+  const total = summary.total - couponDiscount(summary.total, typeof body.coupon === "string" ? body.coupon : null);
 
   const admin = createAdminClient();
 
@@ -54,7 +57,7 @@ export async function POST(request: Request) {
       name: user.name,
       items,
       book_slugs: summary.books,
-      amount: summary.total,
+      amount: total,
       status: "created",
     })
     .select("id")
@@ -62,7 +65,7 @@ export async function POST(request: Request) {
   if (error || !order) return fail("Could not start checkout. Please try again.", 500);
 
   try {
-    const rzpOrderId = await createRazorpayOrder(keys, summary.total * 100, String(order.id).slice(0, 40), {
+    const rzpOrderId = await createRazorpayOrder(keys, total * 100, String(order.id).slice(0, 40), {
       order_id: String(order.id),
       user_id: user.id,
     });
@@ -70,7 +73,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       keyId: keys.keyId,
       razorpayOrderId: rzpOrderId,
-      amount: summary.total * 100,
+      amount: total * 100,
       name: user.name,
       email: user.email,
       description: `${summary.books.length} book${summary.books.length > 1 ? "s" : ""}`,

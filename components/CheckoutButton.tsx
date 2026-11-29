@@ -24,7 +24,7 @@ function loadRazorpay(): Promise<void> {
   });
 }
 
-export function CheckoutButton() {
+export function CheckoutButton({ coupon }: { coupon?: string } = {}) {
   const { items, clear } = useCart();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -37,7 +37,7 @@ export function CheckoutButton() {
       const res = await fetch("/api/checkout/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, coupon }),
       });
       if (res.status === 401) {
         router.push("/login?next=/cart");

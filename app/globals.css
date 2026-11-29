@@ -346,3 +346,15 @@ html[data-theme="light"] [class*="from-[#"] {
 .logo-on-light { display: none; }
 html[data-theme="light"] .logo-on-dark { display: none; }
 html[data-theme="light"] .logo-on-light { display: block; }
+
+/* cart coupon: gentle entrance + soft glow */
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes soft-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(250 193 14 / 0); }
+  50% { box-shadow: 0 0 22px -4px rgb(250 193 14 / 0.55); }
+}
+.pop-in { animation: pop-in 0.5s ease-out both, soft-glow 2.4s ease-in-out 0.6s infinite; }
+@media (prefers-reduced-motion: reduce) { .pop-in { animation: none; } }

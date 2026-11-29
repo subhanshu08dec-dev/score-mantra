@@ -7,12 +7,29 @@ import { ArrowRight, BookOpen, Cart as CartIcon, Trash } from "@/components/icon
 import { BookCover, Button, Pill } from "@/components/ui";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { findBook, findBundle, priceCart } from "@/lib/catalog";
+import { APPLIED, CartCoupon } from "@/components/CartCoupon";
+import { CART_COUPON, couponDiscount } from "@/lib/coupon";
+import { useEffect, useState } from "react";
 
 export default function CartPage() {
   const { items, remove, ready, catalog } = useCart();
   const summary = priceCart(catalog, items);
   const getBook = (s: string) => findBook(catalog, s);
   const getBundle = (s: string) => findBundle(catalog, s);
+  const [applied, setApplied] = useState(false);
+  useEffect(() => {
+    try {
+      setApplied(sessionStorage.getItem(APPLIED) === "1");
+    } catch {}
+  }, []);
+  const apply = () => {
+    setApplied(true);
+    try {
+      sessionStorage.setItem(APPLIED, "1");
+    } catch {}
+  };
+  const discount = applied ? couponDiscount(summary.total, CART_COUPON.code) : 0;
+  const payable = summary.total - discount;
 
   if (!ready) return <div className="min-h-[50vh]" />;
 
@@ -116,13 +133,23 @@ export default function CartPage() {
                   <dd>−₹{summary.savings}</dd>
                 </div>
               )}
+              {discount > 0 && (
+                <div className="flex justify-between text-green-300">
+                  <dt>Coupon {CART_COUPON.code}</dt>
+                  <dd>−₹{discount}</dd>
+                </div>
+              )}
               <div className="flex justify-between border-t border-line pt-3 text-lg font-bold">
                 <dt>Total</dt>
-                <dd>₹{summary.total}</dd>
+                <dd>₹{payable}</dd>
               </div>
             </dl>
 
-            <CheckoutButton />
+            <div className="mt-5">
+              <CartCoupon applied={applied} onApply={apply} />
+            </div>
+
+            <CheckoutButton coupon={applied ? CART_COUPON.code : undefined} />
             <p className="mt-3 text-center text-xs text-faint">
               Secure payment via UPI, cards &amp; net banking (Razorpay). Login required.
             </p>

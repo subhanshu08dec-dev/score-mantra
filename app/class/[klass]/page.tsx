@@ -8,13 +8,10 @@ import { Badge, IconTile, SlashAccent } from "@/components/ui";
 import { classes, streams, type Book, type Klass, type Stream } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ klass: string }> };
 
-export function generateStaticParams() {
-  return Object.keys(classes).map((klass) => ({ klass }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { klass } = await params;

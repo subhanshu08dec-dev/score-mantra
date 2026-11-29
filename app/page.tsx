@@ -68,11 +68,16 @@ const faqs = [
   },
 ];
 
+export const dynamic = "force-dynamic";
+
 /** Offer banner for a class card, taken live from the combos set in Admin. */
 function classOffer(catalog: Catalog, klass: string) {
-  const b = catalog.bundles
+  const list = catalog.bundles
     .filter((x) => x.klass === klass && x.books.length > 1)
-    .sort((a, z) => z.books.length - a.books.length || a.price - z.price)[0];
+    .sort((a, z) => z.books.length - a.books.length || a.price - z.price);
+  // Prefer the notes combo (that's what the banner advertises); otherwise the biggest combo.
+  const isNotes = (x: (typeof list)[number]) => x.books.every((s) => catalog.books.find((bk) => bk.slug === s)?.kind === "notes");
+  const b = list.find(isNotes) ?? list[0];
   if (!b) return undefined;
   const full = bundleFullPrice(catalog, b);
   return { label: `Combo: ${b.books.length} books for`, price: b.price, was: full > b.price ? full : undefined };
