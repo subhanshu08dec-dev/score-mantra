@@ -134,8 +134,10 @@ export default async function ClassPage({ params }: Props) {
 
         {isTwelve ? (
           <div className="space-y-20">
-            {paperCombo && <SmartCombo bundle={paperCombo} catalog={catalog} />}
-            {papersSection}
+            <div className="space-y-8">
+              {paperCombo && <SmartCombo bundle={paperCombo} catalog={catalog} />}
+              {papersSection}
+            </div>
             {order
               .filter((s) => notes.some((b) => b.streams?.includes(s)))
               .map((s) => (
@@ -152,8 +154,10 @@ export default async function ClassPage({ params }: Props) {
               <Grid items={notes} />
             </section>
             {notesCombo && <div className="-mt-12"><SmartCombo bundle={notesCombo} catalog={catalog} /></div>}
-            {paperCombo && <SmartCombo bundle={paperCombo} catalog={catalog} />}
-            {papersSection}
+            <div className="space-y-8">
+              {paperCombo && <SmartCombo bundle={paperCombo} catalog={catalog} />}
+              {papersSection}
+            </div>
           </div>
         )}
 
