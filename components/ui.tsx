@@ -217,7 +217,7 @@ export function ClassCard({
   meta: string;
   tags?: string[];
   tone: Tone;
-  offer?: { label: string; price: number; was: number };
+  offer?: { label: string; price: number; was?: number };
 }) {
   return (
     <Link
@@ -235,7 +235,7 @@ export function ClassCard({
           </p>
           <p className="mt-1 text-xs font-semibold leading-snug text-text sm:text-sm">
             {offer.label} <span className="font-extrabold text-brand">₹{offer.price}</span>{" "}
-            <span className="text-faint line-through">₹{offer.was}</span>
+            {offer.was && <span className="text-faint line-through">₹{offer.was}</span>}
           </p>
         </div>
       )}

@@ -26,6 +26,8 @@ import {
   StatGrid,
 } from "@/components/ui";
 import { AudioIntro } from "@/components/AudioIntro";
+import { getCatalog } from "@/lib/data";
+import { bundleFullPrice, type Catalog } from "@/lib/catalog";
 import { DemoNotes } from "@/components/DemoNotes";
 import { Reviews } from "@/components/Reviews";
 
@@ -66,7 +68,18 @@ const faqs = [
   },
 ];
 
-export default function HomePage() {
+/** Offer banner for a class card, taken live from the combos set in Admin. */
+function classOffer(catalog: Catalog, klass: string) {
+  const b = catalog.bundles
+    .filter((x) => x.klass === klass && x.books.length > 1)
+    .sort((a, z) => z.books.length - a.books.length || a.price - z.price)[0];
+  if (!b) return undefined;
+  const full = bundleFullPrice(catalog, b);
+  return { label: `Combo: ${b.books.length} books for`, price: b.price, was: full > b.price ? full : undefined };
+}
+
+export default async function HomePage() {
+  const catalog = await getCatalog();
   return (
     <>
       {/* 1. Hero sample */}
@@ -143,8 +156,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-3xl px-5">
           <Eyebrow icon={GraduationCap}>Choose your class</Eyebrow>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
-            <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="Maths · Science · SST" tags={["Notes", "Sample Papers"]} tone="purple" offer={{ label: "Combo: 3 books for", price: 199, was: 297 }} />
-            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tags={["Sample Papers", "Notes"]} tone="green" offer={{ label: "Combo: 6 books for", price: 299, was: 594 }} />
+            <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="Maths · Science · SST" tags={["Notes", "Sample Papers"]} tone="purple" offer={classOffer(catalog, "class-10")} />
+            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tags={["Sample Papers", "Notes"]} tone="green" offer={classOffer(catalog, "class-12")} />
           </div>
 
           <div className="mt-14">
