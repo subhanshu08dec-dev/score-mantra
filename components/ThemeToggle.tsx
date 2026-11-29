@@ -7,10 +7,10 @@ const KEY = "sm-theme";
 
 /** Sun / moon switch. Choice is remembered on this device. */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, []);
 
   function toggle() {
@@ -49,4 +49,4 @@ export function ThemeToggle() {
 }
 
 /** Runs before the page paints, so the saved theme shows without a flash. */
-export const themeInitScript = `try{if(localStorage.getItem("${KEY}")==="light"){document.documentElement.dataset.theme="light"}}catch(e){}`;
+export const themeInitScript = `try{if(localStorage.getItem("${KEY}")==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0a0a0b")}}catch(e){}`;

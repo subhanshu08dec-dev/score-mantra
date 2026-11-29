@@ -31,7 +31,7 @@ export default function AboutPage() {
           <div className="relative mx-auto h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80">
             <div
               aria-hidden="true"
-              className="absolute -inset-4 spin-slow rounded-full border-2 border-dashed border-brand/40"
+              className="absolute -inset-4 spin-slow rounded-full about-ring border-2 border-dashed border-brand/40"
             />
             <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-brand via-amber-500/60 to-blue-600/60" />
             <Image
@@ -44,7 +44,7 @@ export default function AboutPage() {
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 288px, 224px"
               placeholder="blur"
               blurDataURL={BLUR["/team/anup-sir.webp"]}
-              className="relative h-full w-full rounded-full object-cover ring-4 ring-page"
+              className="relative h-full w-full rounded-full object-cover ring-4 ring-page shadow-[0_0_0_6px_rgb(250_193_14/0.85),0_12px_40px_-8px_rgb(0_0_0/0.35)]"
             />
             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold shadow-xl">
               CBSE Teacher · Founder

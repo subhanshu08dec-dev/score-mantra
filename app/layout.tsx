@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#f6f5f1",
 };
 
 // Catalogue is cached and refreshed every 5 minutes (and instantly when the admin saves).
@@ -39,7 +39,7 @@ export default async function RootLayout({
 }>) {
   const catalog = await getCatalog();
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${poppins.variable} h-full antialiased`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${poppins.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

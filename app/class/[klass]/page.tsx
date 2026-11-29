@@ -154,6 +154,15 @@ export default async function ClassPage({ params }: Props) {
               <Grid items={notes} />
             </section>
             {notesCombo && <div className="-mt-12"><SmartCombo bundle={notesCombo} catalog={catalog} /></div>}
+            {papersSection && (
+              <div className="flex items-center gap-4" role="separator" aria-label="Sample Papers below">
+                <span className="h-0.5 flex-1 rounded-full bg-gradient-to-r from-transparent to-brand/70" />
+                <span className="rounded-full border-2 border-brand/70 bg-brand/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-brand sm:text-sm">
+                  📝 Sample Papers below
+                </span>
+                <span className="h-0.5 flex-1 rounded-full bg-gradient-to-l from-transparent to-brand/70" />
+              </div>
+            )}
             <div className="space-y-8">
               {paperCombo && <SmartCombo bundle={paperCombo} catalog={catalog} />}
               {papersSection}
