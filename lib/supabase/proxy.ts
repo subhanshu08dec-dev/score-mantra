@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { publicOrigin } from "@/lib/origin";
 
 // Pages that need a logged-in student
 const PROTECTED = ["/my-purchases", "/reader"];
@@ -45,10 +46,7 @@ export async function updateSession(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   if (!user && PROTECTED.some((p) => path.startsWith(p))) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.search = `?next=${encodeURIComponent(path)}`;
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(`${publicOrigin(request)}/login?next=${encodeURIComponent(path)}`);
   }
 
   // Return as-is so refreshed cookies reach the browser.
