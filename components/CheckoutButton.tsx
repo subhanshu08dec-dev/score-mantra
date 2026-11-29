@@ -1,5 +1,6 @@
 "use client";
 
+import { trackPurchase } from "@/lib/trackPurchase";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "./cart";
@@ -77,6 +78,8 @@ export function CheckoutButton({ coupon }: { coupon?: string } = {}) {
           });
           const vd = (await v.json().catch(() => ({}))) as { error?: string };
           if (v.ok) {
+            // Meta Purchase event: only after the server has verified the payment
+            trackPurchase(r.razorpay_payment_id, items.map((s) => ({ id: s, name: s, price: 0 })), (data.amount ?? 0) / 100);
             clear();
             router.push("/my-purchases?paid=1");
             router.refresh();

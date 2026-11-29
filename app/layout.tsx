@@ -6,6 +6,7 @@ import { WhatsAppFloat } from "@/components/brand";
 import { CartProvider } from "@/components/cart";
 import { getCatalog } from "@/lib/data";
 import { themeInitScript } from "@/components/ThemeToggle";
+import MetaPixel from "@/components/MetaPixel";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -49,6 +50,7 @@ export default async function RootLayout({
           <main className="flex-1">{children}</main>
           <SiteFooter />
           <WhatsAppFloat />
+          <MetaPixel />
         </CartProvider>
       </body>
     </html>
