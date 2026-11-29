@@ -71,6 +71,25 @@ export default async function ClassPage({ params }: Props) {
           b.books.every((slug) => inClass.find((x) => x.slug === slug)?.kind === kind),
       )
       .sort((a, b) => b.books.length - a.books.length || a.price - b.price)[0];
+  // Class 12: one combo for PCM, one for PCB and the full pack (told apart by name or by subjects).
+  const streamOf = (b: (typeof catalog.bundles)[number]): "pcm" | "pcb" | "full" => {
+    const t = `${b.title} ${b.slug}`.toUpperCase();
+    if (/\bPCM\b/.test(t)) return "pcm";
+    if (/\bPCB\b/.test(t)) return "pcb";
+    const subs = b.books.map((s) => inClass.find((x) => x.slug === s)?.subject ?? "");
+    const math = subs.includes("Mathematics") || subs.includes("Maths");
+    const bio = subs.includes("Biology");
+    return math && !bio ? "pcm" : bio && !math ? "pcb" : "full";
+  };
+  const twelveCombos = (["pcm", "pcb", "full"] as const)
+    .map((k) => ({
+      k,
+      b: catalog.bundles
+        .filter((x) => x.klass === klass && x.books.length > 1 && streamOf(x) === k)
+        .sort((a, z) => z.books.length - a.books.length || a.price - z.price)[0],
+    }))
+    .filter((x) => x.b);
+  const comboLabel = { pcm: "PCM students", pcb: "PCB students", full: "Full pack" } as const;
   const notesCombo = pick("notes");
   const paperCombo = pick("sample-paper");
   const anySample = inClass.some((b) => b.dummy || b.comingSoon);
@@ -132,7 +151,13 @@ export default async function ClassPage({ params }: Props) {
         {isTwelve ? (
           <div className="space-y-20">
             <div className="space-y-8">
-              {paperCombo && <SmartCombo bundle={paperCombo} catalog={catalog} />}
+              {twelveCombos.length > 0 && (
+                <div className="space-y-3">
+                  {twelveCombos.map(({ k, b }) => (
+                    <SmartCombo key={b.slug} bundle={b} catalog={catalog} label={comboLabel[k]} />
+                  ))}
+                </div>
+              )}
               {papersSection}
             </div>
             {order

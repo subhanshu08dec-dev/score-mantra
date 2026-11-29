@@ -2,7 +2,7 @@ import { bundleFullPrice, findBook, type Bundle, type Catalog } from "@/lib/cata
 import { AddToCartButton } from "./cart";
 
 /** Compact, persuasive combo card. Wording follows what the combo contains. */
-export function SmartCombo({ bundle, catalog }: { bundle: Bundle; catalog: Catalog }) {
+export function SmartCombo({ bundle, catalog, label }: { bundle: Bundle; catalog: Catalog; label?: string }) {
   const full = bundleFullPrice(catalog, bundle);
   const save = Math.max(0, full - bundle.price);
   const pct = full > 0 ? Math.round((save / full) * 100) : 0;
@@ -19,7 +19,7 @@ export function SmartCombo({ bundle, catalog }: { bundle: Bundle; catalog: Catal
           {pct > 0 && <span className="text-green-300">{pct}% OFF</span>}
         </p>
         <p className="mt-1 text-sm font-semibold sm:text-base">
-          Why buy one by one? Get all {n} {what} for{" "}
+          {label ? <b>{label}: </b> : "Why buy one by one? "}Get all {n} {what} for{" "}
           <span className="font-extrabold text-brand">₹{bundle.price}</span>
           {full > bundle.price && <span className="ml-1.5 text-faint line-through">₹{full}</span>}
           {save > 0 && <span className="ml-1.5 text-xs font-bold text-green-300">Save ₹{save}</span>}

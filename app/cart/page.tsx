@@ -77,7 +77,7 @@ export default function CartPage() {
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex flex-wrap gap-1.5">
-                      {bundle ? <Pill tone="yellow">Combo · 3 books</Pill> : book && <Pill tone={book.tone}>{book.subject}</Pill>}
+                      {bundle ? <Pill tone="yellow">Combo · {bundle.books.length} books</Pill> : book && <Pill tone={book.tone}>{book.subject}</Pill>}
                     </div>
                     <p className="mt-1.5 font-semibold leading-snug">{title}</p>
                     <p className="mt-0.5 text-xs text-faint">E-book (PDF) · instant access after payment</p>
@@ -102,7 +102,7 @@ export default function CartPage() {
               <li className="rounded-card border border-brand/30 bg-brand/[0.06] p-4 sm:p-5">
                 <p className="font-semibold">
                   Add {summary.suggestion.missing.map((s) => getBook(s)?.subject).join(" & ")} and pay just{" "}
-                  <span className="text-brand">₹{summary.suggestion.bundle.price}</span> for all three!
+                  <span className="text-brand">₹{summary.suggestion.bundle.price}</span> for all {summary.suggestion.bundle.books.length}!
                 </p>
                 <p className="mt-1 text-sm text-muted">Why pay more when the combo costs less?</p>
                 <div className="mt-4 flex flex-wrap gap-2">

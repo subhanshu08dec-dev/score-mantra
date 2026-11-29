@@ -107,18 +107,25 @@ export function priceCart(c: Catalog, slugs: string[]) {
     if (bundle) bundle.books.forEach((b) => isBuyable(findBook(c, b)) && bookSet.add(b));
     else if (isBuyable(findBook(c, s))) bookSet.add(s);
   }
-  const remaining = new Set(bookSet);
-  const appliedBundles: Bundle[] = [];
-  for (const bundle of c.bundles) {
-    if (bundle.books.length > 0 && bundle.books.every((b) => remaining.has(b))) {
-      appliedBundles.push(bundle);
-      bundle.books.forEach((b) => remaining.delete(b));
-    }
-  }
   const priceOf = (s: string) => findBook(c, s)?.price ?? 0;
   const subtotal = [...bookSet].reduce((sum, s) => sum + priceOf(s), 0);
-  const total =
-    appliedBundles.reduce((sum, b) => sum + b.price, 0) + [...remaining].reduce((sum, s) => sum + priceOf(s), 0);
+  // Combos can overlap (e.g. PCM, PCB and the full pack share books), so try every
+  // non-overlapping mix and keep the cheapest for the student.
+  const fits = c.bundles.filter((b) => b.books.length > 0 && b.books.every((s) => bookSet.has(s))).slice(0, 12);
+  let appliedBundles: Bundle[] = [];
+  let total = subtotal;
+  for (let mask = 1; mask < 1 << fits.length; mask++) {
+    const chosen = fits.filter((_, i) => mask & (1 << i));
+    const used = new Set<string>();
+    let clash = false;
+    for (const b of chosen) for (const s of b.books) clash = clash || used.has(s), used.add(s);
+    if (clash) continue;
+    const t = chosen.reduce((sum, b) => sum + b.price, 0) + [...bookSet].filter((s) => !used.has(s)).reduce((sum, s) => sum + priceOf(s), 0);
+    if (t < total) {
+      total = t;
+      appliedBundles = chosen;
+    }
+  }
 
   const suggestion = c.bundles
     .filter((b) => !appliedBundles.includes(b))
