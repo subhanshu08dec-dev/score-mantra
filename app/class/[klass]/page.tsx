@@ -64,10 +64,18 @@ export default async function ClassPage({ params }: Props) {
   const papers = inClass.filter((b) => b.kind === "sample-paper");
   const isTwelve = klass === "class-12";
   const order: Stream[] = ["pcb", "pcm"];
-  // Show ONE combo per class: the biggest one (most books), no duplicates.
-  const bestCombo = catalog.bundles
-    .filter((b) => b.klass === klass && b.books.length > 1)
-    .sort((a, b) => b.books.length - a.books.length || a.price - b.price)[0];
+  // One combo per type (the biggest), so nothing repeats.
+  const pick = (kind: Book["kind"]) =>
+    catalog.bundles
+      .filter(
+        (b) =>
+          b.klass === klass &&
+          b.books.length > 1 &&
+          b.books.every((slug) => inClass.find((x) => x.slug === slug)?.kind === kind),
+      )
+      .sort((a, b) => b.books.length - a.books.length || a.price - b.price)[0];
+  const notesCombo = pick("notes");
+  const paperCombo = pick("sample-paper");
   const anySample = inClass.some((b) => b.dummy || b.comingSoon);
 
   const jumpLinks = isTwelve
@@ -82,7 +90,6 @@ export default async function ClassPage({ params }: Props) {
         ...(papers.length ? [{ id: "sample-papers", label: "Sample Papers" }] : []),
       ];
 
-  const comboCard = bestCombo && <SmartCombo bundle={bestCombo} catalog={catalog} />;
 
   const papersSection = papers.length > 0 && (
     <section id="sample-papers" className="scroll-mt-32">
@@ -127,7 +134,7 @@ export default async function ClassPage({ params }: Props) {
 
         {isTwelve ? (
           <div className="space-y-20">
-            {comboCard}
+            {paperCombo && <SmartCombo bundle={paperCombo} catalog={catalog} />}
             {papersSection}
             {order
               .filter((s) => notes.some((b) => b.streams?.includes(s)))
@@ -144,7 +151,8 @@ export default async function ClassPage({ params }: Props) {
               <SectionTitle title="Notes" sub="Chapter-wise e-books" />
               <Grid items={notes} />
             </section>
-            {comboCard}
+            {notesCombo && <div className="-mt-12"><SmartCombo bundle={notesCombo} catalog={catalog} /></div>}
+            {paperCombo && <SmartCombo bundle={paperCombo} catalog={catalog} />}
             {papersSection}
           </div>
         )}
