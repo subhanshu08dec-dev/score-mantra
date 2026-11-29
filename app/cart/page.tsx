@@ -28,7 +28,8 @@ export default function CartPage() {
       sessionStorage.setItem(APPLIED, "1");
     } catch {}
   };
-  const discount = applied ? couponDiscount(summary.total, CART_COUPON.code) : 0;
+  const hasCombo = summary.appliedBundles.length > 0;
+  const discount = applied ? couponDiscount(summary.total, CART_COUPON.code, hasCombo) : 0;
   const payable = summary.total - discount;
 
   if (!ready) return <div className="min-h-[50vh]" />;
@@ -146,10 +147,10 @@ export default function CartPage() {
             </dl>
 
             <div className="mt-5">
-              <CartCoupon applied={applied} onApply={apply} />
+              {hasCombo && <CartCoupon applied={applied} onApply={apply} />}
             </div>
 
-            <CheckoutButton coupon={applied ? CART_COUPON.code : undefined} />
+            <CheckoutButton coupon={applied && hasCombo ? CART_COUPON.code : undefined} />
             <p className="mt-3 text-center text-xs text-faint">
               Secure payment via UPI, cards &amp; net banking (Razorpay). Login required.
             </p>
