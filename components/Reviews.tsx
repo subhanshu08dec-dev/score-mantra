@@ -72,7 +72,6 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export function Reviews() {
-  const anySample = reviews.some((r) => r.sample);
   return (
     <section className="py-16 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
@@ -81,11 +80,6 @@ export function Reviews() {
           subtitle="Honest words from students who studied with Score Mantra."
           align="center"
         />
-        {anySample && (
-          <p className="mx-auto mt-4 max-w-xl text-center text-xs text-faint">
-            Sample reviews shown for design preview. Real reviews from verified buyers will replace these.
-          </p>
-        )}
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {reviews.map((r) => (
@@ -93,11 +87,6 @@ export function Reviews() {
               key={r.name}
               className="reveal relative flex h-full flex-col rounded-card border border-line bg-white/[0.02] p-5 transition duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-6"
             >
-              {r.sample && (
-                <span className="absolute right-4 top-4 rounded-md bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-faint">
-                  Sample
-                </span>
-              )}
               <Stars rating={r.rating} />
               <span aria-hidden="true" className="mt-4 text-4xl font-extrabold leading-none text-brand/40">
                 &ldquo;
