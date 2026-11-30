@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { bundleFullPrice, findBook, type Book, type Bundle, type Catalog } from "@/lib/catalog";
 import { AddToCartButton } from "./cart";
 import { CheckCircle } from "./icons";
 import { SlashAccent } from "./ui";
+import { CurveCarousel } from "./CurveCarousel";
 
 export function BundleOffer({ bundle, catalog }: { bundle: Bundle; catalog: Catalog }) {
   const full = bundleFullPrice(catalog, bundle);
@@ -47,22 +47,7 @@ export function BundleOffer({ bundle, catalog }: { bundle: Bundle; catalog: Cata
 
         {/* swipeable covers */}
         <div className="-order-1 min-w-0 md:order-none md:w-80">
-          <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 pb-3 [scrollbar-width:thin] sm:-mx-10 sm:px-10 md:mx-0 md:px-0">
-            {items.map((b) => (
-              <figure key={b.slug} className="w-36 shrink-0 snap-center sm:w-40">
-                <div className="overflow-hidden rounded-md shadow-[8px_12px_24px_-10px_rgb(0_0_0/0.9)] ring-1 ring-white/15">
-                  {b.cover ? (
-                    <Image src={b.cover} alt={`${b.title} cover`} width={320} height={452} className="h-auto w-full" />
-                  ) : (
-                    <div className="flex aspect-[320/452] items-center justify-center bg-white/5 p-3 text-center text-sm font-bold">
-                      {b.subject}
-                    </div>
-                  )}
-                </div>
-                <figcaption className="mt-2 line-clamp-2 text-center text-xs font-semibold text-muted">{b.subject}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <CurveCarousel items={items} />
           {items.length > 2 && (
             <p className="mt-1 text-center text-xs font-semibold text-brand">← Swipe to see all {items.length} books →</p>
           )}
