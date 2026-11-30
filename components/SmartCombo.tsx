@@ -20,7 +20,7 @@ export function SmartCombo({ bundle, catalog, label }: { bundle: Bundle; catalog
           {pct > 0 && <span className="text-green-300">{pct}% OFF</span>}
           <Link
             href={`/bundles#${bundle.slug}`}
-            className="font-bold text-brand underline decoration-brand/50 underline-offset-2 transition hover:decoration-brand"
+            className="font-bold text-red-500 underline decoration-red-500/50 underline-offset-2 transition hover:text-red-400 hover:decoration-red-400"
           >
             See what&apos;s inside →
           </Link>
