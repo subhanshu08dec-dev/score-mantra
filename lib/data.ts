@@ -43,7 +43,7 @@ export function rowToBook(r: BookRow): Book {
     subject: r.subject,
     klass: r.klass,
     kind: r.kind,
-    streams: (r.streams ?? []).filter((s): s is Stream => s === "pcb" || s === "pcm"),
+    streams: (r.streams ?? []).filter((s): s is Stream => s === "pcb" || s === "pcm" || s === "commerce" || s === "arts"),
     price: r.price,
     mrp: r.mrp || r.price,
     cover: publicFileUrl("covers", r.cover_path) ?? sample?.cover,

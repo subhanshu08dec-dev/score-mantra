@@ -179,9 +179,9 @@ export function BookForm({ initial, coverUrl }: { initial: BookInput; coverUrl?:
         </Field>
 
         {b.klass === "class-12" && (
-          <Field label="Streams" hint="which Class 12 sections show this book">
-            <div className="flex gap-4 pt-2">
-              {(["pcb", "pcm"] as const).map((s) => (
+          <Field label="Streams" hint="PCB / PCM = Science. Tick Commerce or Arts to show it there (that stream goes live when its first book is published)">
+            <div className="flex flex-wrap gap-4 pt-2">
+              {(["pcb", "pcm", "commerce", "arts"] as const).map((s) => (
                 <label key={s} className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
@@ -189,7 +189,7 @@ export function BookForm({ initial, coverUrl }: { initial: BookInput; coverUrl?:
                     checked={b.streams.includes(s)}
                     onChange={(e) => set("streams", e.target.checked ? [...b.streams, s] : b.streams.filter((x) => x !== s))}
                   />
-                  {s.toUpperCase()}
+                  {s === "pcb" || s === "pcm" ? s.toUpperCase() : s[0].toUpperCase() + s.slice(1)}
                 </label>
               ))}
             </div>

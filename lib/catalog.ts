@@ -3,7 +3,7 @@
 // published books yet, the sample catalogue below is shown instead.
 import type { Tone } from "@/components/ui";
 
-export type Stream = "pcb" | "pcm";
+export type Stream = "pcb" | "pcm" | "commerce" | "arts";
 export type Klass = "class-10" | "class-12";
 
 export type Book = {
@@ -45,7 +45,14 @@ export const classes = {
 export const streams: Record<Stream, { name: string; full: string; tone: Tone }> = {
   pcb: { name: "PCB", full: "Physics · Chemistry · Biology", tone: "green" },
   pcm: { name: "PCM", full: "Physics · Chemistry · Mathematics", tone: "blue" },
+  commerce: { name: "Commerce", full: "Accountancy · Business Studies · Economics", tone: "orange" },
+  arts: { name: "Arts", full: "History · Political Science · Geography", tone: "pink" },
 };
+
+/** Class 12 stream groups shown on the stream picker. Science covers both PCB and PCM. */
+export type StreamGroup = "science" | "commerce" | "arts";
+export const streamGroupOf = (b: Book): StreamGroup =>
+  b.streams?.includes("commerce") ? "commerce" : b.streams?.includes("arts") ? "arts" : "science";
 
 const note = (b: Omit<Book, "kind" | "dummy">): Book => ({ ...b, kind: "notes", dummy: true });
 const paper = (slug: string, subject: string, klass: Klass, tone: Tone): Book => ({

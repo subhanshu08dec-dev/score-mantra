@@ -5,12 +5,72 @@ import { BookCard } from "@/components/BookCard";
 import { SmartCombo } from "@/components/SmartCombo";
 import { SamplePaperCard } from "@/components/SamplePaperCard";
 import { Badge, IconTile, SlashAccent } from "@/components/ui";
-import { classes, streams, type Book, type Klass, type Stream } from "@/lib/catalog";
+import { classes, isBuyable, streamGroupOf, streams, type Book, type Klass, type Stream, type StreamGroup } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ klass: string }> };
+type Props = { params: Promise<{ klass: string }>; searchParams: Promise<{ stream?: string }> };
+
+const groups: { id: StreamGroup; name: string; sub: string; emoji: string; grad: string; glow: string }[] = [
+  { id: "science", name: "Science", sub: "PCB / PCM", emoji: "🔬", grad: "from-[#0f3d2a] via-[#0b2a1e] to-[#07170f]", glow: "rgba(34,197,94,0.45)" },
+  { id: "commerce", name: "Commerce", sub: "Accounts · BST · Economics", emoji: "📊", grad: "from-[#3d2a0f] via-[#2a1d0b] to-[#170f07]", glow: "rgba(249,115,22,0.4)" },
+  { id: "arts", name: "Arts", sub: "History · Pol. Science · Geography", emoji: "🎨", grad: "from-[#3d0f2e] via-[#2a0b20] to-[#170712]", glow: "rgba(236,72,153,0.4)" },
+];
+
+function StreamPicker({ live }: { live: Record<StreamGroup, boolean> }) {
+  return (
+    <section className="relative overflow-hidden py-14 sm:py-20">
+      <div aria-hidden="true" className="aurora left-1/2 top-0 h-72 w-72 -translate-x-1/2 bg-brand/15" />
+      <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
+        <IconTile label="XII" tone="green" size="lg" />
+        <h1 className="mt-5 text-[clamp(2rem,8vw,3.25rem)] font-extrabold leading-tight tracking-tight">
+          Choose your <span className="text-shine" data-text="stream">stream</span>
+        </h1>
+        <p className="mx-auto mt-3 max-w-md text-muted">Pick your stream and we&apos;ll show only the books you need.</p>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-5">
+          {groups.map((g, i) => {
+            const on = live[g.id];
+            const inner = (
+              <>
+                <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl" style={{ background: g.glow }} />
+                {!on && (
+                  <span className="absolute right-4 top-4 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/80">
+                    Coming soon
+                  </span>
+                )}
+                <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-3xl shadow-inner transition duration-300 group-hover:scale-110 group-hover:rotate-[-6deg]">
+                  {g.emoji}
+                </span>
+                <span className="relative mt-5 block text-2xl font-extrabold text-white">{g.name}</span>
+                <span className="relative mt-1 block text-sm text-white/70">{g.sub}</span>
+                <span className={`relative mt-6 inline-flex items-center gap-1.5 text-sm font-bold ${on ? "text-brand" : "text-white/40"}`}>
+                  {on ? "Explore books →" : "Launching soon"}
+                </span>
+              </>
+            );
+            const cls = `reveal group relative block overflow-hidden rounded-3xl border bg-gradient-to-br p-6 text-left ${g.grad}`;
+            return on ? (
+              <Link
+                key={g.id}
+                href={`/class/class-12?stream=${g.id}`}
+                style={{ animationDelay: `${i * 80}ms` }}
+                className={`${cls} border-brand/40 shadow-[0_0_34px_-14px_rgba(250,193,14,0.7)] transition duration-300 hover:-translate-y-1.5 hover:border-brand`}
+              >
+                {inner}
+              </Link>
+            ) : (
+              <div key={g.id} aria-disabled="true" className={`${cls} cursor-not-allowed border-white/10 opacity-70 grayscale-[35%]`}>
+                {inner}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -49,18 +109,29 @@ function Grid({ items, wide = false }: { items: Book[]; wide?: boolean }) {
   );
 }
 
-export default async function ClassPage({ params }: Props) {
+export default async function ClassPage({ params, searchParams }: Props) {
   const { klass: raw } = await params;
+  const { stream: rawStream } = await searchParams;
   const c = classes[raw as Klass];
   if (!c) notFound();
   const klass = raw as Klass;
 
   const catalog = await getCatalog();
-  const inClass = catalog.books.filter((b) => b.klass === klass);
+  const isTwelve = klass === "class-12";
+  const allInClass = catalog.books.filter((b) => b.klass === klass);
+  // Science is always open; Commerce/Arts go live once they have a book you can buy.
+  const live: Record<StreamGroup, boolean> = {
+    science: true,
+    commerce: allInClass.some((b) => streamGroupOf(b) === "commerce" && isBuyable(b)),
+    arts: allInClass.some((b) => streamGroupOf(b) === "arts" && isBuyable(b)),
+  };
+  const group = groups.find((g) => g.id === rawStream && live[g.id])?.id;
+  if (isTwelve && !group) return <StreamPicker live={live} />;
+  const inClass = isTwelve ? allInClass.filter((b) => streamGroupOf(b) === group) : allInClass;
+  const groupInfo = groups.find((g) => g.id === group);
   const notes = inClass.filter((b) => b.kind === "notes");
   const papers = inClass.filter((b) => b.kind === "sample-paper");
-  const isTwelve = klass === "class-12";
-  const order: Stream[] = ["pcb", "pcm"];
+  const order: Stream[] = ["pcb", "pcm", "commerce", "arts"];
   // One combo per type (the biggest), so nothing repeats.
   const pick = (kind: Book["kind"]) =>
     catalog.bundles
@@ -85,7 +156,13 @@ export default async function ClassPage({ params }: Props) {
     .map((k) => ({
       k,
       b: catalog.bundles
-        .filter((x) => x.klass === klass && x.books.length > 1 && streamOf(x) === k)
+        .filter(
+          (x) =>
+            x.klass === klass &&
+            x.books.length > 1 &&
+            x.books.every((s) => inClass.some((bk) => bk.slug === s)) &&
+            streamOf(x) === k,
+        )
         .sort((a, z) => z.books.length - a.books.length || a.price - z.price)[0],
     }))
     .filter((x) => x.b);
@@ -120,13 +197,21 @@ export default async function ClassPage({ params }: Props) {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 text-center sm:px-8">
           <IconTile label={c.numeral} tone={c.tone} size="lg" />
           <h1 className="text-[clamp(2rem,8vw,3.25rem)] font-extrabold leading-tight tracking-tight">
-            {c.name} <span className="text-shine" data-text="E-Books">E-Books</span>
+            {c.name}
+            {groupInfo && ` ${groupInfo.name}`} <span className="text-shine" data-text="E-Books">E-Books</span>
           </h1>
           <p className="max-w-xl text-lg text-muted">
-            {isTwelve
+            {isTwelve && group !== "science"
+              ? `Books for ${groupInfo?.name} students.`
+              : isTwelve
               ? "Sample Papers for every subject, plus Notes for your stream: PCB or PCM."
               : "Notes for Maths, Science & Social Science, plus Sample Papers for exam practice."}
           </p>
+          {isTwelve && (
+            <Link href="/class/class-12" className="-mt-1 text-sm font-semibold text-brand underline-offset-4 hover:underline">
+              {groupInfo?.emoji} {groupInfo?.name} · Change stream
+            </Link>
+          )}
           <nav className="mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
             {jumpLinks.map((s) => (
               <Link

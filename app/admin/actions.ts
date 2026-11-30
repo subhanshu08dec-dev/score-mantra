@@ -42,7 +42,7 @@ export async function saveBook(input: BookInput): Promise<{ ok: boolean; error?:
       title: input.title.trim(),
       subject: input.subject.trim(),
       klass: input.klass,
-      streams: input.klass === "class-12" ? input.streams.filter((s) => s === "pcb" || s === "pcm") : [],
+      streams: input.klass === "class-12" ? input.streams.filter((s) => ["pcb", "pcm", "commerce", "arts"].includes(s)) : [],
       kind: input.kind,
       price: input.price,
       mrp: Math.max(input.mrp || 0, 0),
