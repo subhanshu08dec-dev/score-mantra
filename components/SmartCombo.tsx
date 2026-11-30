@@ -1,4 +1,5 @@
 import { bundleFullPrice, findBook, type Bundle, type Catalog } from "@/lib/catalog";
+import Link from "next/link";
 import { AddToCartButton } from "./cart";
 
 /** Compact, persuasive combo card. Wording follows what the combo contains. */
@@ -17,6 +18,12 @@ export function SmartCombo({ bundle, catalog, label }: { bundle: Bundle; catalog
         <p className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span className="rounded-full bg-brand px-2 py-0.5 uppercase tracking-wider text-ink">⭐ Smart choice</span>
           {pct > 0 && <span className="text-green-300">{pct}% OFF</span>}
+          <Link
+            href={`/bundles#${bundle.slug}`}
+            className="font-bold text-brand underline decoration-brand/50 underline-offset-2 transition hover:decoration-brand"
+          >
+            See what&apos;s inside →
+          </Link>
         </p>
         <p className="mt-1 text-sm font-semibold sm:text-base">
           {label ? <b>{label}: </b> : "Why buy one by one? "}Get all {n} {what} for{" "}

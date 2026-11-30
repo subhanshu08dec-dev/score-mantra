@@ -9,7 +9,7 @@ export function BundleOffer({ bundle, catalog }: { bundle: Bundle; catalog: Cata
   const items = bundle.books.map((s) => findBook(catalog, s)).filter((b): b is Book => Boolean(b));
 
   return (
-    <section className="reveal relative mt-16 overflow-hidden rounded-3xl border border-brand/30 bg-gradient-to-br from-[#2a2108] via-[#141006] to-[#0a0a0b] p-6 sm:p-10">
+    <section id={bundle.slug} className="reveal relative mt-16 scroll-mt-32 overflow-hidden rounded-3xl border border-brand/30 bg-gradient-to-br from-[#2a2108] via-[#141006] to-[#0a0a0b] p-6 sm:p-10">
       <div aria-hidden="true" className="aurora -right-20 -top-20 h-72 w-72 bg-brand/20" />
 
       <div className="relative grid items-center gap-10 md:grid-cols-[1fr_auto]">
