@@ -17,7 +17,7 @@ export function BundleOffer({ bundle, catalog }: { bundle: Bundle; catalog: Cata
           <SlashAccent />
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand">Combo offer</p>
           <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            Why pay more when you can get all three for <span className="text-shine" data-text={`₹${bundle.price}`}>₹{bundle.price}</span>?
+            Why pay more when you can get all {items.length} for <span className="text-shine" data-text={`₹${bundle.price}`}>₹{bundle.price}</span>?
           </h2>
 
           <ul className="mt-6 space-y-2.5">
@@ -45,25 +45,27 @@ export function BundleOffer({ bundle, catalog }: { bundle: Bundle; catalog: Cata
           </p>
         </div>
 
-        {/* stacked covers */}
-        <div className="relative mx-auto h-48 w-56 sm:h-64 sm:w-72 md:order-none -order-1">
-          {items.map((b, i) => (
-            <div
-              key={b.slug}
-              className="float absolute top-0 w-28 overflow-hidden rounded-md shadow-[10px_16px_30px_-10px_rgb(0_0_0/0.9)] ring-1 ring-white/15 sm:w-36"
-              style={{
-                left: `${i * 26}%`,
-                zIndex: i === 1 ? 3 : 2 - i,
-                ["--tilt" as string]: `${(i - 1) * 9}deg`,
-                animationDelay: `${-i * 1.7}s`,
-                marginTop: i === 1 ? 0 : 18,
-              }}
-            >
-              {b.cover && (
-                <Image src={b.cover} alt={`${b.title} cover`} width={320} height={452} className="h-auto w-full" />
-              )}
-            </div>
-          ))}
+        {/* swipeable covers */}
+        <div className="-order-1 min-w-0 md:order-none md:w-80">
+          <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 pb-3 [scrollbar-width:thin] sm:-mx-10 sm:px-10 md:mx-0 md:px-0">
+            {items.map((b) => (
+              <figure key={b.slug} className="w-36 shrink-0 snap-center sm:w-40">
+                <div className="overflow-hidden rounded-md shadow-[8px_12px_24px_-10px_rgb(0_0_0/0.9)] ring-1 ring-white/15">
+                  {b.cover ? (
+                    <Image src={b.cover} alt={`${b.title} cover`} width={320} height={452} className="h-auto w-full" />
+                  ) : (
+                    <div className="flex aspect-[320/452] items-center justify-center bg-white/5 p-3 text-center text-sm font-bold">
+                      {b.subject}
+                    </div>
+                  )}
+                </div>
+                <figcaption className="mt-2 line-clamp-2 text-center text-xs font-semibold text-muted">{b.subject}</figcaption>
+              </figure>
+            ))}
+          </div>
+          {items.length > 2 && (
+            <p className="mt-1 text-center text-xs font-semibold text-brand">← Swipe to see all {items.length} books →</p>
+          )}
         </div>
       </div>
     </section>
