@@ -53,12 +53,17 @@ export const streams: Record<Stream, { name: string; full: string; tone: Tone }>
 export type StreamGroup = "science" | "commerce" | "arts";
 /** Which Class 12 stream groups already have a book students can buy. Science is always open. */
 export function streamLive(c: Catalog): Record<StreamGroup, boolean> {
-  const has = (g: StreamGroup) => c.books.some((b) => b.klass === "class-12" && streamGroupOf(b) === g && isBuyable(b));
+  const has = (g: StreamGroup) => c.books.some((b) => b.klass === "class-12" && inStreamGroup(b, g) && isBuyable(b));
   return { science: true, commerce: has("commerce"), arts: has("arts") };
 }
 
-export const streamGroupOf = (b: Book): StreamGroup =>
-  b.streams?.includes("commerce") ? "commerce" : b.streams?.includes("arts") ? "arts" : "science";
+/** A book can belong to several groups (e.g. English tagged for all streams). No stream tagged = Science. */
+export const inStreamGroup = (b: Book, g: StreamGroup): boolean => {
+  const s = b.streams ?? [];
+  if (g === "commerce") return s.includes("commerce");
+  if (g === "arts") return s.includes("arts");
+  return s.length === 0 || s.includes("pcb") || s.includes("pcm");
+};
 
 const note = (b: Omit<Book, "kind" | "dummy">): Book => ({ ...b, kind: "notes", dummy: true });
 const paper = (slug: string, subject: string, klass: Klass, tone: Tone): Book => ({

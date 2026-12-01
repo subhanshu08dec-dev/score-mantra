@@ -5,7 +5,7 @@ import { BookCard } from "@/components/BookCard";
 import { SmartCombo } from "@/components/SmartCombo";
 import { SamplePaperCard } from "@/components/SamplePaperCard";
 import { Badge, IconTile, SlashAccent } from "@/components/ui";
-import { classes, isBuyable, streamGroupOf, streams, type Book, type Klass, type Stream, type StreamGroup } from "@/lib/catalog";
+import { classes, inStreamGroup, isBuyable, streams, type Book, type Klass, type Stream, type StreamGroup } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -122,12 +122,12 @@ export default async function ClassPage({ params, searchParams }: Props) {
   // Science is always open; Commerce/Arts go live once they have a book you can buy.
   const live: Record<StreamGroup, boolean> = {
     science: true,
-    commerce: allInClass.some((b) => streamGroupOf(b) === "commerce" && isBuyable(b)),
-    arts: allInClass.some((b) => streamGroupOf(b) === "arts" && isBuyable(b)),
+    commerce: allInClass.some((b) => inStreamGroup(b, "commerce") && isBuyable(b)),
+    arts: allInClass.some((b) => inStreamGroup(b, "arts") && isBuyable(b)),
   };
   const group = groups.find((g) => g.id === rawStream && live[g.id])?.id;
   if (isTwelve && !group) return <StreamPicker live={live} />;
-  const inClass = isTwelve ? allInClass.filter((b) => streamGroupOf(b) === group) : allInClass;
+  const inClass = isTwelve ? allInClass.filter((b) => inStreamGroup(b, group!)) : allInClass;
   const groupInfo = groups.find((g) => g.id === group);
   const notes = inClass.filter((b) => b.kind === "notes");
   const papers = inClass.filter((b) => b.kind === "sample-paper");
@@ -143,6 +143,7 @@ export default async function ClassPage({ params, searchParams }: Props) {
       )
       .sort((a, b) => b.books.length - a.books.length || a.price - b.price)[0];
   // Class 12: one combo for PCM, one for PCB and the full pack (told apart by name or by subjects).
+  const comboLabel = { pcm: "PCM students", pcb: "PCB students", full: "Full pack" } as const;
   const streamOf = (b: (typeof catalog.bundles)[number]): "pcm" | "pcb" | "full" => {
     const t = `${b.title} ${b.slug}`.toUpperCase();
     if (/\bPCM\b/.test(t)) return "pcm";
@@ -152,21 +153,21 @@ export default async function ClassPage({ params, searchParams }: Props) {
     const bio = subs.includes("Biology");
     return math && !bio ? "pcm" : bio && !math ? "pcb" : "full";
   };
-  const twelveCombos = (["pcm", "pcb", "full"] as const)
-    .map((k) => ({
-      k,
-      b: catalog.bundles
-        .filter(
-          (x) =>
-            x.klass === klass &&
-            x.books.length > 1 &&
-            x.books.every((s) => inClass.some((bk) => bk.slug === s)) &&
-            streamOf(x) === k,
-        )
-        .sort((a, z) => z.books.length - a.books.length || a.price - z.price)[0],
-    }))
-    .filter((x) => x.b);
-  const comboLabel = { pcm: "PCM students", pcb: "PCB students", full: "Full pack" } as const;
+  const comboFits = (x: (typeof catalog.bundles)[number]) =>
+    x.klass === klass && x.books.length > 1 && x.books.every((s) => inClass.some((bk) => bk.slug === s));
+  const bySize = (p: (typeof catalog.bundles)[number], q: (typeof catalog.bundles)[number]) =>
+    q.books.length - p.books.length || p.price - q.price;
+  const twelveCombos: { k: string; b: (typeof catalog.bundles)[number]; label: string }[] =
+    group === "science"
+      ? (["pcm", "pcb", "full"] as const).flatMap((k) => {
+          const b = catalog.bundles.filter((x) => comboFits(x) && streamOf(x) === k).sort(bySize)[0];
+          return b ? [{ k, b, label: comboLabel[k] }] : [];
+        })
+      : catalog.bundles
+          .filter(comboFits)
+          .sort(bySize)
+          .slice(0, 3)
+          .map((b, i) => ({ k: b.slug, b, label: i === 0 ? `${groupInfo?.name} pack` : b.title }));
   const notesCombo = pick("notes");
   const paperCombo = pick("sample-paper");
   const anySample = inClass.some((b) => b.dummy || b.comingSoon);
@@ -238,8 +239,8 @@ export default async function ClassPage({ params, searchParams }: Props) {
             <div className="space-y-8">
               {twelveCombos.length > 0 && (
                 <div className="space-y-3">
-                  {twelveCombos.map(({ k, b }) => (
-                    <SmartCombo key={b.slug} bundle={b} catalog={catalog} label={comboLabel[k]} />
+                  {twelveCombos.map(({ b, label }) => (
+                    <SmartCombo key={b.slug} bundle={b} catalog={catalog} label={label} />
                   ))}
                 </div>
               )}
