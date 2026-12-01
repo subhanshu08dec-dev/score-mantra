@@ -60,9 +60,9 @@ export default function CartPage() {
           Your <span className="text-brand">Cart</span>
         </h1>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           {/* Items */}
-          <ul className="space-y-3">
+          <ul className="min-w-0 space-y-3">
             {items.map((slug) => {
               const bundle = getBundle(slug);
               const book = getBook(slug);
@@ -123,7 +123,7 @@ export default function CartPage() {
           </ul>
 
           {/* Summary */}
-          <aside className="h-fit rounded-card border border-line bg-surface p-5 sm:p-6 lg:sticky lg:top-32">
+          <aside className="h-fit min-w-0 max-w-full overflow-hidden rounded-card border border-line bg-surface p-5 sm:p-6 lg:sticky lg:top-32">
             <h2 className="text-lg font-semibold">Order summary</h2>
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex justify-between">
