@@ -51,6 +51,12 @@ export const streams: Record<Stream, { name: string; full: string; tone: Tone }>
 
 /** Class 12 stream groups shown on the stream picker. Science covers both PCB and PCM. */
 export type StreamGroup = "science" | "commerce" | "arts";
+/** Which Class 12 stream groups already have a book students can buy. Science is always open. */
+export function streamLive(c: Catalog): Record<StreamGroup, boolean> {
+  const has = (g: StreamGroup) => c.books.some((b) => b.klass === "class-12" && streamGroupOf(b) === g && isBuyable(b));
+  return { science: true, commerce: has("commerce"), arts: has("arts") };
+}
+
 export const streamGroupOf = (b: Book): StreamGroup =>
   b.streams?.includes("commerce") ? "commerce" : b.streams?.includes("arts") ? "arts" : "science";
 

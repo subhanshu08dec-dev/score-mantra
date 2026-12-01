@@ -27,7 +27,7 @@ import {
 } from "@/components/ui";
 import { AudioIntro } from "@/components/AudioIntro";
 import { getCatalog } from "@/lib/data";
-import { bundleFullPrice, type Catalog } from "@/lib/catalog";
+import { bundleFullPrice, streamLive, type Catalog } from "@/lib/catalog";
 import { DemoNotes } from "@/components/DemoNotes";
 import { Reviews } from "@/components/Reviews";
 
@@ -170,7 +170,11 @@ export default async function HomePage() {
           <Eyebrow icon={GraduationCap}>Choose your class</Eyebrow>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
             <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="Maths · Science · SST" tags={["Notes", "Sample Papers"]} tone="purple" offer={classOffer(catalog, "class-10")} />
-            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="PCB & PCM streams" tags={["Sample Papers", "Notes"]} tone="green" offer={classOffer(catalog, "class-12")} />
+            <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="Choose your stream" tone="green" offer={classOffer(catalog, "class-12")} streamList={[
+              { name: "Science", sub: "PCB · PCM", kind: "science", live: streamLive(catalog).science },
+              { name: "Commerce", sub: "Accounts · BST · Eco", kind: "commerce", live: streamLive(catalog).commerce },
+              { name: "Arts", sub: "History · Pol. Sci.", kind: "arts", live: streamLive(catalog).arts },
+            ]} />
           </div>
 
           <div className="mt-14">
