@@ -12,8 +12,18 @@ export function DemoNotes() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section id="free-demo" className="scroll-mt-32 py-16 sm:py-24">
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+    <section id="free-demo" className="scroll-mt-32 pb-16 pt-32 sm:pb-24 sm:pt-48">
+      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+        {/* mascot leaning on the top edge of the tile */}
+        <img
+          src="/mascot/boy.webp"
+          alt=""
+          aria-hidden="true"
+          width={440}
+          height={389}
+          loading="lazy"
+          className="pointer-events-none absolute left-6 top-0 z-10 w-[150px] -translate-y-[88.5%] select-none sm:left-12 sm:w-[220px]"
+        />
         <div className="reveal relative overflow-hidden rounded-3xl border border-green-500/25 bg-gradient-to-br from-[#0b2c1a] via-[#0a160f] to-[#0a0a0b] p-6 sm:p-10">
           <div className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
             <div className="flex justify-center">
