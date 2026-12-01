@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { isAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { hashPasscode } from "@/lib/team";
 
 async function guard() {
   if (!(await isAdmin())) throw new Error("Not allowed");
@@ -142,6 +143,25 @@ export async function saveRazorpaySettings(input: {
     const { error } = await admin.from("settings").upsert(rows, { onConflict: "key" });
     if (error) return { ok: false, error: error.message };
     return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Could not save." };
+  }
+}
+
+/** Sets (or clears) the team passcode that unlocks books from the cart. Only a hash is stored. */
+export async function saveTeamPasscode(passcode: string): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const admin = await guard();
+    const code = passcode.trim();
+    if (!code) {
+      const { error } = await admin.from("settings").delete().eq("key", "team_passcode_hash");
+      return error ? { ok: false, error: error.message } : { ok: true };
+    }
+    if (code.length < 10) return { ok: false, error: "Use at least 10 characters so it can't be guessed." };
+    const { error } = await admin
+      .from("settings")
+      .upsert({ key: "team_passcode_hash", value: hashPasscode(code), updated_at: new Date().toISOString() }, { onConflict: "key" });
+    return error ? { ok: false, error: error.message } : { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Could not save." };
   }

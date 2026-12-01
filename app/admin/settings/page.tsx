@@ -18,6 +18,7 @@ export default async function AdminSettings() {
         mode: keyId.startsWith("rzp_live_") ? "LIVE" : keyId.startsWith("rzp_test_") ? "TEST" : "",
         hasSecret: Boolean(map.razorpay_key_secret),
         hasWebhook: Boolean(map.razorpay_webhook_secret),
+        hasTeamPasscode: Boolean(map.team_passcode_hash),
       }}
       webhookUrl={`${proto}://${host}/api/razorpay/webhook`}
     />

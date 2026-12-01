@@ -8,6 +8,7 @@ import { BookCover, Button, Pill } from "@/components/ui";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { findBook, findBundle, priceCart } from "@/lib/catalog";
 import { APPLIED, CartCoupon } from "@/components/CartCoupon";
+import { TeamCode } from "@/components/TeamCode";
 import { CART_COUPON, couponDiscount } from "@/lib/coupon";
 import { useEffect, useState } from "react";
 
@@ -151,6 +152,8 @@ export default function CartPage() {
             </div>
 
             <CheckoutButton coupon={applied && hasCombo ? CART_COUPON.code : undefined} />
+
+            <TeamCode />
             <p className="mt-3 text-center text-xs text-faint">
               Secure payment via UPI, cards &amp; net banking (Razorpay). Login required.
             </p>
