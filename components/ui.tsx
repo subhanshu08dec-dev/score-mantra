@@ -245,16 +245,16 @@ export function ClassCard({
       <h3 className="mt-4 text-xl font-bold sm:mt-5 sm:text-2xl">{title}</h3>
       <p className="mt-1 text-xs text-muted sm:text-sm">{meta}</p>
       {streamList && (
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-3 space-y-1.5 sm:mt-4 sm:space-y-2">
           {streamList.map((s) => (
             <li
               key={s.name}
-              className={`flex items-center gap-2.5 rounded-xl border px-2.5 py-2 backdrop-blur-sm ${
+              className={`flex items-start gap-2 rounded-xl border p-2 sm:items-center sm:gap-2.5 sm:px-2.5 ${
                 s.live ? "border-white/20 bg-white/[0.09]" : "border-white/10 bg-white/[0.04]"
               }`}
             >
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-white/20 ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ring-1 ring-white/20 sm:h-8 sm:w-8 ${
                   s.kind === "science"
                     ? "bg-gradient-to-br from-emerald-400 to-teal-600"
                     : s.kind === "commerce"
@@ -262,18 +262,14 @@ export function ClassCard({
                     : "bg-gradient-to-br from-fuchsia-400 to-rose-600"
                 } ${s.live ? "" : "opacity-60"}`}
               >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-white sm:h-4 sm:w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {s.kind === "science" && (
                     <>
                       <path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3" />
                       <path d="M7.5 15h9" />
                     </>
                   )}
-                  {s.kind === "commerce" && (
-                    <>
-                      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-                    </>
-                  )}
+                  {s.kind === "commerce" && <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />}
                   {s.kind === "arts" && (
                     <>
                       <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2H18a3 3 0 0 0 3-3c0-4.4-4-8.3-9-8.3Z" />
@@ -283,14 +279,16 @@ export function ClassCard({
                 </svg>
               </span>
               <span className="min-w-0 flex-1 leading-tight">
-                <span className="block text-sm font-bold">{s.name}</span>
-                <span className="block truncate text-[10px] text-muted sm:text-xs">{s.sub}</span>
-              </span>
-              {!s.live && (
-                <span className="shrink-0 rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-muted">
-                  Soon
+                <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  <span className="text-[13px] font-bold sm:text-sm">{s.name}</span>
+                  {!s.live && (
+                    <span className="rounded-full bg-white/10 px-1.5 py-px text-[8px] font-bold uppercase tracking-wide text-muted">
+                      Soon
+                    </span>
+                  )}
                 </span>
-              )}
+                <span className="mt-0.5 block text-[10px] leading-snug text-muted sm:text-xs">{s.sub}</span>
+              </span>
             </li>
           ))}
         </ul>
