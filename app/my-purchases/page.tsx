@@ -36,8 +36,15 @@ export default async function MyPurchasesPage({ searchParams }: Props) {
   const purchases = (rows ?? []).map((r) => {
     const slug = r.book_slug as string;
     const b = findBook(catalog, slug);
-    return { slug, title: b?.title ?? slug, subject: b?.subject ?? "", cover: b?.cover, date: r.created_at as string };
+    return { slug, title: b?.title ?? slug, subject: b?.subject ?? "", cover: b?.cover, klass: b?.klass ?? "", kind: b?.kind ?? "", date: r.created_at as string };
   });
+
+  // Neat order: Class 10 first, then 12; notes before sample papers; then by subject.
+  const sorted = [...purchases].sort(
+    (x, y) => x.klass.localeCompare(y.klass) || x.kind.localeCompare(y.kind) || x.subject.localeCompare(y.subject),
+  );
+  const perShelf = 3;
+  const shelves = Array.from({ length: Math.ceil(sorted.length / perShelf) }, (_, i) => sorted.slice(i * perShelf, i * perShelf + perShelf));
 
   return (
     <section className="py-12 sm:py-16">
@@ -67,27 +74,40 @@ export default async function MyPurchasesPage({ searchParams }: Props) {
         )}
 
         {purchases.length > 0 && (
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-            {purchases.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/reader/${p.slug}`}
-                className="group flex flex-col rounded-card border border-line bg-white/[0.02] p-3 transition hover:-translate-y-1 hover:border-brand/40 sm:p-4"
-              >
-                <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-surface">
-                  {p.cover ? (
-                    <Image src={p.cover} alt="" fill sizes="(min-width: 1024px) 240px, 45vw" className="object-cover" />
-                  ) : (
-                    <span className="flex h-full items-center justify-center p-3 text-center font-bold">{p.subject}</span>
-                  )}
+          <>
+            <p className="mt-2 text-sm text-muted">Tap a book to open it.</p>
+            <div className="bookcase mt-6">
+              {shelves.map((row, i) => (
+                <div key={i} className="shelf-row">
+                  <div className="shelf-books">
+                    {row.map((p) => (
+                      <Link key={p.slug} href={`/reader/${p.slug}`} className="shelf-book group" title={`Open ${p.title}`}>
+                        <span className="shelf-book-inner">
+                          {p.cover ? (
+                            <Image src={p.cover} alt={p.title} width={240} height={340} className="h-auto w-full" />
+                          ) : (
+                            <span className="flex aspect-[240/340] items-center justify-center bg-surface p-2 text-center text-xs font-bold">{p.subject}</span>
+                          )}
+                          <span className="shelf-book-spine" />
+                          <span className="shelf-book-open">
+                            <BookOpen className="h-4 w-4" /> Open
+                          </span>
+                        </span>
+                        <span className="mt-2 line-clamp-2 text-center text-[11px] font-semibold leading-tight text-[#f3e3c7] sm:text-xs">
+                          {p.subject || p.title}
+                          <span className="block font-normal opacity-70">
+                            {p.klass === "class-12" ? "Class 12" : p.klass === "class-10" ? "Class 10" : ""}
+                            {p.kind ? ` · ${p.kind === "notes" ? "Notes" : "Sample Papers"}` : ""}
+                          </span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="shelf-plank" />
                 </div>
-                <p className="mt-3 line-clamp-2 text-sm font-semibold sm:text-base">{p.title}</p>
-                <span className="mt-3 inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-brand text-sm font-bold text-ink transition group-hover:bg-brand-strong">
-                  <BookOpen className="h-4 w-4" /> Read now
-                </span>
-              </Link>
-            ))}
-          </div>
+              ))}
+            </div>
+          </>
         )}
 
         {purchases.length === 0 && (
