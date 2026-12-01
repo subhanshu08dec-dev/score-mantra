@@ -4,6 +4,7 @@ import { BookOpen, Lock } from "@/components/icons";
 import { Badge, Button, SlashAccent } from "@/components/ui";
 import Image from "next/image";
 import Link from "next/link";
+import { BookShelf } from "@/components/BookShelf";
 import { findBook } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
@@ -43,8 +44,6 @@ export default async function MyPurchasesPage({ searchParams }: Props) {
   const sorted = [...purchases].sort(
     (x, y) => x.klass.localeCompare(y.klass) || x.kind.localeCompare(y.kind) || x.subject.localeCompare(y.subject),
   );
-  const perShelf = 3;
-  const shelves = Array.from({ length: Math.ceil(sorted.length / perShelf) }, (_, i) => sorted.slice(i * perShelf, i * perShelf + perShelf));
 
   return (
     <section className="py-12 sm:py-16">
@@ -63,7 +62,7 @@ export default async function MyPurchasesPage({ searchParams }: Props) {
         <div className="mt-10">
           <SlashAccent />
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            My <span className="text-brand">Purchases</span>
+            My <span className="text-brand">Book Shelf</span>
           </h2>
         </div>
 
@@ -76,36 +75,8 @@ export default async function MyPurchasesPage({ searchParams }: Props) {
         {purchases.length > 0 && (
           <>
             <p className="mt-2 text-sm text-muted">Tap a book to open it.</p>
-            <div className="bookcase mt-6">
-              {shelves.map((row, i) => (
-                <div key={i} className="shelf-row">
-                  <div className="shelf-books">
-                    {row.map((p) => (
-                      <Link key={p.slug} href={`/reader/${p.slug}`} className="shelf-book group" title={`Open ${p.title}`}>
-                        <span className="shelf-book-inner">
-                          {p.cover ? (
-                            <Image src={p.cover} alt={p.title} width={240} height={340} className="h-auto w-full" />
-                          ) : (
-                            <span className="flex aspect-[240/340] items-center justify-center bg-surface p-2 text-center text-xs font-bold">{p.subject}</span>
-                          )}
-                          <span className="shelf-book-spine" />
-                          <span className="shelf-book-open">
-                            <BookOpen className="h-4 w-4" /> Open
-                          </span>
-                        </span>
-                        <span className="mt-2 line-clamp-2 text-center text-[11px] font-semibold leading-tight text-[#f3e3c7] sm:text-xs">
-                          {p.subject || p.title}
-                          <span className="block font-normal opacity-70">
-                            {p.klass === "class-12" ? "Class 12" : p.klass === "class-10" ? "Class 10" : ""}
-                            {p.kind ? ` · ${p.kind === "notes" ? "Notes" : "Sample Papers"}` : ""}
-                          </span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="shelf-plank" />
-                </div>
-              ))}
+            <div className="mt-6">
+              <BookShelf books={sorted} />
             </div>
           </>
         )}
