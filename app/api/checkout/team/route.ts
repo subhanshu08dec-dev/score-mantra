@@ -18,7 +18,7 @@ export async function POST(request: Request) {
 
   if (tooManyTries(user.id)) return fail("Too many wrong tries. Please wait 15 minutes.", 429);
 
-  const body = (await request.json().catch(() => ({}))) as { items?: unknown; code?: unknown };
+  const body = (await request.json().catch(() => ({}))) as { items?: unknown; code?: unknown; check?: unknown };
   const code = typeof body.code === "string" ? body.code.trim().slice(0, 100) : "";
   const items = Array.isArray(body.items) ? body.items.filter((s): s is string => typeof s === "string").slice(0, 50) : [];
 
@@ -27,6 +27,7 @@ export async function POST(request: Request) {
     return fail("That code isn't valid.", 403);
   }
   clearFails(user.id);
+  if (body.check === true) return NextResponse.json({ ok: true });
   if (items.length === 0) return fail("Your cart is empty.");
 
   const catalog = await getCatalog();

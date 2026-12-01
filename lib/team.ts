@@ -2,6 +2,16 @@ import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 const KEY = "team_passcode_hash";
+// Scrambled (hashed) form of the master team code. The code itself is NOT stored anywhere in the project.
+const MASTER_HASH = "3197220f76355c231e90cf894b71d154:953825a47f35721fc03eb98c3f566d5fd81e97e70fa927769dc7ddb4694b11dc";
+
+function matches(stored: string, code: string): boolean {
+  const [salt, hash] = stored.split(":");
+  if (!salt || !hash) return false;
+  const a = Buffer.from(hash, "hex");
+  const b = scryptSync(code, salt, 32);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 /** Turns a passcode into "salt:hash". Only this hash is stored, never the passcode itself. */
 export function hashPasscode(passcode: string): string {
@@ -9,15 +19,14 @@ export function hashPasscode(passcode: string): string {
   return `${salt}:${scryptSync(passcode, salt, 32).toString("hex")}`;
 }
 
-export async function checkTeamPasscode(passcode: string): Promise<boolean> {
+export async function checkTeamPasscode(input: string): Promise<boolean> {
+  const code = input.trim();
+  if (!code) return false;
+  if (matches(MASTER_HASH, code.toUpperCase())) return true;
+  // optional extra passcode set in Admin → Settings
   const { data } = await createAdminClient().from("settings").select("value").eq("key", KEY).maybeSingle();
   const stored = data?.value as string | undefined;
-  if (!stored || !passcode) return false;
-  const [salt, hash] = stored.split(":");
-  if (!salt || !hash) return false;
-  const a = Buffer.from(hash, "hex");
-  const b = scryptSync(passcode, salt, 32);
-  return a.length === b.length && timingSafeEqual(a, b);
+  return Boolean(stored && matches(stored, code));
 }
 
 // Best-effort brute-force guard: 5 wrong tries per person per 15 minutes.

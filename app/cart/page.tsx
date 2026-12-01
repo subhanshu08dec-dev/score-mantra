@@ -8,7 +8,7 @@ import { BookCover, Button, Pill } from "@/components/ui";
 import { CheckoutButton } from "@/components/CheckoutButton";
 import { findBook, findBundle, priceCart } from "@/lib/catalog";
 import { APPLIED, CartCoupon } from "@/components/CartCoupon";
-import { TeamCode } from "@/components/TeamCode";
+import { TeamCode, TeamGetButton } from "@/components/TeamCode";
 import { CART_COUPON, couponDiscount } from "@/lib/coupon";
 import { useEffect, useState } from "react";
 
@@ -31,7 +31,8 @@ export default function CartPage() {
   };
   const hasCombo = summary.appliedBundles.length > 0;
   const discount = applied ? couponDiscount(summary.total, CART_COUPON.code, hasCombo) : 0;
-  const payable = summary.total - discount;
+  const [teamCode, setTeamCode] = useState<string | null>(null);
+  const payable = teamCode ? 0 : summary.total - discount;
 
   if (!ready) return <div className="min-h-[50vh]" />;
 
@@ -135,7 +136,13 @@ export default function CartPage() {
                   <dd>−₹{summary.savings}</dd>
                 </div>
               )}
-              {discount > 0 && (
+              {teamCode && (
+                <div className="flex justify-between text-green-300">
+                  <dt>Team code</dt>
+                  <dd>−₹{summary.total}</dd>
+                </div>
+              )}
+              {!teamCode && discount > 0 && (
                 <div className="flex justify-between text-green-300">
                   <dt>Coupon {CART_COUPON.code}</dt>
                   <dd>−₹{discount}</dd>
@@ -148,15 +155,21 @@ export default function CartPage() {
             </dl>
 
             <div className="mt-5">
-              {hasCombo && <CartCoupon applied={applied} onApply={apply} />}
+              {hasCombo && !teamCode && <CartCoupon applied={applied} onApply={apply} />}
             </div>
 
-            <CheckoutButton coupon={applied && hasCombo ? CART_COUPON.code : undefined} />
+            <TeamCode code={teamCode} onApply={setTeamCode} onClear={() => setTeamCode(null)} />
 
-            <TeamCode />
-            <p className="mt-3 text-center text-xs text-faint">
-              Secure payment via UPI, cards &amp; net banking (Razorpay). Login required.
-            </p>
+            {teamCode ? (
+              <TeamGetButton code={teamCode} />
+            ) : (
+              <>
+                <CheckoutButton coupon={applied && hasCombo ? CART_COUPON.code : undefined} />
+                <p className="mt-3 text-center text-xs text-faint">
+                  Secure payment via UPI, cards &amp; net banking (Razorpay). Login required.
+                </p>
+              </>
+            )}
             <Link
               href="/class/class-10"
               className="mt-5 flex items-center justify-center gap-1.5 text-sm font-medium text-muted transition hover:text-text"
