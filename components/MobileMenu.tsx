@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Close, Menu } from "./icons";
 
@@ -9,6 +9,7 @@ import { Close, Menu } from "./icons";
 export function MobileMenu({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -17,16 +18,24 @@ export function MobileMenu({ children }: { children: ReactNode }) {
     const startY = window.scrollY;
     const onScroll = () => Math.abs(window.scrollY - startY) > 8 && setOpen(false);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // a tap anywhere outside the button + dropdown closes it (header bar, page, anything)
+    const onOutside = (e: Event) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onOutside, true);
+    document.addEventListener("touchstart", onOutside, { capture: true, passive: true });
     return () => {
+      document.removeEventListener("pointerdown", onOutside, true);
+      document.removeEventListener("touchstart", onOutside, true);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
-    <div className="relative z-50 lg:hidden">
+    <div ref={box} className="relative z-50 lg:hidden">
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -41,9 +50,8 @@ export function MobileMenu({ children }: { children: ReactNode }) {
         createPortal(
           <div
             aria-hidden="true"
-            className="fixed inset-0 z-40 cursor-pointer"
+            className="fixed inset-0 z-30 cursor-pointer"
             onPointerDown={() => setOpen(false)}
-            onTouchStart={() => setOpen(false)}
           />,
           document.body,
         )}
