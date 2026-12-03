@@ -10,7 +10,7 @@ const handwriting = Caveat({ subsets: ["latin"], weight: ["600", "700"], display
 export const metadata: Metadata = {
   title: "About Us — Anup Sir & Team",
   description:
-    "Score Mantra is created by Anup Kumar (Anup Sir), a CBSE teacher and founder of Disaster Classes, with a team of experienced teachers.",
+    "Score Mantra is created by Anup Kumar (Anup Sir), an expert educator and founder of Disaster Classes, with a team of experienced teachers.",
 };
 
 export default function AboutPage() {
@@ -47,7 +47,7 @@ export default function AboutPage() {
               className="relative h-full w-full rounded-full object-cover ring-4 ring-page shadow-[0_0_0_6px_rgb(250_193_14/0.85),0_12px_40px_-8px_rgb(0_0_0/0.35)]"
             />
             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold shadow-xl">
-              CBSE Teacher · Founder
+              Expert · Founder
             </span>
           </div>
 
@@ -60,7 +60,7 @@ export default function AboutPage() {
               Anup Kumar · Disaster Classes
             </p>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted lg:mx-0">
-              Anup Kumar is a CBSE teacher and the founder of Disaster Classes. Teaching students year after
+              Anup Kumar is an expert educator and the founder of Disaster Classes. Teaching students year after
               year, he saw the same thing again and again: students don&apos;t struggle because they can&apos;t
               learn. They struggle because their study material is too long, too confusing, or not written the
               way the board exam actually asks.

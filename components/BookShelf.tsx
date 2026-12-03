@@ -7,13 +7,10 @@ import { BookOpen } from "./icons";
 
 export type ShelfBook = { slug: string; title: string; subject: string; cover?: string; klass: string; kind: string };
 
-const label = (b: ShelfBook) =>
-  [b.klass === "class-12" ? "Class 12" : b.klass === "class-10" ? "Class 10" : "", b.kind === "notes" ? "Notes" : b.kind ? "Sample Papers" : ""]
-    .filter(Boolean)
-    .join(" · ");
+const label = (b: ShelfBook) => (b.klass === "class-12" ? "Class 12" : b.klass === "class-10" ? "Class 10" : "");
 
-/** One long wooden shelf. Swipe sideways, start to end (no looping); books tilt along a gentle arc. */
-export function BookShelf({ books }: { books: ShelfBook[] }) {
+/** One shelf: swipe sideways from first to last book (no looping). Books always stand on the plank. */
+function ShelfRow({ books }: { books: ShelfBook[] }) {
   const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,11 +21,12 @@ export function BookShelf({ books }: { books: ShelfBook[] }) {
       raf = 0;
       const mid = el.scrollLeft + el.clientWidth / 2;
       for (const col of Array.from(el.querySelectorAll<HTMLElement>("[data-col]"))) {
-        const d = Math.max(-2, Math.min(2, (col.offsetLeft + col.offsetWidth / 2 - mid) / col.offsetWidth));
+        const d = Math.max(-1.6, Math.min(1.6, (col.offsetLeft + col.offsetWidth / 2 - mid) / col.offsetWidth));
         const book = col.querySelector<HTMLElement>("[data-tilt]");
         if (!book) continue;
-        // slight arc: books away from the middle sit a little lower and lean outwards
-        book.style.transform = `translateY(${d * d * 9}px) rotateZ(${d * 3.5}deg) rotateY(${-d * 14 - 6}deg)`;
+        // pivots on the bottom edge, so a book can lean but never leaves the plank
+        book.style.transform = `rotateY(${-d * 22 - 4}deg) rotateZ(${d * 2.2}deg)`;
+        book.style.filter = `brightness(${1 - Math.min(Math.abs(d), 1.6) * 0.1})`;
       }
     };
     const onScroll = () => {
@@ -45,7 +43,7 @@ export function BookShelf({ books }: { books: ShelfBook[] }) {
   }, [books.length]);
 
   return (
-    <div className="bookcase">
+    <div className="shelf-unit">
       <div ref={track} className="shelf-track">
         <div className="shelf-inner">
           <div className="shelf-line">
@@ -59,10 +57,9 @@ export function BookShelf({ books }: { books: ShelfBook[] }) {
                       <span className="flex aspect-[240/340] items-center justify-center bg-surface p-2 text-center text-xs font-bold">{p.subject}</span>
                     )}
                     <span className="shelf-book-spine" />
-                    <span className="shelf-book-open">
-                      <BookOpen className="h-3.5 w-3.5" /> Open
-                    </span>
+                    <span className="shelf-book-gloss" />
                   </span>
+                  <span className="shelf-shadow" />
                 </Link>
               </div>
             ))}
@@ -78,7 +75,32 @@ export function BookShelf({ books }: { books: ShelfBook[] }) {
           </div>
         </div>
       </div>
-      {books.length > 3 && <p className="pb-1 pt-3 text-center text-[11px] font-semibold tracking-wide text-[#f3e3c7]/70">← Swipe along the shelf →</p>}
+      {books.length > 2 && <p className="shelf-hint">← swipe →</p>}
+    </div>
+  );
+}
+
+/** Wooden bookcase with one shelf per category: Notes on top, Sample Papers below. */
+export function BookShelf({ books }: { books: ShelfBook[] }) {
+  const notes = books.filter((b) => b.kind === "notes");
+  const papers = books.filter((b) => b.kind !== "notes");
+  const groups = [
+    { name: "Notes", icon: "📘", list: notes },
+    { name: "Sample Papers", icon: "📝", list: papers },
+  ].filter((g) => g.list.length > 0);
+
+  return (
+    <div className="bookcase">
+      <div className="bookcase-top" />
+      {groups.map((g) => (
+        <section key={g.name} className="shelf-section">
+          <div className="shelf-plate">
+            <span aria-hidden="true">{g.icon}</span> {g.name}
+            <span className="shelf-count">{g.list.length}</span>
+          </div>
+          <ShelfRow books={g.list} />
+        </section>
+      ))}
     </div>
   );
 }
