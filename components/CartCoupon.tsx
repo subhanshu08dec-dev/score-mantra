@@ -7,7 +7,7 @@ const START = "sm-coupon-start";
 export const APPLIED = "sm-coupon-applied";
 
 /** "Special offer for you" card with a 2-minute countdown and an Apply button. */
-export function CartCoupon({ applied, onApply }: { applied: boolean; onApply: () => void }) {
+export function CartCoupon({ applied, onApply, off }: { applied: boolean; onApply: () => void; off: number }) {
   const [left, setLeft] = useState<number | null>(null);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function CartCoupon({ applied, onApply }: { applied: boolean; onApply: ()
   if (applied) {
     return (
       <div className="pop-in rounded-card border border-green-500/40 bg-green-500/10 p-4 text-sm font-semibold text-green-300">
-        🎉 Coupon <b>{CART_COUPON.code}</b> applied — you saved ₹{CART_COUPON.off}!
+        🎉 Coupon <b>{CART_COUPON.code}</b> applied — you saved ₹{off}!
       </div>
     );
   }
@@ -40,7 +40,7 @@ export function CartCoupon({ applied, onApply }: { applied: boolean; onApply: ()
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-brand">🎁 Special offer for you</p>
           <p className="mt-1 text-lg font-extrabold leading-snug">
-            Extra <span className="text-brand">₹{CART_COUPON.off} OFF</span> on this order
+            Extra <span className="text-brand">₹{off} OFF</span> on this order
           </p>
           <p className="mt-0.5 text-xs text-muted">
             Code <b className="text-text">{CART_COUPON.code}</b> · only for the next few minutes
@@ -58,7 +58,7 @@ export function CartCoupon({ applied, onApply }: { applied: boolean; onApply: ()
         onClick={onApply}
         className="mt-4 h-11 w-full cursor-pointer rounded-xl bg-brand font-extrabold text-ink transition hover:bg-brand-strong active:scale-[0.98]"
       >
-        Apply coupon & save ₹{CART_COUPON.off}
+        Apply coupon & save ₹{off}
       </button>
     </div>
   );

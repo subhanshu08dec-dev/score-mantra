@@ -1,13 +1,15 @@
 import { bundleFullPrice, findBook, type Bundle, type Catalog } from "@/lib/catalog";
 import Link from "next/link";
 import { AddToCartButton } from "./cart";
+import { specialPrice } from "@/lib/coupon";
 
 /** Compact, persuasive combo card. Wording follows what the combo contains. */
 export function SmartCombo({ bundle, catalog, label }: { bundle: Bundle; catalog: Catalog; label?: string }) {
   const full = bundleFullPrice(catalog, bundle);
   const save = Math.max(0, full - bundle.price);
-  const pct = full > 0 ? Math.round((save / full) * 100) : 0;
   const n = bundle.books.length;
+  const finalPrice = n >= 6 ? specialPrice(bundle.price, n) : bundle.price;
+  const pct = full > 0 ? Math.round(((full - finalPrice) / full) * 100) : 0;
   const kinds = new Set(bundle.books.map((s) => findBook(catalog, s)?.kind));
   const what =
     kinds.size === 1 && kinds.has("sample-paper") ? "sample papers" : kinds.size === 1 ? "notes" : "books";
@@ -26,11 +28,26 @@ export function SmartCombo({ bundle, catalog, label }: { bundle: Bundle; catalog
           </Link>
         </p>
         <p className="mt-1 text-sm font-semibold sm:text-base">
-          {label ? <b>{label}: </b> : "Why buy one by one? "}Get all {n} {what} for{" "}
-          <span className="font-extrabold text-brand">₹{bundle.price}</span>
-          {full > bundle.price && <span className="ml-1.5 text-faint line-through">₹{full}</span>}
-          {save > 0 && <span className="ml-1.5 text-xs font-bold text-green-300">Save ₹{save}</span>}
+          {label ? <b>{label}: </b> : "Why buy one by one? "}Get all {n} {what}
+          {n >= 6 ? (
+            <>
+              {" "}for just <span className="text-lg font-extrabold text-brand sm:text-xl">₹{specialPrice(bundle.price, n)}</span>
+              {full > 0 && <span className="ml-1.5 text-faint line-through">₹{full}</span>}
+            </>
+          ) : (
+            <>
+              {" "}for <span className="font-extrabold text-brand">₹{bundle.price}</span>
+              {full > bundle.price && <span className="ml-1.5 text-faint line-through">₹{full}</span>}
+              {save > 0 && <span className="ml-1.5 text-xs font-bold text-green-300">Save ₹{save}</span>}
+            </>
+          )}
         </p>
+        {n >= 6 && (
+          <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-brand/60 bg-brand/10 px-2.5 py-1 text-xs font-bold">
+            🎟️ Special coupon unlocked: extra ₹{bundle.price - specialPrice(bundle.price, n)} OFF at checkout
+            <span className="font-normal text-muted">(was ₹{bundle.price})</span>
+          </p>
+        )}
       </div>
       <AddToCartButton slug={bundle.slug} label={`Get all ${n}`} goToCart className="h-10 px-4 text-sm" />
     </div>

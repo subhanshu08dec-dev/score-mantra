@@ -9,7 +9,7 @@ import { CheckoutButton } from "@/components/CheckoutButton";
 import { findBook, findBundle, priceCart } from "@/lib/catalog";
 import { APPLIED, CartCoupon } from "@/components/CartCoupon";
 import { TeamCode, TeamGetButton } from "@/components/TeamCode";
-import { CART_COUPON, couponDiscount } from "@/lib/coupon";
+import { CART_COUPON, couponDiscount, couponOff } from "@/lib/coupon";
 import { useEffect, useState } from "react";
 
 export default function CartPage() {
@@ -30,7 +30,8 @@ export default function CartPage() {
     } catch {}
   };
   const hasCombo = summary.appliedBundles.length > 0;
-  const discount = applied ? couponDiscount(summary.total, CART_COUPON.code, hasCombo) : 0;
+  const comboBooks = Math.max(0, ...summary.appliedBundles.map((b) => b.books.length));
+  const discount = applied ? couponDiscount(summary.total, CART_COUPON.code, comboBooks) : 0;
   const [teamCode, setTeamCode] = useState<string | null>(null);
   const payable = teamCode ? 0 : summary.total - discount;
 
@@ -155,7 +156,7 @@ export default function CartPage() {
             </dl>
 
             <div className="mt-5">
-              {hasCombo && !teamCode && <CartCoupon applied={applied} onApply={apply} />}
+              {hasCombo && !teamCode && <CartCoupon applied={applied} onApply={apply} off={couponOff(comboBooks)} />}
             </div>
 
             <TeamCode code={teamCode} onApply={setTeamCode} onClear={() => setTeamCode(null)} />
