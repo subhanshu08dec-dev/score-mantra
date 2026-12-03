@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./ui";
-import { BookOpen, Close, Menu } from "./icons";
+import { BookOpen } from "./icons";
 import { contact, TelegramLogo, WhatsAppLogo } from "./brand";
 import { CartLink } from "./cart";
 import { ThemeToggle } from "./ThemeToggle";
 import { HeaderAuthButton, MenuLogout } from "./AuthStatus";
-import { MenuAutoClose } from "./MenuAutoClose";
+import { MobileMenu } from "./MobileMenu";
 
 export const navLinks = [
   { href: "/#classes", label: "Classes" },
@@ -82,37 +82,27 @@ export function SiteHeader() {
           <HeaderAuthButton />
           <CartLink />
 
-          {/* Mobile menu (works without JavaScript) */}
-          <details className="group relative lg:hidden">
-            <MenuAutoClose />
-            <summary
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-line sm:h-10 sm:w-10 bg-white/[0.03] transition hover:bg-white/[0.08]"
-              aria-label="Open menu"
-            >
-              <Menu className="h-5 w-5 group-open:hidden" />
-              <Close className="hidden h-5 w-5 group-open:block" />
-            </summary>
-            <nav className="absolute right-0 top-12 w-60 overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-2xl shadow-black/60">
-              {navLinks.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="block rounded-lg px-4 py-3 text-sm font-medium text-muted transition hover:bg-white/[0.05] hover:text-text"
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <div className="my-2 border-t border-line" />
+          {/* Mobile menu: closes on any tap outside it */}
+          <MobileMenu>
+            {navLinks.map((l) => (
               <Link
-                href="/my-purchases"
-                className="flex items-center gap-2.5 rounded-lg px-4 py-3 text-sm font-semibold text-brand transition hover:bg-brand/10"
+                key={l.href}
+                href={l.href}
+                className="block rounded-lg px-4 py-3 text-sm font-medium text-muted transition hover:bg-white/[0.05] hover:text-text"
               >
-                <BookOpen className="h-4 w-4" />
-                My Purchases
+                {l.label}
               </Link>
-              <MenuLogout />
-            </nav>
-          </details>
+            ))}
+            <div className="my-2 border-t border-line" />
+            <Link
+              href="/my-purchases"
+              className="flex items-center gap-2.5 rounded-lg px-4 py-3 text-sm font-semibold text-brand transition hover:bg-brand/10"
+            >
+              <BookOpen className="h-4 w-4" />
+              My Purchases
+            </Link>
+            <MenuLogout />
+          </MobileMenu>
         </div>
       </div>
     </header>
