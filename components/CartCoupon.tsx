@@ -7,7 +7,7 @@ const START = "sm-coupon-start";
 export const APPLIED = "sm-coupon-applied";
 
 /** "Special offer for you" card with a 2-minute countdown and an Apply button. */
-export function CartCoupon({ applied, onApply, off }: { applied: boolean; onApply: () => void; off: number }) {
+export function CartCoupon({ applied, onApply, onExpire, off }: { applied: boolean; onApply: () => void; onExpire: () => void; off: number }) {
   const [left, setLeft] = useState<number | null>(null);
 
   useEffect(() => {
@@ -23,17 +23,32 @@ export function CartCoupon({ applied, onApply, off }: { applied: boolean; onAppl
     return () => clearInterval(id);
   }, []);
 
-  if (applied) {
-    return (
-      <div className="pop-in rounded-card border border-green-500/40 bg-green-500/10 p-4 text-sm font-semibold text-green-300">
-        🎉 Coupon <b>{CART_COUPON.code}</b> applied — you saved ₹{off}!
-      </div>
-    );
-  }
+  // when the time is up the coupon is taken off again (applied or not)
+  useEffect(() => {
+    if (left === 0 && applied) onExpire();
+  }, [left, applied, onExpire]);
+
   if (left === null || left <= 0) return null;
 
   const mm = String(Math.floor(left / 60)).padStart(2, "0");
   const ss = String(left % 60).padStart(2, "0");
+
+  if (applied) {
+    return (
+      <div className="pop-in flex items-center justify-between gap-3 rounded-card border border-green-500/40 bg-green-500/10 p-4">
+        <p className="text-sm font-semibold text-green-300">
+          🎉 Coupon <b>{CART_COUPON.code}</b> applied — you saved ₹{off}!
+          <span className="mt-0.5 block text-xs font-normal text-muted">Complete your payment before the timer ends.</span>
+        </p>
+        <div className="shrink-0 rounded-xl bg-ink/80 px-3 py-2 text-center text-white">
+          <p className="text-[10px] font-semibold uppercase tracking-wider opacity-70">Ends in</p>
+          <p className="font-mono text-lg font-extrabold tabular-nums">
+            {mm}:{ss}
+          </p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="pop-in relative overflow-hidden rounded-card border-2 border-dashed border-brand/70 bg-brand/[0.08] p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
