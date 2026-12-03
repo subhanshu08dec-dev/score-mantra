@@ -6,6 +6,7 @@ import { contact, TelegramLogo, WhatsAppLogo } from "./brand";
 import { CartLink } from "./cart";
 import { ThemeToggle } from "./ThemeToggle";
 import { HeaderAuthButton, MenuLogout } from "./AuthStatus";
+import { MenuAutoClose } from "./MenuAutoClose";
 
 export const navLinks = [
   { href: "/#classes", label: "Classes" },
@@ -83,6 +84,7 @@ export function SiteHeader() {
 
           {/* Mobile menu (works without JavaScript) */}
           <details className="group relative lg:hidden">
+            <MenuAutoClose />
             <summary
               className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-line sm:h-10 sm:w-10 bg-white/[0.03] transition hover:bg-white/[0.08]"
               aria-label="Open menu"
