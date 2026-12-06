@@ -28,13 +28,26 @@ const perks = [
 
 // demo heat map (illustrative pattern only)
 const heat = [
-  [3, 1, 4, 2, 4, 3, 1, 4, 2, 3],
-  [1, 2, 2, 4, 3, 1, 3, 2, 4, 2],
-  [4, 3, 4, 4, 2, 4, 3, 4, 3, 4],
-  [2, 1, 1, 3, 1, 2, 1, 2, 1, 3],
-  [3, 4, 2, 3, 4, 3, 4, 3, 4, 2],
+  [2, 0, 3, 1, 4, 2, 0, 4, 1, 3],
+  [0, 1, 2, 3, 2, 0, 3, 1, 4, 2],
+  [4, 3, 4, 3, 2, 4, 3, 4, 2, 4],
+  [1, 0, 0, 2, 1, 0, 1, 2, 0, 1],
+  [2, 3, 1, 2, 4, 3, 4, 2, 3, 1],
 ];
-const heatColor = ["", "rgba(250,193,14,.15)", "rgba(250,193,14,.4)", "rgba(249,115,22,.7)", "rgba(239,68,68,.9)"];
+// low -> high: light green, green, yellow, red, deep red
+const heatColor = ["#bbf7d0", "#4ade80", "#fde047", "#ef4444", "#b91c1c"];
+const weightColor = (w: number) => (w >= 80 ? "#b91c1c" : w >= 65 ? "#ef4444" : w >= 50 ? "#fde047" : w >= 35 ? "#4ade80" : "#bbf7d0");
+const Legend = () => (
+  <div className="mt-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-faint">
+    <span>Low</span>
+    <span className="flex gap-1">
+      {heatColor.map((c) => (
+        <span key={c} className="h-2.5 w-5 rounded-sm" style={{ background: c }} />
+      ))}
+    </span>
+    <span>High</span>
+  </div>
+);
 
 const findBook = (books: Book[], key: string) => {
   const list = books.filter((b) => isNcertDecoded(b) && (b.slug.includes(key) || b.subject.toLowerCase().includes(key)));
@@ -247,7 +260,7 @@ export default async function NcertDecodedPage() {
           <div className="rounded-2xl border border-line bg-surface/70 p-5">
             <div className="flex items-center justify-between">
               <h3 className="font-bold">🔥 PYQ heat map</h3>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-faint">Preview</span>
+              <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-faint">Preview</span>
             </div>
             <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[10px] text-muted">
               {heat.map((row, r) => (
@@ -255,7 +268,7 @@ export default async function NcertDecodedPage() {
                   <span className="self-center">Topic {r + 1}</span>
                   <div className="grid grid-cols-10 gap-1">
                     {row.map((v, c) => (
-                      <span key={c} className="aspect-square rounded-[4px] border border-line" style={{ background: heatColor[v] }} />
+                      <span key={c} className="aspect-square rounded-[4px]" style={{ background: heatColor[v] }} />
                     ))}
                   </div>
                 </div>
@@ -266,22 +279,24 @@ export default async function NcertDecodedPage() {
                 <span>Last year</span>
               </div>
             </div>
+            <Legend />
           </div>
           <div className="rounded-2xl border border-line bg-surface/70 p-5">
-            <div className="flex items-center justify-between">
-              <h3 className="font-bold">📊 Chapter-wise weightage</h3>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-faint">Preview</span>
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-[15px] font-bold">📊 Chapter-wise weightage</h3>
+              <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-faint">Preview</span>
             </div>
             <div className="mt-4 space-y-3">
               {[78, 62, 90, 45, 70].map((w, i) => (
                 <div key={i} className="flex items-center gap-3 text-xs">
                   <span className="w-16 shrink-0 text-muted">Chapter {i + 1}</span>
                   <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                    <span className="block h-full rounded-full bg-gradient-to-r from-brand to-orange-500" style={{ width: `${w}%` }} />
+                    <span className="block h-full rounded-full" style={{ width: `${w}%`, background: weightColor(w) }} />
                   </span>
                 </div>
               ))}
             </div>
+            <Legend />
           </div>
         </div>
 

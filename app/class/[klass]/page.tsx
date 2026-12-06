@@ -70,6 +70,12 @@ function StreamPicker({ live }: { live: Record<StreamGroup, boolean> }) {
                     <span className="block text-sm font-black leading-tight">NCERT Decoded ✦</span>
                   </Link>
                 )}
+                {g.id === "science" && (
+                  <span aria-hidden="true" className="pointer-events-none absolute right-[4.7rem] top-[4.4rem] z-10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/emoji/point-up.png" alt="" width={44} height={44} className="point-bob h-11 w-11 drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]" />
+                  </span>
+                )}
               </div>
             ) : (
               <div key={g.id} aria-disabled="true" className={`${cls} cursor-not-allowed border-white/10 opacity-70 grayscale-[35%]`}>

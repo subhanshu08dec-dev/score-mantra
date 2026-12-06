@@ -244,6 +244,13 @@ summary {
   50%      { transform: scale(0.8); opacity: 0.55; }
 }
 
+/* pointing hand under the NCERT Decoded badge: bobs up and down */
+@keyframes point-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+.point-bob { animation: point-bob 1.1s ease-in-out infinite; }
+
 /* NCERT Decoded row: progress line that fills in a loop */
 @keyframes ncert-progress {
   0%   { width: 0%; opacity: 1; }
