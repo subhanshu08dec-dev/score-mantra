@@ -52,14 +52,25 @@ function StreamPicker({ live }: { live: Record<StreamGroup, boolean> }) {
             );
             const cls = `reveal group relative block overflow-hidden rounded-3xl border bg-gradient-to-br p-6 text-left ${g.grad}`;
             return on ? (
-              <Link
-                key={g.id}
-                href={`/class/class-12?stream=${g.id}`}
-                style={{ animationDelay: `${i * 80}ms` }}
-                className={`${cls} border-brand/40 shadow-[0_0_34px_-14px_rgba(250,193,14,0.7)] transition duration-300 hover:-translate-y-1.5 hover:border-brand`}
-              >
-                {inner}
-              </Link>
+              <div key={g.id} className="relative">
+                <Link
+                  href={`/class/class-12?stream=${g.id}`}
+                  style={{ animationDelay: `${i * 80}ms` }}
+                  className={`${cls} h-full border-brand/40 shadow-[0_0_34px_-14px_rgba(250,193,14,0.7)] transition duration-300 hover:-translate-y-1.5 hover:border-brand`}
+                >
+                  {inner}
+                </Link>
+                {g.id === "science" && (
+                  <Link
+                    href="/ncert-decoded"
+                    className="group/nd absolute right-4 top-4 z-10 overflow-hidden rounded-2xl border border-[#fac10e]/70 bg-gradient-to-br from-[#fac10e] to-[#d99a00] px-3.5 py-2 text-left text-black shadow-[0_8px_28px_-6px_rgba(250,193,14,0.8)] transition duration-300 hover:-translate-y-0.5 hover:scale-105"
+                  >
+                    <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-white/50 transition-all duration-700 group-hover/nd:left-[130%]" />
+                    <span className="block text-[8px] font-black uppercase tracking-[0.2em] opacity-70">Score Mantra Special</span>
+                    <span className="block text-sm font-black leading-tight">NCERT Decoded ✦</span>
+                  </Link>
+                )}
+              </div>
             ) : (
               <div key={g.id} aria-disabled="true" className={`${cls} cursor-not-allowed border-white/10 opacity-70 grayscale-[35%]`}>
                 {inner}
