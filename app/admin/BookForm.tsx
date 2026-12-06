@@ -150,6 +150,8 @@ export function BookForm({ initial, coverUrl }: { initial: BookInput; coverUrl?:
                   streams: x.streams.length ? x.streams : ["pcb", "pcm"],
                   slug: slugTouched ? x.slug : slugify(`ncert decoded ${x.subject}`) || "ncert-decoded-",
                   title: x.title || `NCERT Decoded ${x.subject}`.trim(),
+                  price: x.price === 99 ? 129 : x.price,
+                  mrp: x.mrp === 99 || x.mrp === x.price ? (x.price === 99 ? 129 : x.mrp) : x.mrp,
                 }));
                 return;
               }

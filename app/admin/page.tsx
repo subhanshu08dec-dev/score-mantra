@@ -26,23 +26,31 @@ export default async function AdminOverview() {
     .filter((o) => o.paid_at && new Date(o.paid_at as string).getTime() > since)
     .reduce((s, o) => s + (o.amount as number), 0);
 
-  const stats = [
+  const stats: { label: string; value: string; href?: string }[] = [
     { label: "Total sales", value: rupees(total) },
     { label: "Last 30 days", value: rupees(last30) },
     { label: "Paid orders", value: String(orders.length) },
-    { label: "Paying students", value: String(students) },
+    { label: "Paying students", value: String(students), href: "/admin/students" },
     { label: "Books in store", value: String(bookCount ?? 0) },
   ];
 
   return (
     <div className="space-y-10">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {stats.map((s) => (
-          <div key={s.label} className="rounded-card border border-line bg-white/[0.02] p-4 sm:p-5">
-            <p className="text-xs uppercase tracking-[0.15em] text-faint">{s.label}</p>
-            <p className="mt-2 text-2xl font-extrabold sm:text-3xl">{s.value}</p>
-          </div>
-        ))}
+        {stats.map((s) =>
+          s.href ? (
+            <Link key={s.label} href={s.href} className="rounded-card border border-brand/40 bg-brand/[0.06] p-4 transition hover:bg-brand/10 sm:p-5">
+              <p className="text-xs uppercase tracking-[0.15em] text-faint">{s.label}</p>
+              <p className="mt-2 text-2xl font-extrabold sm:text-3xl">{s.value}</p>
+              <p className="mt-1 text-sm font-semibold text-brand">View →</p>
+            </Link>
+          ) : (
+            <div key={s.label} className="rounded-card border border-line bg-white/[0.02] p-4 sm:p-5">
+              <p className="text-xs uppercase tracking-[0.15em] text-faint">{s.label}</p>
+              <p className="mt-2 text-2xl font-extrabold sm:text-3xl">{s.value}</p>
+            </div>
+          ),
+        )}
       </div>
 
       <div>

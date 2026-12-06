@@ -166,3 +166,37 @@ export async function saveTeamPasscode(passcode: string): Promise<{ ok: boolean;
     return { ok: false, error: e instanceof Error ? e.message : "Could not save." };
   }
 }
+
+/** Remove every order and purchase of one student (their account stays). Sales totals update automatically. */
+export async function clearStudentOrders(userId: string): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const admin = await guard();
+    const p = await admin.from("purchases").delete().eq("user_id", userId);
+    if (p.error) return { ok: false, error: p.error.message };
+    const o = await admin.from("orders").delete().eq("user_id", userId);
+    if (o.error) return { ok: false, error: o.error.message };
+    refresh();
+    revalidatePath("/admin", "layout");
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Could not clear orders." };
+  }
+}
+
+/** Delete a student completely: account, orders and purchases. Admin accounts can never be deleted this way. */
+export async function deleteStudentAccount(userId: string): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const admin = await guard();
+    const { data: isAdminRow } = await admin.from("admins").select("user_id").eq("user_id", userId).maybeSingle();
+    if (isAdminRow) return { ok: false, error: "This is an admin account. Use “Clear orders” instead." };
+    await admin.from("purchases").delete().eq("user_id", userId);
+    await admin.from("orders").delete().eq("user_id", userId);
+    const { error } = await admin.auth.admin.deleteUser(userId);
+    if (error) return { ok: false, error: error.message };
+    refresh();
+    revalidatePath("/admin", "layout");
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Could not delete the student." };
+  }
+}

@@ -65,7 +65,8 @@ export default async function NcertDecodedPage() {
   const allLive = all.every((b) => isBuyable(b));
   const combo = bundles.find((b) => all.every((x) => x && b.books.includes(x.slug)) && b.books.length === 4);
   const comboPrice = combo?.price ?? NCERT_COMBO_PRICE;
-  const singlePrice = Math.min(...all.filter((b) => isBuyable(b)).map((b) => b!.price), 129);
+  const ncertPrices = all.filter((b) => b && isNcertDecoded(b) && isBuyable(b)).map((b) => b!.price);
+  const singlePrice = ncertPrices.length ? Math.min(...ncertPrices) : 129;
   const fullPrice = allLive ? all.reduce((sum, b) => sum + b!.price, 0) : singlePrice * 4;
   const saving = Math.max(0, fullPrice - comboPrice);
 
