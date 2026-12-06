@@ -45,9 +45,12 @@ export function BookForm({ initial, coverUrl }: { initial: BookInput; coverUrl?:
 
   const set = <K extends keyof BookInput>(k: K, v: BookInput[K]) => setB((x) => ({ ...x, [k]: v }));
 
+  const isNcert = b.slug.startsWith("ncert-decoded-") || b.slug === "ncert-decoded";
+
   function autoSlug(next: Partial<BookInput>) {
     if (slugTouched) return;
     const m = { ...b, ...next };
+    if (isNcert) return set("slug", slugify(`ncert decoded ${m.subject}`));
     set("slug", slugify(`${m.klass} ${m.subject} ${m.kind === "sample-paper" ? "sample papers" : ""}`));
   }
 
@@ -137,13 +140,24 @@ export function BookForm({ initial, coverUrl }: { initial: BookInput; coverUrl?:
         <Field label="Type">
           <select
             className={input}
-            value={b.kind}
+            value={isNcert ? "ncert" : b.kind}
             onChange={(e) => {
+              if (e.target.value === "ncert") {
+                setB((x) => ({
+                  ...x,
+                  kind: "notes",
+                  klass: "class-12",
+                  streams: x.streams.length ? x.streams : ["pcb", "pcm"],
+                  slug: slugTouched ? x.slug : slugify(`ncert decoded ${x.subject}`) || "ncert-decoded-",
+                  title: x.title || `NCERT Decoded ${x.subject}`.trim(),
+                }));
+                return;
+              }
               const kind = e.target.value as BookInput["kind"];
-              set("kind", kind);
-              autoSlug({ kind });
+              setB((x) => ({ ...x, kind, slug: slugTouched ? x.slug : slugify(`${x.klass} ${x.subject} ${kind === "sample-paper" ? "sample papers" : ""}`) }));
             }}
           >
+            <option value="ncert">NCERT Decoded (Class 12)</option>
             <option value="notes">Notes (e-book)</option>
             <option value="sample-paper">Sample papers</option>
           </select>

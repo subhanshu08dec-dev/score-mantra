@@ -173,7 +173,7 @@ export default async function HomePage() {
             <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="Choose your stream" tone="green" offer={classOffer(catalog, "class-12")} streamList={[
               { name: "Science", sub: "PCB · PCM", kind: "science", live: streamLive(catalog).science },
               { name: "Commerce", sub: "Accounts · BST · Eco", kind: "commerce", live: streamLive(catalog).commerce },
-              { name: "Arts", sub: "History · Pol. Sci.", kind: "arts", live: streamLive(catalog).arts },
+              { name: "NCERT Decoded", sub: "Phy · Chem · Bio · Maths", kind: "ncert", live: true },
             ]} />
           </div>
 

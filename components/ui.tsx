@@ -219,7 +219,7 @@ export function ClassCard({
   tags?: string[];
   tone: Tone;
   offer?: { label: string; price: number; was?: number };
-  streamList?: { name: string; sub: string; kind: "science" | "commerce" | "arts"; live: boolean }[];
+  streamList?: { name: string; sub: string; kind: "science" | "commerce" | "arts" | "ncert"; live: boolean }[];
 }) {
   return (
     <Link
@@ -249,8 +249,12 @@ export function ClassCard({
           {streamList.map((s) => (
             <li
               key={s.name}
-              className={`flex items-start gap-2 rounded-xl border p-2 sm:items-center sm:gap-2.5 sm:px-2.5 ${
-                s.live ? "border-white/20 bg-white/[0.09]" : "border-white/10 bg-white/[0.04]"
+              className={`relative flex items-start gap-2 overflow-hidden rounded-xl border p-2 sm:items-center sm:gap-2.5 sm:px-2.5 ${
+                s.kind === "ncert"
+                  ? "border-brand/50 bg-brand/10"
+                  : s.live
+                  ? "border-white/20 bg-white/[0.09]"
+                  : "border-white/10 bg-white/[0.04]"
               }`}
             >
               <span
@@ -259,6 +263,8 @@ export function ClassCard({
                     ? "bg-gradient-to-br from-emerald-400 to-teal-600"
                     : s.kind === "commerce"
                     ? "bg-gradient-to-br from-amber-400 to-orange-600"
+                    : s.kind === "ncert"
+                    ? "bg-gradient-to-br from-yellow-300 to-amber-600"
                     : "bg-gradient-to-br from-fuchsia-400 to-rose-600"
                 } ${s.live ? "" : "opacity-60"}`}
               >
@@ -267,6 +273,12 @@ export function ClassCard({
                     <>
                       <path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3" />
                       <path d="M7.5 15h9" />
+                    </>
+                  )}
+                  {s.kind === "ncert" && (
+                    <>
+                      <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z" />
+                      <path d="M4 19a2 2 0 0 1 2-2h13M9 8h6M9 11h4" />
                     </>
                   )}
                   {s.kind === "commerce" && <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />}
@@ -289,6 +301,11 @@ export function ClassCard({
                 </span>
                 <span className="mt-0.5 block text-[10px] leading-snug text-muted sm:text-xs">{s.sub}</span>
               </span>
+              {s.kind === "ncert" && (
+                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-brand/15">
+                  <span className="ncert-progress block h-full rounded-full bg-gradient-to-r from-brand to-orange-500" />
+                </span>
+              )}
             </li>
           ))}
         </ul>

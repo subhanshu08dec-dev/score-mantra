@@ -244,6 +244,17 @@ summary {
   50%      { transform: scale(0.8); opacity: 0.55; }
 }
 
+/* NCERT Decoded row: progress line that fills in a loop */
+@keyframes ncert-progress {
+  0%   { width: 0%; opacity: 1; }
+  80%  { width: 100%; opacity: 1; }
+  100% { width: 100%; opacity: 0; }
+}
+.ncert-progress {
+  width: 0%;
+  animation: ncert-progress 2.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
