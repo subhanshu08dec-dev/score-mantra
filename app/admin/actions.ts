@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { isAdmin } from "@/lib/auth";
+import { getCurrentUser, isAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPasscode } from "@/lib/team";
 
@@ -187,6 +187,8 @@ export async function clearStudentOrders(userId: string): Promise<{ ok: boolean;
 export async function deleteStudentAccount(userId: string): Promise<{ ok: boolean; error?: string }> {
   try {
     const admin = await guard();
+    const me = await getCurrentUser();
+    if (me && me.id === userId) return { ok: false, error: "You cannot delete the account you are logged in with. Use “Clear orders”." };
     const { data: isAdminRow } = await admin.from("admins").select("user_id").eq("user_id", userId).maybeSingle();
     if (isAdminRow) return { ok: false, error: "This is an admin account. Use “Clear orders” instead." };
     await admin.from("purchases").delete().eq("user_id", userId);
