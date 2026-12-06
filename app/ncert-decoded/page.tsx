@@ -6,7 +6,7 @@ import { isBuyable, type Book } from "@/lib/catalog";
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "NCERT Decoded · Score Mantra Special",
-  description: "Class 12 Physics, Chemistry, Biology and Maths: every NCERT chapter decoded by Anup Sir, CBSE expert.",
+  description: "Class 12 Physics, Chemistry, Biology and Maths: NCERT turned into short notes, with 10-year PYQs topic-wise and chapter-wise, heat maps and chapter weightage.",
 };
 
 const subjects = [
@@ -17,10 +17,22 @@ const subjects = [
 ];
 
 const perks = [
-  { icon: "📖", title: "Every NCERT line, decoded", text: "Tough lines explained in simple words, chapter by chapter." },
-  { icon: "🎯", title: "Board-exam focused", text: "What CBSE actually asks, highlighted so you revise smart." },
-  { icon: "⚡", title: "Fast revision", text: "Crisp summaries and key points for the last weeks before exams." },
+  { icon: "📝", title: "NCERT → short notes", text: "The full NCERT transformed into crisp, easy-to-revise short notes." },
+  { icon: "🧩", title: "10-year PYQs after every topic", text: "Finish a topic, then practise its last 10 years of board questions right there." },
+  { icon: "📚", title: "PYQs topic-wise & chapter-wise", text: "Ten years of previous-year questions, sorted both ways so nothing is missed." },
+  { icon: "🔥", title: "PYQ heat maps", text: "See at a glance which topics CBSE asks again and again." },
+  { icon: "📊", title: "Chapter-wise weightage", text: "Know how many marks each chapter carries and plan your time." },
 ];
+
+// demo heat map (illustrative pattern only)
+const heat = [
+  [3, 1, 4, 2, 4, 3, 1, 4, 2, 3],
+  [1, 2, 2, 4, 3, 1, 3, 2, 4, 2],
+  [4, 3, 4, 4, 2, 4, 3, 4, 3, 4],
+  [2, 1, 1, 3, 1, 2, 1, 2, 1, 3],
+  [3, 4, 2, 3, 4, 3, 4, 3, 4, 2],
+];
+const heatColor = ["", "rgba(250,193,14,.15)", "rgba(250,193,14,.4)", "rgba(249,115,22,.7)", "rgba(239,68,68,.9)"];
 
 function findBook(books: Book[], key: string) {
   return books.find(
@@ -35,7 +47,7 @@ export default async function NcertDecodedPage() {
   const { books } = await getCatalog();
 
   return (
-    <div className="nd-root relative overflow-hidden bg-[#07070c] text-white">
+    <div className="nd-root relative overflow-hidden">
       <style>{`
         @keyframes nd-spin { to { transform: rotate(360deg) } }
         @keyframes nd-spin-r { to { transform: rotate(-360deg) } }
@@ -52,30 +64,18 @@ export default async function NcertDecodedPage() {
         @media (prefers-reduced-motion: reduce) { .nd-root * { animation: none !important } }
       `}</style>
 
-      {/* starfield + glows */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#fac10e]/20 blur-[120px]" />
-        <div className="absolute top-[45%] -left-32 h-80 w-80 rounded-full bg-blue-600/20 blur-[110px]" />
-        <div className="absolute bottom-0 -right-32 h-80 w-80 rounded-full bg-purple-600/20 blur-[110px]" />
-        {Array.from({ length: 28 }).map((_, i) => (
-          <span
-            key={i}
-            className="nd-star absolute h-1 w-1 rounded-full bg-white"
-            style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 100}%`, animationDelay: `${(i % 7) * 0.45}s` }}
-          />
-        ))}
-      </div>
+      <div aria-hidden="true" className="aurora left-1/2 top-0 h-80 w-80 -translate-x-1/2 bg-brand/20" />
 
       {/* HERO */}
       <section className="relative mx-auto max-w-6xl px-5 pb-10 pt-14 text-center sm:px-8 sm:pt-20">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#fac10e]/50 bg-[#fac10e]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.25em] text-[#fac10e]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-brand/50 bg-brand/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.25em] text-brand">
           ✦ Score Mantra Special ✦
         </span>
 
         {/* orbit emblem */}
         <div className="relative mx-auto mt-8 h-44 w-44 sm:h-52 sm:w-52">
-          <div className="absolute inset-0 rounded-full border border-dashed border-white/15" />
-          <div className="absolute inset-6 rounded-full border border-white/10" />
+          <div className="absolute inset-0 rounded-full border border-dashed border-line" />
+          <div className="absolute inset-6 rounded-full border border-line" />
           <div className="nd-orbit absolute inset-0">
             {subjects.map((s, i) => {
               const a = (i / subjects.length) * Math.PI * 2;
@@ -105,13 +105,13 @@ export default async function NcertDecodedPage() {
 
         <h1 className="mt-8 text-[clamp(2.6rem,11vw,5rem)] font-black leading-[0.95] tracking-tight">
           NCERT
-          <span className="block bg-gradient-to-r from-[#fde68a] via-[#fac10e] to-[#f59e0b] bg-clip-text text-transparent">
+          <span className="text-shine block" data-text="Decoded">
             Decoded
           </span>
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-          Every chapter of NCERT, broken down line by line by <span className="font-semibold text-white">Anup Sir</span>, CBSE
-          expert. Understand faster, revise smarter, score higher.
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          NCERT transformed into short notes, with 10 years of PYQs right after every topic. Understand faster, revise
+          smarter, score higher.
         </p>
       </section>
 
@@ -122,7 +122,7 @@ export default async function NcertDecodedPage() {
             const book = findBook(books, s.key);
             const live = isBuyable(book);
             const card = (
-              <div className="nd-card group flex h-full flex-col items-center rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-center backdrop-blur transition duration-300 hover:border-white/25 hover:bg-white/[0.07] sm:p-6">
+              <div className="nd-card group flex h-full flex-col items-center rounded-3xl border border-line bg-surface/70 p-4 text-center shadow-sm backdrop-blur transition duration-300 hover:border-brand/50 sm:p-6">
                 {/* CSS book cover */}
                 <div
                   className="nd-book relative aspect-[3/4] w-full max-w-[170px] overflow-hidden rounded-r-xl rounded-l-sm"
@@ -144,20 +144,20 @@ export default async function NcertDecodedPage() {
                         {s.name}
                       </span>
                     </div>
-                    <span className="text-[8px] font-semibold uppercase tracking-widest text-white/50">Class XII · Anup Sir</span>
+                    <span className="text-[8px] font-semibold uppercase tracking-widest text-white/50">Class XII · CBSE</span>
                   </div>
                 </div>
 
                 <h2 className="mt-5 text-lg font-extrabold sm:text-xl">{s.name}</h2>
-                <p className="mt-1 text-[11px] leading-snug text-white/55 sm:text-xs">{s.tag}</p>
+                <p className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">{s.tag}</p>
                 <div className="mt-auto pt-4">
                   {live && book ? (
                     <span className="inline-flex items-center gap-2">
-                      <span className="text-lg font-black text-[#fac10e]">₹{book.price}</span>
-                      {book.mrp > book.price && <span className="text-xs text-white/40 line-through">₹{book.mrp}</span>}
+                      <span className="text-lg font-black text-brand">₹{book.price}</span>
+                      {book.mrp > book.price && <span className="text-xs text-faint line-through">₹{book.mrp}</span>}
                     </span>
                   ) : (
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/70">
+                    <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-muted">
                       Coming soon
                     </span>
                   )}
@@ -175,21 +175,71 @@ export default async function NcertDecodedPage() {
         </div>
       </section>
 
-      {/* PERKS */}
+      {/* FEATURES */}
       <section className="relative mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {perks.map((p) => (
-            <div key={p.title} className="rounded-2xl border border-[#fac10e]/20 bg-gradient-to-b from-[#fac10e]/[0.07] to-transparent p-5">
+        <h2 className="text-center text-[clamp(1.6rem,6vw,2.4rem)] font-extrabold tracking-tight">
+          What&apos;s <span className="text-shine" data-text="inside">inside</span>
+        </h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {perks.map((p, i) => (
+            <div
+              key={p.title}
+              className={`rounded-2xl border border-brand/25 bg-gradient-to-b from-brand/[0.08] to-transparent p-5 ${i === 1 ? "lg:col-span-2" : ""}`}
+            >
               <span className="text-2xl">{p.icon}</span>
               <h3 className="mt-3 font-bold">{p.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-white/60">{p.text}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{p.text}</p>
             </div>
           ))}
         </div>
+
+        {/* heat map + weightage preview */}
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-surface/70 p-5">
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold">🔥 PYQ heat map</h3>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-faint">Preview</span>
+            </div>
+            <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[10px] text-muted">
+              {heat.map((row, r) => (
+                <div key={r} className="contents">
+                  <span className="self-center">Topic {r + 1}</span>
+                  <div className="grid grid-cols-10 gap-1">
+                    {row.map((v, c) => (
+                      <span key={c} className="aspect-square rounded-[4px] border border-line" style={{ background: heatColor[v] }} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <span />
+              <div className="mt-1 flex justify-between text-faint">
+                <span>10 yrs ago</span>
+                <span>Last year</span>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-line bg-surface/70 p-5">
+            <div className="flex items-center justify-between">
+              <h3 className="font-bold">📊 Chapter-wise weightage</h3>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-faint">Preview</span>
+            </div>
+            <div className="mt-4 space-y-3">
+              {[78, 62, 90, 45, 70].map((w, i) => (
+                <div key={i} className="flex items-center gap-3 text-xs">
+                  <span className="w-16 shrink-0 text-muted">Chapter {i + 1}</span>
+                  <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                    <span className="block h-full rounded-full bg-gradient-to-r from-brand to-orange-500" style={{ width: `${w}%` }} />
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <div className="mt-10 text-center">
           <Link
             href="/class/class-12?stream=science"
-            className="inline-flex h-12 items-center rounded-xl border border-white/20 px-6 text-sm font-semibold text-white/80 transition hover:border-[#fac10e] hover:text-[#fac10e]"
+            className="inline-flex h-12 items-center rounded-xl border border-line px-6 text-sm font-semibold text-muted transition hover:border-brand hover:text-brand"
           >
             ← Back to Science books
           </Link>
