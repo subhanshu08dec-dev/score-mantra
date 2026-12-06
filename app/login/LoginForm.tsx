@@ -124,7 +124,7 @@ export function LoginForm({ next, initialError }: { next: string; initialError?:
         type="button"
         onClick={google}
         disabled={busy !== null}
-        className="mt-6 flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-white font-semibold text-ink transition hover:bg-zinc-200 disabled:cursor-wait disabled:opacity-70"
+        className="mt-6 flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border-2 border-black bg-white font-semibold text-ink shadow-[0_3px_0_0_#000] transition hover:bg-zinc-100 active:translate-y-[2px] active:shadow-[0_1px_0_0_#000] disabled:cursor-wait disabled:opacity-70"
       >
         <GoogleLogo />
         {busy === "google" ? "Opening Google…" : "Continue with Google"}

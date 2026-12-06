@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookCard } from "./BookCard";
 import { SamplePaperCard } from "./SamplePaperCard";
 import { SlashAccent } from "./ui";
@@ -32,7 +33,7 @@ export function PageHero({ eyebrow, title, accent, text, links }: {
   title: string;
   accent: string;
   text: string;
-  links?: { href: string; label: string }[];
+  links?: { href: string; label: string; gold?: boolean }[];
 }) {
   return (
     <section className="border-b border-line pb-10 pt-12 sm:pt-16">
@@ -45,13 +46,19 @@ export function PageHero({ eyebrow, title, accent, text, links }: {
         {links && (
           <nav className="mt-2 flex flex-wrap justify-center gap-2 sm:gap-3">
             {links.map((l) => (
-              <a
-                key={l.href}
+              <Link
+                key={l.href + l.label}
                 href={l.href}
-                className="rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-semibold transition hover:border-brand/50 hover:text-brand sm:px-5"
+                className={
+                  l.gold
+                    ? "relative overflow-hidden rounded-full border border-brand/60 bg-brand/15 px-4 py-2 text-sm font-extrabold text-brand shadow-[0_0_22px_-6px_rgba(250,193,14,0.7)] transition hover:bg-brand/25 sm:px-5"
+                    : "rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm font-semibold transition hover:border-brand/50 hover:text-brand sm:px-5"
+                }
               >
+                {l.gold && <span aria-hidden="true" className="ncert-ring pointer-events-none absolute inset-0" style={{ borderRadius: "inherit" }} />}
                 {l.label}
-              </a>
+                {l.gold ? " ✦" : ""}
+              </Link>
             ))}
           </nav>
         )}

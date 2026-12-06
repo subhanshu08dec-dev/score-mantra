@@ -19,15 +19,18 @@ export default async function AllBooksPage() {
         accent="E-Books"
         text="Chapter-wise, exam-oriented notes, 100% NCERT based, with easy Hinglish revision."
         links={[
-          { href: "#class-10", label: "Class 10" },
-          { href: "#class-12-pcb", label: "Class 12 PCB" },
-          { href: "#class-12-pcm", label: "Class 12 PCM" },
+          { href: "/class/class-10", label: "Class 10" },
+          { href: "/class/class-12?stream=science", label: "Class 12 PCB" },
+          { href: "/class/class-12?stream=science", label: "Class 12 PCM" },
+          { href: "/class/class-12?stream=commerce", label: "Class 12 Commerce" },
+          { href: "/ncert-decoded", label: "NCERT Decoded", gold: true },
         ]}
       />
       <div className="mx-auto max-w-6xl space-y-20 px-5 py-12 sm:px-8 sm:py-16">
         <CatalogSection id="class-10" title="Class 10" sub="Maths · Science · SST" items={c10} />
         <CatalogSection id="class-12-pcb" title="Class 12 · PCB" sub="Physics · Chemistry · Biology" items={c12.filter((b) => b.streams?.includes("pcb"))} />
         <CatalogSection id="class-12-pcm" title="Class 12 · PCM" sub="Physics · Chemistry · Mathematics" items={c12.filter((b) => b.streams?.includes("pcm"))} />
+        <CatalogSection id="class-12-commerce" title="Class 12 · Commerce" sub="Accounts · BST · Economics" items={c12.filter((b) => b.streams?.includes("commerce"))} />
       </div>
     </>
   );
