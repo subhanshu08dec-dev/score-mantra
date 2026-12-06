@@ -454,8 +454,10 @@ export function Book3D({
   delay = 0,
   className = "",
   priority = false,
+  children,
 }: {
-  src: string;
+  src?: string;
+  children?: ReactNode;
   alt: string;
   angle?: number;
   delay?: number;
@@ -469,17 +471,21 @@ export function Book3D({
         <div className="book3d-back" />
         <div className="book3d-pages" />
         <div className="book3d-front">
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes="(min-width: 640px) 250px, 160px"
-            quality={70}
-            priority={priority}
-            placeholder={BLUR[src] ? "blur" : "empty"}
-            blurDataURL={BLUR[src]}
-            className="object-cover"
-          />
+          {src ? (
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              sizes="(min-width: 640px) 250px, 160px"
+              quality={70}
+              priority={priority}
+              placeholder={BLUR[src] ? "blur" : "empty"}
+              blurDataURL={BLUR[src]}
+              className="object-cover"
+            />
+          ) : (
+            children
+          )}
         </div>
       </div>
       <div className="book3d-floor" style={timing} />

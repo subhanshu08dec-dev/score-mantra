@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { CatalogSection, PageHero } from "@/components/CatalogGrid";
 import { getCatalog } from "@/lib/data";
+import { isNcertDecoded } from "@/lib/catalog";
 
 export const revalidate = 300;
 export const metadata: Metadata = { title: "All E-Books", description: "Score Mantra notes for Class 10 and Class 12." };
 
 export default async function AllBooksPage() {
   const { books } = await getCatalog();
-  const notes = books.filter((b) => b.kind === "notes");
+  const notes = books.filter((b) => b.kind === "notes" && !isNcertDecoded(b));
   const c10 = notes.filter((b) => b.klass === "class-10");
   const c12 = notes.filter((b) => b.klass === "class-12");
   return (

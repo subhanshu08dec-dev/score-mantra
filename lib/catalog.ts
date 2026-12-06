@@ -66,6 +66,21 @@ export const inStreamGroup = (b: Book, g: StreamGroup): boolean => {
 };
 
 const note = (b: Omit<Book, "kind" | "dummy">): Book => ({ ...b, kind: "notes", dummy: true });
+/** NCERT Decoded (Class 12 Science special): shown on its own page, not in the normal book lists. */
+export const isNcertDecoded = (b: Pick<Book, "slug">) => b.slug.startsWith("ncert-decoded-");
+const ncert = (key: string, subject: string, tone: Tone, streams: Stream[]): Book => ({
+  slug: `ncert-decoded-${key}`,
+  title: `NCERT Decoded ${subject}`,
+  subject,
+  klass: "class-12",
+  kind: "notes",
+  streams,
+  price: 0,
+  mrp: 0,
+  tone,
+  dummy: true,
+  comingSoon: true,
+});
 const paper = (slug: string, subject: string, klass: Klass, tone: Tone): Book => ({
   slug,
   title: `${subject} Sample Papers`,
@@ -86,6 +101,10 @@ export const sampleCatalog: Catalog = {
     note({ slug: "class-10-mathematics", title: "Score Mantra Mathematics", subject: "Mathematics", klass: "class-10", price: 99, mrp: 149, cover: "/covers/maths.webp", tone: "blue", sampleRating: 4.3 }),
     note({ slug: "class-10-science", title: "Score Mantra Science", subject: "Science", klass: "class-10", price: 99, mrp: 149, cover: "/covers/science.webp", tone: "blue", sampleRating: 4.5 }),
     note({ slug: "class-10-social-science", title: "Score Mantra Social Science", subject: "Social Science", klass: "class-10", price: 99, mrp: 149, cover: "/covers/social-science.webp", tone: "orange", sampleRating: 4.1 }),
+    ncert("physics", "Physics", "blue", ["pcb", "pcm"]),
+    ncert("chemistry", "Chemistry", "orange", ["pcb", "pcm"]),
+    ncert("biology", "Biology", "green", ["pcb"]),
+    ncert("math", "Mathematics", "purple", ["pcm"]),
     paper("class-10-mathematics-sample-papers", "Mathematics", "class-10", "blue"),
     paper("class-10-science-sample-papers", "Science", "class-10", "green"),
     paper("class-12-physics-sample-papers", "Physics", "class-12", "blue"),

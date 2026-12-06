@@ -5,7 +5,7 @@ import { BookCard } from "@/components/BookCard";
 import { SmartCombo } from "@/components/SmartCombo";
 import { SamplePaperCard } from "@/components/SamplePaperCard";
 import { Badge, IconTile, SlashAccent } from "@/components/ui";
-import { classes, inStreamGroup, isBuyable, streams, type Book, type Klass, type Stream, type StreamGroup } from "@/lib/catalog";
+import { classes, inStreamGroup, isNcertDecoded, isBuyable, streams, type Book, type Klass, type Stream, type StreamGroup } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -129,7 +129,7 @@ export default async function ClassPage({ params, searchParams }: Props) {
 
   const catalog = await getCatalog();
   const isTwelve = klass === "class-12";
-  const allInClass = catalog.books.filter((b) => b.klass === klass);
+  const allInClass = catalog.books.filter((b) => b.klass === klass && !isNcertDecoded(b));
   // Science is always open; Commerce/Arts go live once they have a book you can buy.
   const live: Record<StreamGroup, boolean> = {
     science: true,

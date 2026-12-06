@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCatalog } from "@/lib/data";
+import { Book3D } from "@/components/ui";
 import { isBuyable, type Book } from "@/lib/catalog";
 
 export const revalidate = 300;
@@ -34,14 +35,7 @@ const heat = [
 ];
 const heatColor = ["", "rgba(250,193,14,.15)", "rgba(250,193,14,.4)", "rgba(249,115,22,.7)", "rgba(239,68,68,.9)"];
 
-function findBook(books: Book[], key: string) {
-  return books.find(
-    (b) =>
-      b.klass === "class-12" &&
-      /ncert\s*decoded/i.test(b.title) &&
-      (b.subject.toLowerCase().startsWith(key) || b.title.toLowerCase().includes(key)),
-  );
-}
+const findBook = (books: Book[], key: string) => books.find((b) => b.slug === `ncert-decoded-${key}`);
 
 export default async function NcertDecodedPage() {
   const { books } = await getCatalog();
@@ -56,9 +50,6 @@ export default async function NcertDecodedPage() {
         @keyframes nd-twinkle { 0%,100% { opacity: .15 } 50% { opacity: .9 } }
         .nd-orbit { animation: nd-spin 38s linear infinite }
         .nd-orbit > span { animation: nd-spin-r 38s linear infinite }
-        .nd-book { transform: perspective(900px) rotateY(-14deg); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s }
-        .nd-card:hover .nd-book { transform: perspective(900px) rotateY(0deg) translateY(-8px) }
-        .nd-book::after { content:""; position:absolute; inset:0; width:40%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent); animation: nd-sheen 4.5s ease-in-out infinite }
         .nd-float { animation: nd-float 6s ease-in-out infinite }
         .nd-star { animation: nd-twinkle 3s ease-in-out infinite }
         @media (prefers-reduced-motion: reduce) { .nd-root * { animation: none !important } }
@@ -118,36 +109,36 @@ export default async function NcertDecodedPage() {
       {/* BOOKS */}
       <section className="relative mx-auto max-w-6xl px-5 pb-16 sm:px-8">
         <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {subjects.map((s) => {
+          {subjects.map((s, i) => {
             const book = findBook(books, s.key);
             const live = isBuyable(book);
             const card = (
-              <div className="nd-card group flex h-full flex-col items-center rounded-3xl border border-line bg-surface/70 p-4 text-center shadow-sm backdrop-blur transition duration-300 hover:border-brand/50 sm:p-6">
-                {/* CSS book cover */}
-                <div
-                  className="nd-book relative aspect-[3/4] w-full max-w-[170px] overflow-hidden rounded-r-xl rounded-l-sm"
-                  style={{
-                    background: `linear-gradient(150deg, ${s.from}, ${s.to})`,
-                    boxShadow: `14px 18px 40px -12px ${s.accent}66, inset 6px 0 0 rgba(0,0,0,.35), inset 9px 0 0 rgba(255,255,255,.08)`,
-                  }}
+              <div className="nd-card group flex h-full flex-col items-center overflow-hidden rounded-3xl border border-line bg-surface/70 p-4 text-center shadow-sm backdrop-blur transition duration-300 hover:border-brand/50 sm:p-6">
+                <Book3D
+                  src={book?.cover}
+                  alt={`${s.name} NCERT Decoded cover`}
+                  angle={-22}
+                  delay={i * 0.6}
+                  className="[--t:16px] [--w:112px] sm:[--t:22px] sm:[--w:150px]"
                 >
-                  <span className="absolute -right-6 -top-6 text-[110px] leading-none opacity-[0.12]" style={{ color: s.accent }}>
-                    {s.glyph}
-                  </span>
-                  <div className="relative flex h-full flex-col justify-between p-3 pl-5 text-left">
-                    <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#fac10e]">Score Mantra</span>
-                    <div>
-                      <span className="block text-[10px] font-semibold uppercase tracking-widest text-white/60">NCERT</span>
-                      <span className="block text-lg font-black leading-tight">Decoded</span>
-                      <span className="mt-1 block h-0.5 w-8 rounded" style={{ background: s.accent }} />
-                      <span className="mt-2 block text-sm font-bold" style={{ color: s.accent }}>
-                        {s.name}
-                      </span>
+                  <div className="relative h-full w-full" style={{ background: `linear-gradient(150deg, ${s.from}, ${s.to})` }}>
+                    <span className="absolute -right-5 -top-5 text-[96px] leading-none opacity-[0.14]" style={{ color: s.accent }}>
+                      {s.glyph}
+                    </span>
+                    <div className="relative flex h-full flex-col justify-between p-3 pl-5 text-left text-white">
+                      <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#fac10e]">Score Mantra</span>
+                      <div>
+                        <span className="block text-[9px] font-semibold uppercase tracking-widest text-white/60">NCERT</span>
+                        <span className="block text-base font-black leading-tight">Decoded</span>
+                        <span className="mt-1 block h-0.5 w-7 rounded" style={{ background: s.accent }} />
+                        <span className="mt-1.5 block text-sm font-bold" style={{ color: s.accent }}>
+                          {s.name}
+                        </span>
+                      </div>
+                      <span className="text-[7px] font-semibold uppercase tracking-widest text-white/50">Class XII · CBSE</span>
                     </div>
-                    <span className="text-[8px] font-semibold uppercase tracking-widest text-white/50">Class XII · CBSE</span>
                   </div>
-                </div>
-
+                </Book3D>
                 <h2 className="mt-5 text-lg font-extrabold sm:text-xl">{s.name}</h2>
                 <p className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">{s.tag}</p>
                 <div className="mt-auto pt-4">
