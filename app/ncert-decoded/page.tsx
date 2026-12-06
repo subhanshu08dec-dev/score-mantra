@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCatalog } from "@/lib/data";
 import { Book3D } from "@/components/ui";
-import { isBuyable, type Book } from "@/lib/catalog";
+import { isBuyable, isNcertDecoded, type Book } from "@/lib/catalog";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -36,8 +36,8 @@ const heat = [
 const heatColor = ["", "rgba(250,193,14,.15)", "rgba(250,193,14,.4)", "rgba(249,115,22,.7)", "rgba(239,68,68,.9)"];
 
 const findBook = (books: Book[], key: string) => {
-  const list = books.filter((b) => b.slug.startsWith("ncert-decoded-") && b.slug.includes(key));
-  return list.find((b) => isBuyable(b)) ?? list[0];
+  const list = books.filter((b) => isNcertDecoded(b) && (b.slug.includes(key) || b.subject.toLowerCase().includes(key)));
+  return list.find((b) => isBuyable(b)) ?? list.find((b) => b.cover) ?? list[0];
 };
 
 export default async function NcertDecodedPage() {

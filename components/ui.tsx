@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ComponentType, ReactNode, SVGProps } from "react";
 import { BLUR } from "@/lib/blur";
 import { ArrowRight } from "./icons";
+import { NcertRowLink } from "./NcertRowLink";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -301,6 +302,7 @@ export function ClassCard({
                 </span>
                 <span className="mt-0.5 block text-[10px] leading-snug text-muted sm:text-xs">{s.sub}</span>
               </span>
+              {s.kind === "ncert" && <NcertRowLink />}
               {s.kind === "ncert" && (
                 <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-brand/15">
                   <span className="ncert-progress block h-full rounded-full bg-gradient-to-r from-brand to-orange-500" />
