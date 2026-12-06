@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const subjects = [
-  { key: "physics", name: "Physics", glyph: "⚛", tag: "Concepts · Derivations · Numericals", from: "#1e3a8a", to: "#0b1530", accent: "#60a5fa" },
-  { key: "chemistry", name: "Chemistry", glyph: "⚗", tag: "Reactions · Mechanisms · Tricks", from: "#7c2d12", to: "#1f0b05", accent: "#fb923c" },
-  { key: "biology", name: "Biology", glyph: "🧬", tag: "Diagrams · Keywords · Line-by-line", from: "#14532d", to: "#06170d", accent: "#4ade80" },
+  { key: "physics", name: "Physics", glyph: "⚛", tag: "Hand-written formula sheet · Hand-written derivations", from: "#1e3a8a", to: "#0b1530", accent: "#60a5fa" },
+  { key: "chemistry", name: "Chemistry", glyph: "⚗", tag: "NCERT short notes · 10-year PYQs after every topic", from: "#7c2d12", to: "#1f0b05", accent: "#fb923c" },
+  { key: "biology", name: "Biology", glyph: "🧬", tag: "NCERT short notes · PYQ heat maps · Chapter weightage", from: "#14532d", to: "#06170d", accent: "#4ade80" },
   { key: "math", name: "Maths", glyph: "∑", tag: "15 Sample Papers · Board pattern · With solutions", kicker: "15 Sample", heading: "Papers", from: "#4c1d95", to: "#12062b", accent: "#c084fc" },
 ];
 
