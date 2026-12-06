@@ -96,9 +96,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: c ? `${c.name} E-Books` : "Class" };
 }
 
-function SectionTitle({ title, sub }: { title: string; sub: string }) {
+function SectionTitle({ title, sub, hot = false }: { title: string; sub: string; hot?: boolean }) {
   return (
     <>
+      {hot && (
+        <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-orange-500/40 bg-orange-500/10 py-1 pl-2 pr-3.5 text-xs font-extrabold uppercase tracking-[0.18em] text-orange-300">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/emoji/fire.webp" alt="" width={24} height={24} className="h-6 w-6" />
+          Best Seller · Top Selling Notes
+        </p>
+      )}
       <SlashAccent />
       <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
@@ -275,7 +282,7 @@ export default async function ClassPage({ params, searchParams }: Props) {
         ) : (
           <div className="space-y-20">
             <section id="notes" className="scroll-mt-32">
-              <SectionTitle title="Notes" sub="Chapter-wise e-books" />
+              <SectionTitle title="Notes" sub="Hinglish · NCERT based notes" hot />
               <Grid items={notes} />
             </section>
             {notesCombo && <div className="-mt-12"><SmartCombo bundle={notesCombo} catalog={catalog} /></div>}
