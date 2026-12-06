@@ -251,15 +251,22 @@ summary {
 }
 .point-bob { animation: point-bob 1.1s ease-in-out infinite; }
 
-/* NCERT Decoded row: progress line that fills in a loop */
-@keyframes ncert-progress {
-  0%   { width: 0%; opacity: 1; }
-  80%  { width: 100%; opacity: 1; }
-  100% { width: 100%; opacity: 0; }
+/* NCERT Decoded row: a gold light runs around the whole outline of the box, in a loop */
+@property --ncert-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
-.ncert-progress {
-  width: 0%;
-  animation: ncert-progress 2.6s ease-in-out infinite;
+@keyframes ncert-spin {
+  to { --ncert-a: 360deg; }
+}
+.ncert-ring {
+  padding: 2.5px;
+  background: conic-gradient(from var(--ncert-a), transparent 0deg, transparent 250deg, rgba(250, 193, 14, 0.15) 280deg, #fac10e 335deg, #ffffff 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ncert-spin 2.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

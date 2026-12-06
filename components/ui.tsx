@@ -304,9 +304,7 @@ export function ClassCard({
               </span>
               {s.kind === "ncert" && <NcertRowLink />}
               {s.kind === "ncert" && (
-                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-brand/15">
-                  <span className="ncert-progress block h-full rounded-full bg-gradient-to-r from-brand to-orange-500" />
-                </span>
+                <span aria-hidden="true" className="ncert-ring pointer-events-none absolute inset-0 rounded-xl" />
               )}
             </li>
           ))}
