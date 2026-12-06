@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LiveNow } from "./LiveNow";
 import { OrdersTable } from "./OrdersTable";
 import { createAdminClient, hasAdminKey } from "@/lib/supabase/admin";
 
@@ -37,6 +38,7 @@ export default async function AdminOverview() {
   return (
     <div className="space-y-10">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <LiveNow />
         {stats.map((s) =>
           s.href ? (
             <Link key={s.label} href={s.href} className="rounded-card border border-brand/40 bg-brand/[0.06] p-4 transition hover:bg-brand/10 sm:p-5">
