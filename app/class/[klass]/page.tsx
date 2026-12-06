@@ -109,7 +109,14 @@ function SectionTitle({ title, sub, hot = false }: { title: string; sub: string;
       <SlashAccent />
       <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-        <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">{sub}</p>
+        <p className="pb-1 text-sm font-medium uppercase tracking-[0.15em] text-muted">
+          {sub.split("Hinglish").map((part, i, arr) => (
+            <span key={i}>
+              {part}
+              {i < arr.length - 1 && <span className="font-extrabold text-brand">Hinglish</span>}
+            </span>
+          ))}
+        </p>
       </div>
     </>
   );
