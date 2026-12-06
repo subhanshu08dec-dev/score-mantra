@@ -3,19 +3,19 @@ import Link from "next/link";
 import { getCatalog } from "@/lib/data";
 import { AddToCartButton } from "@/components/cart";
 import { Book3D } from "@/components/ui";
-import { NCERT_COMBO_PRICE, NCERT_COMBO_SLUG, isBuyable, isNcertDecoded, type Book } from "@/lib/catalog";
+import { MATHS_PAPERS_SLUG, NCERT_COMBO_PRICE, NCERT_COMBO_SLUG, isBuyable, isNcertDecoded, type Book } from "@/lib/catalog";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "NCERT Decoded · Score Mantra Special",
-  description: "Class 12 Physics, Chemistry, Biology and Maths: NCERT turned into short notes, with 10-year PYQs topic-wise and chapter-wise, heat maps and chapter weightage.",
+  description: "Class 12 Physics, Chemistry and Biology NCERT Decoded, plus Maths Sample Papers: NCERT turned into short notes, with 10-year PYQs topic-wise and chapter-wise, heat maps and chapter weightage.",
 };
 
 const subjects = [
   { key: "physics", name: "Physics", glyph: "⚛", tag: "Concepts · Derivations · Numericals", from: "#1e3a8a", to: "#0b1530", accent: "#60a5fa" },
   { key: "chemistry", name: "Chemistry", glyph: "⚗", tag: "Reactions · Mechanisms · Tricks", from: "#7c2d12", to: "#1f0b05", accent: "#fb923c" },
   { key: "biology", name: "Biology", glyph: "🧬", tag: "Diagrams · Keywords · Line-by-line", from: "#14532d", to: "#06170d", accent: "#4ade80" },
-  { key: "math", name: "Maths", glyph: "∑", tag: "Methods · Shortcuts · Solved NCERT", from: "#4c1d95", to: "#12062b", accent: "#c084fc" },
+  { key: "math", name: "Maths", glyph: "∑", tag: "15 Sample Papers · Board pattern · With solutions", kicker: "15 Sample", heading: "Papers", from: "#4c1d95", to: "#12062b", accent: "#c084fc" },
 ];
 
 const perks = [
@@ -50,6 +50,11 @@ const Legend = () => (
 );
 
 const findBook = (books: Book[], key: string) => {
+  if (key === "math")
+    return (
+      books.find((b) => b.slug === MATHS_PAPERS_SLUG) ??
+      books.find((b) => b.kind === "sample-paper" && b.klass === "class-12" && b.subject.toLowerCase().startsWith("math"))
+    );
   const list = books.filter((b) => isNcertDecoded(b) && (b.slug.includes(key) || b.subject.toLowerCase().includes(key)));
   return list.find((b) => isBuyable(b)) ?? list.find((b) => b.cover) ?? list[0];
 };
@@ -151,7 +156,7 @@ export default async function NcertDecodedPage() {
               <span className="text-5xl font-black tracking-tight">₹{comboPrice}</span>
               {fullPrice > comboPrice && <span className="text-lg text-faint line-through">₹{fullPrice}</span>}
             </p>
-            <p className="mt-1 text-sm font-semibold">Physics + Chemistry + Biology + Maths</p>
+            <p className="mt-1 text-sm font-semibold">Physics + Chemistry + Biology + Maths Sample Papers</p>
             {saving > 0 && (
               <p className="mx-auto mt-2 inline-block rounded-full bg-green-500/15 px-3 py-1 text-xs font-bold text-green-300">
                 You save ₹{saving}
@@ -189,7 +194,7 @@ export default async function NcertDecodedPage() {
                 <Wrap>
                 <Book3D
                   src={book?.cover}
-                  alt={`${s.name} NCERT Decoded cover`}
+                  alt={`${s.name} ${"heading" in s ? "Sample Papers" : "NCERT Decoded"} cover`}
                   angle={-22}
                   delay={i * 0.6}
                   className="[--t:18px] [--w:124px] sm:[--t:24px] sm:[--w:164px]"
@@ -201,8 +206,8 @@ export default async function NcertDecodedPage() {
                     <div className="relative flex h-full flex-col justify-between p-3 pl-5 text-left text-white">
                       <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#fac10e]">Score Mantra</span>
                       <div>
-                        <span className="block text-[9px] font-semibold uppercase tracking-widest text-white/60">NCERT</span>
-                        <span className="block text-base font-black leading-tight">Decoded</span>
+                        <span className="block text-[9px] font-semibold uppercase tracking-widest text-white/60">{"kicker" in s ? s.kicker : "NCERT"}</span>
+                        <span className="block text-base font-black leading-tight">{"heading" in s ? s.heading : "Decoded"}</span>
                         <span className="mt-1 block h-0.5 w-7 rounded" style={{ background: s.accent }} />
                         <span className="mt-1.5 block text-sm font-bold" style={{ color: s.accent }}>
                           {s.name}

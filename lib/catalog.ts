@@ -67,7 +67,8 @@ export const inStreamGroup = (b: Book, g: StreamGroup): boolean => {
 
 const note = (b: Omit<Book, "kind" | "dummy">): Book => ({ ...b, kind: "notes", dummy: true });
 export const NCERT_COMBO_SLUG = "ncert-decoded-combo";
-export const NCERT_COMBO_PRICE = 299; // all 4 books
+export const NCERT_COMBO_PRICE = 299; // Physics + Chemistry + Biology NCERT Decoded + Maths Sample Papers
+export const MATHS_PAPERS_SLUG = "class-12-mathematics-sample-papers";
 
 /** NCERT Decoded (Class 12 Science special): shown on its own page, not in the normal book lists. */
 export const isNcertDecoded = (b: Pick<Book, "slug" | "title">) =>
@@ -108,7 +109,6 @@ export const sampleCatalog: Catalog = {
     ncert("physics", "Physics", "blue", ["pcb", "pcm"]),
     ncert("chemistry", "Chemistry", "orange", ["pcb", "pcm"]),
     ncert("biology", "Biology", "green", ["pcb"]),
-    ncert("math", "Mathematics", "purple", ["pcm"]),
     paper("class-10-mathematics-sample-papers", "Mathematics", "class-10", "blue"),
     paper("class-10-science-sample-papers", "Science", "class-10", "green"),
     paper("class-12-physics-sample-papers", "Physics", "class-12", "blue"),
