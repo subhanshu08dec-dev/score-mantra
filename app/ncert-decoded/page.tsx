@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCatalog } from "@/lib/data";
+import { AddToCartButton } from "@/components/cart";
 import { Book3D } from "@/components/ui";
 import { isBuyable, isNcertDecoded, type Book } from "@/lib/catalog";
 
@@ -115,14 +116,23 @@ export default async function NcertDecodedPage() {
           {subjects.map((s, i) => {
             const book = findBook(books, s.key);
             const live = isBuyable(book);
+            const Wrap = ({ children }: { children: React.ReactNode }) =>
+              live && book ? (
+                <Link href={`/books/${book.slug}`} className="flex flex-col items-center">
+                  {children}
+                </Link>
+              ) : (
+                <div className="flex flex-col items-center">{children}</div>
+              );
             const card = (
               <div className="nd-card group flex h-full flex-col items-center overflow-hidden rounded-3xl border border-line bg-surface/70 p-4 text-center shadow-sm backdrop-blur transition duration-300 hover:border-brand/50 sm:p-6">
+                <Wrap>
                 <Book3D
                   src={book?.cover}
                   alt={`${s.name} NCERT Decoded cover`}
                   angle={-22}
                   delay={i * 0.6}
-                  className="[--t:16px] [--w:112px] sm:[--t:22px] sm:[--w:150px]"
+                  className="[--t:18px] [--w:124px] sm:[--t:24px] sm:[--w:164px]"
                 >
                   <div className="relative h-full w-full" style={{ background: `linear-gradient(150deg, ${s.from}, ${s.to})` }}>
                     <span className="absolute -right-5 -top-5 text-[96px] leading-none opacity-[0.14]" style={{ color: s.accent }}>
@@ -144,12 +154,16 @@ export default async function NcertDecodedPage() {
                 </Book3D>
                 <h2 className="mt-5 text-lg font-extrabold sm:text-xl">{s.name}</h2>
                 <p className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">{s.tag}</p>
-                <div className="mt-auto pt-4">
+                </Wrap>
+                <div className="mt-auto w-full pt-4">
                   {live && book ? (
-                    <span className="inline-flex items-center gap-2">
-                      <span className="text-lg font-black text-brand">₹{book.price}</span>
-                      {book.mrp > book.price && <span className="text-xs text-faint line-through">₹{book.mrp}</span>}
-                    </span>
+                    <div className="flex flex-col items-center gap-3">
+                      <span className="inline-flex items-center gap-2">
+                        <span className="text-xl font-black text-brand">₹{book.price}</span>
+                        {book.mrp > book.price && <span className="text-xs text-faint line-through">₹{book.mrp}</span>}
+                      </span>
+                      <AddToCartButton slug={book.slug} label="Add to Cart" className="h-11 w-full px-3 text-sm" />
+                    </div>
                   ) : (
                     <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-muted">
                       Coming soon
@@ -158,13 +172,7 @@ export default async function NcertDecodedPage() {
                 </div>
               </div>
             );
-            return live && book ? (
-              <Link key={s.key} href={`/books/${book.slug}`} className="block">
-                {card}
-              </Link>
-            ) : (
-              <div key={s.key}>{card}</div>
-            );
+            return <div key={s.key}>{card}</div>;
           })}
         </div>
       </section>
