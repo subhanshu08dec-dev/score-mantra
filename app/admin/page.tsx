@@ -10,7 +10,8 @@ export default async function AdminOverview() {
   const admin = createAdminClient();
 
   const [{ data: paid }, { count: bookCount }, { data: recent }] = await Promise.all([
-    admin.from("orders").select("amount, user_id, paid_at").eq("status", "paid"),
+    // Free team-code unlocks have amount 0 and are not sales, so they are left out of every number here.
+    admin.from("orders").select("amount, user_id, paid_at").eq("status", "paid").gt("amount", 0),
     admin.from("books").select("id", { count: "exact", head: true }),
     admin
       .from("orders")

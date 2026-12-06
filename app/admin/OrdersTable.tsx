@@ -28,7 +28,13 @@ export function OrdersTable({ rows }: { rows: Record<string, unknown>[] }) {
                 <p className="text-xs text-faint">{String(o.email ?? "")}</p>
               </td>
               <td className="px-4 py-3 text-muted">{((o.book_slugs as string[]) ?? []).join(", ")}</td>
-              <td className="px-4 py-3 font-semibold">₹{String(o.amount)}</td>
+              <td className="px-4 py-3 font-semibold">
+                {Number(o.amount) === 0 && o.status === "paid" ? (
+                  <span className="rounded-md bg-white/[0.08] px-2 py-0.5 text-xs font-semibold text-muted">Free · team code</span>
+                ) : (
+                  <>₹{String(o.amount)}</>
+                )}
+              </td>
               <td className="px-4 py-3">
                 <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${badge[String(o.status)] ?? ""}`}>
                   {String(o.status)}

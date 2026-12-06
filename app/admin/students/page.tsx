@@ -12,7 +12,7 @@ export default async function AdminStudents() {
   if (!hasAdminKey()) return <p className="text-muted">Add the secret key to see students.</p>;
   const admin = createAdminClient();
   const [{ data: paid }, { data: books }, { data: admins }] = await Promise.all([
-    admin.from("orders").select("user_id, name, email, amount, book_slugs, paid_at").eq("status", "paid").order("paid_at", { ascending: false }),
+    admin.from("orders").select("user_id, name, email, amount, book_slugs, paid_at").eq("status", "paid").gt("amount", 0).order("paid_at", { ascending: false }),
     admin.from("books").select("slug, title"),
     admin.from("admins").select("user_id"),
   ]);
