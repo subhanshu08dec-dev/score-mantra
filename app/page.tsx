@@ -171,9 +171,9 @@ export default async function HomePage() {
           <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
             <ClassCard href="/class/class-10" numeral="X" title="Class 10" meta="Maths · Science · SST" tags={["Notes", "Sample Papers"]} tone="purple" offer={classOffer(catalog, "class-10")} />
             <ClassCard href="/class/class-12" numeral="XII" title="Class 12" meta="Choose your stream" tone="green" offer={classOffer(catalog, "class-12")} streamList={[
+              { name: "NCERT Decoded", sub: "Phy · Chem · Bio · Maths", kind: "ncert", live: true },
               { name: "Science", sub: "PCB · PCM", kind: "science", live: streamLive(catalog).science },
               { name: "Commerce", sub: "Accounts · BST · Eco", kind: "commerce", live: streamLive(catalog).commerce },
-              { name: "NCERT Decoded", sub: "Phy · Chem · Bio · Maths", kind: "ncert", live: true },
             ]} />
           </div>
 

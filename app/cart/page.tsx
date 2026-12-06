@@ -6,7 +6,7 @@ import { AddToCartButton, useCart } from "@/components/cart";
 import { ArrowRight, BookOpen, Cart as CartIcon, Trash } from "@/components/icons";
 import { BookCover, Button, Pill } from "@/components/ui";
 import { CheckoutButton } from "@/components/CheckoutButton";
-import { findBook, findBundle, priceCart } from "@/lib/catalog";
+import { couponBundles, findBook, findBundle, priceCart } from "@/lib/catalog";
 import { APPLIED, CartCoupon } from "@/components/CartCoupon";
 import { TeamCode, TeamGetButton } from "@/components/TeamCode";
 import { CART_COUPON, couponDiscount, couponOff } from "@/lib/coupon";
@@ -29,14 +29,15 @@ export default function CartPage() {
       sessionStorage.setItem(APPLIED, "1");
     } catch {}
   };
-  const hasCombo = summary.appliedBundles.length > 0;
+  const couponCombos = couponBundles(catalog, summary.appliedBundles);
+  const hasCombo = couponCombos.length > 0;
   const expire = () => {
     setApplied(false);
     try {
       sessionStorage.removeItem(APPLIED);
     } catch {}
   };
-  const comboBooks = Math.max(0, ...summary.appliedBundles.map((b) => b.books.length));
+  const comboBooks = Math.max(0, ...couponCombos.map((b) => b.books.length));
   const discount = applied ? couponDiscount(summary.total, CART_COUPON.code, comboBooks) : 0;
   const [teamCode, setTeamCode] = useState<string | null>(null);
   const payable = teamCode ? 0 : summary.total - discount;

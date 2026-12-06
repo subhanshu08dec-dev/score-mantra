@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { findBook, priceCart } from "@/lib/catalog";
+import { couponBundles, findBook, priceCart } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
 import { couponDiscount } from "@/lib/coupon";
 import { createRazorpayOrder } from "@/lib/razorpay";
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   const summary = priceCart(catalog, items);
   if (summary.books.length === 0 || summary.total <= 0) return fail("These books can't be bought yet.");
   // Coupon is checked on the server too; the amount charged is always worked out here.
-  const total = summary.total - couponDiscount(summary.total, typeof body.coupon === "string" ? body.coupon : null, Math.max(0, ...summary.appliedBundles.map((b) => b.books.length)));
+  const total = summary.total - couponDiscount(summary.total, typeof body.coupon === "string" ? body.coupon : null, Math.max(0, ...couponBundles(catalog, summary.appliedBundles).map((b) => b.books.length)));
 
   const admin = createAdminClient();
 

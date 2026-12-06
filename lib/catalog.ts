@@ -135,6 +135,10 @@ export const findBundle = (c: Catalog, slug: string) => c.bundles.find((b) => b.
 export const bundleFullPrice = (c: Catalog, bundle: Bundle) =>
   bundle.books.reduce((sum, s) => sum + (findBook(c, s)?.price ?? 0), 0);
 
+/** Combos that can use the cart coupon. The NCERT Decoded series never gets the coupon. */
+export const couponBundles = (c: Catalog, bundles: Bundle[]) =>
+  bundles.filter((b) => !b.books.some((s) => { const bk = findBook(c, s); return bk ? isNcertDecoded(bk) : s.startsWith("ncert-decoded"); }));
+
 export const isBuyable = (b?: Book) => Boolean(b && !b.comingSoon && b.price > 0);
 
 /**
