@@ -113,7 +113,7 @@ export function Reviews() {
         <div className="mt-10 flex flex-col items-center gap-3 text-center">
           <p className="text-sm text-muted">Studied with Score Mantra? We&apos;d love to hear from you.</p>
           <a
-            href={`https://wa.me/918809841302?text=${encodeURIComponent("Hi Score Mantra team, here is my review: ")}`}
+            href={`https://wa.me/919204277903?text=${encodeURIComponent("Hi Score Mantra team, here is my review: ")}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-11 items-center gap-2 rounded-xl border border-green-500/30 bg-green-500/10 px-5 text-sm font-semibold text-green-100 transition hover:border-green-400/60 hover:bg-green-500/15"

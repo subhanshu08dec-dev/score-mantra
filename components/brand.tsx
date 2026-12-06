@@ -2,9 +2,9 @@
 import type { SVGProps } from "react";
 
 export const contact = {
-  whatsappDisplay: "+91 88098 41302",
+  whatsappDisplay: "+91 92042 77903",
   whatsappUrl:
-    "https://wa.me/918809841302?text=" + encodeURIComponent("Hi Score Mantra team, I need help with "),
+    "https://wa.me/919204277903?text=" + encodeURIComponent("Hi Score Mantra team, I need help with "),
   telegramUrl: "https://t.me/disasterclasses",
   telegramHandle: "@disasterclasses",
 };

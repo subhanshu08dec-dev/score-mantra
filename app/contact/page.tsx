@@ -13,7 +13,7 @@ const channels = [
     name: "WhatsApp",
     title: "Chat with us",
     detail: contact.whatsappDisplay,
-    text: "Questions about a book, payment or download? Message us directly.",
+    text: "Questions about a book, payment or download? Message us any time, we're available 24/7.",
     cta: "Open WhatsApp",
     href: contact.whatsappUrl,
     Logo: WhatsAppLogo,
@@ -60,7 +60,15 @@ export default function ContactPage() {
             We&apos;re here to <span className="text-shine" data-text="help">help</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">
-            Talk to the Score Mantra team directly. Pick the app you use most.
+            Have a question about a book, a payment or your account? Message us any time, day or night. Our team is
+            available 24/7 and will get back to you as soon as possible.
+          </p>
+          <p className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-4 py-1.5 text-sm font-semibold text-green-300">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400/70" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400" />
+            </span>
+            Support open 24/7
           </p>
         </div>
 
