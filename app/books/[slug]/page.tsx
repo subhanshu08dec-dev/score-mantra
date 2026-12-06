@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/cart";
-import { BookOpen, CheckCircle, FileText, Lock, Star } from "@/components/icons";
+import { BookOpen, CheckCircle, Eye, FileText, Lock, Star } from "@/components/icons";
 import { Book3D, BookCover, Pill, SlashAccent } from "@/components/ui";
-import { classes, findBook, streams } from "@/lib/catalog";
+import { classes, findBook, isNcertDecoded, streams } from "@/lib/catalog";
 import { getCatalog } from "@/lib/data";
 
 export const revalidate = 300;
@@ -27,6 +27,15 @@ const paperPerks = [
   { icon: FileText, text: "15 sample papers" },
   { icon: CheckCircle, text: "100% latest CBSE board pattern" },
   { icon: BookOpen, text: "Practice like the real board exam, with solutions" },
+  { icon: Lock, text: "Read anytime in My Purchases" },
+];
+
+const ncertPerks = [
+  { icon: FileText, text: "NCERT turned into short notes" },
+  { icon: CheckCircle, text: "10-year PYQs after every topic" },
+  { icon: BookOpen, text: "PYQs topic-wise and chapter-wise" },
+  { icon: Eye, text: "PYQ heat-map analysis" },
+  { icon: Star, text: "Chapter-wise weightage" },
   { icon: Lock, text: "Read anytime in My Purchases" },
 ];
 
@@ -109,7 +118,7 @@ export default async function BookPage({ params }: Props) {
             {book.description && <p className="mt-5 max-w-xl leading-relaxed text-muted">{book.description}</p>}
 
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-              {(book.kind === "sample-paper" ? paperPerks : perks).map(({ icon: IconC, text }) => (
+              {(isNcertDecoded(book) ? ncertPerks : book.kind === "sample-paper" ? paperPerks : perks).map(({ icon: IconC, text }) => (
                 <li key={text} className="flex items-center gap-2.5 text-sm text-muted">
                   <IconC className="h-5 w-5 shrink-0 text-brand" />
                   {text}

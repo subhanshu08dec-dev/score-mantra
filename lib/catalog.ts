@@ -66,6 +66,9 @@ export const inStreamGroup = (b: Book, g: StreamGroup): boolean => {
 };
 
 const note = (b: Omit<Book, "kind" | "dummy">): Book => ({ ...b, kind: "notes", dummy: true });
+export const NCERT_COMBO_SLUG = "ncert-decoded-combo";
+export const NCERT_COMBO_PRICE = 299; // all 4 books
+
 /** NCERT Decoded (Class 12 Science special): shown on its own page, not in the normal book lists. */
 export const isNcertDecoded = (b: Pick<Book, "slug" | "title">) =>
   b.slug.startsWith("ncert-decoded") || /ncert\s*decoded/i.test(b.title);

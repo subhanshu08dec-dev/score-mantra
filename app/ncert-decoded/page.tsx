@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getCatalog } from "@/lib/data";
 import { AddToCartButton } from "@/components/cart";
 import { Book3D } from "@/components/ui";
-import { isBuyable, isNcertDecoded, type Book } from "@/lib/catalog";
+import { NCERT_COMBO_PRICE, NCERT_COMBO_SLUG, isBuyable, isNcertDecoded, type Book } from "@/lib/catalog";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -42,7 +42,14 @@ const findBook = (books: Book[], key: string) => {
 };
 
 export default async function NcertDecodedPage() {
-  const { books } = await getCatalog();
+  const { books, bundles } = await getCatalog();
+  const all = subjects.map((s) => findBook(books, s.key));
+  const allLive = all.every((b) => isBuyable(b));
+  const combo = bundles.find((b) => all.every((x) => x && b.books.includes(x.slug)) && b.books.length === 4);
+  const comboPrice = combo?.price ?? NCERT_COMBO_PRICE;
+  const singlePrice = Math.min(...all.filter((b) => isBuyable(b)).map((b) => b!.price), 129);
+  const fullPrice = allLive ? all.reduce((sum, b) => sum + b!.price, 0) : singlePrice * 4;
+  const saving = Math.max(0, fullPrice - comboPrice);
 
   return (
     <div className="nd-root relative overflow-hidden">
@@ -100,7 +107,8 @@ export default async function NcertDecodedPage() {
 
         <h1 className="mt-8 text-[clamp(2.6rem,11vw,5rem)] font-black leading-[0.95] tracking-tight">
           NCERT
-          <span className="text-shine block" data-text="Decoded">
+          <br />
+          <span className="text-shine" data-text="Decoded">
             Decoded
           </span>
         </h1>
@@ -108,6 +116,45 @@ export default async function NcertDecodedPage() {
           NCERT transformed into short notes, with 10 years of PYQs right after every topic. Understand faster, revise
           smarter, score higher.
         </p>
+      </section>
+
+      {/* PRICING */}
+      <section className="relative mx-auto max-w-4xl px-5 pb-12 sm:px-8">
+        <div className="grid gap-4 sm:grid-cols-5">
+          <div className="flex flex-col justify-center rounded-3xl border border-line bg-surface/80 p-6 text-center shadow-sm sm:col-span-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-muted">Single book</p>
+            <p className="mt-3 text-5xl font-black tracking-tight">
+              ₹{singlePrice}
+            </p>
+            <p className="mt-2 text-sm text-muted">Pick any one subject below</p>
+          </div>
+
+          <div className="relative overflow-hidden rounded-3xl border-2 border-brand bg-gradient-to-br from-brand/20 via-brand/[0.07] to-transparent p-6 text-center shadow-[0_0_44px_-14px_rgba(250,193,14,0.8)] sm:col-span-3">
+            <span className="absolute right-4 top-4 rounded-full bg-brand px-3 py-1 text-[10px] font-black uppercase tracking-wider text-ink">
+              Best value
+            </span>
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-brand">Combo of all 4 books</p>
+            <p className="mt-3 flex items-baseline justify-center gap-3">
+              <span className="text-6xl font-black tracking-tight">₹{comboPrice}</span>
+              {fullPrice > comboPrice && <span className="text-lg text-faint line-through">₹{fullPrice}</span>}
+            </p>
+            <p className="mt-2 text-sm font-semibold">Physics + Chemistry + Biology + Maths</p>
+            {saving > 0 && (
+              <p className="mx-auto mt-3 inline-block rounded-full bg-green-500/15 px-3 py-1 text-xs font-bold text-green-300">
+                You save ₹{saving}
+              </p>
+            )}
+            <div className="mx-auto mt-5 max-w-xs">
+              {allLive && combo ? (
+                <AddToCartButton slug={combo.slug} label="Add Combo to Cart" className="h-12 w-full text-base" />
+              ) : (
+                <span className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-white/10 text-sm font-bold uppercase tracking-wider text-muted">
+                  Coming soon
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* BOOKS */}
