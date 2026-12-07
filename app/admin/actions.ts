@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getCurrentUser, isAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashPasscode } from "@/lib/team";
+import { getManualSales, saveManualSales } from "@/lib/manualSales";
 
 async function guard() {
   if (!(await isAdmin())) throw new Error("Not allowed");
@@ -200,5 +201,37 @@ export async function deleteStudentAccount(userId: string): Promise<{ ok: boolea
     return { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Could not delete the student." };
+  }
+}
+
+/** Add an amount you earned outside the website (for example a cash sale) to Total sales. */
+export async function addManualSale(input: { amount: number; note: string; date: string }): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const admin = await guard();
+    const amount = Math.round(Number(input.amount));
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 10_000_000) return { ok: false, error: "Enter a valid amount." };
+    const d = new Date(input.date);
+    const date = Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+    const list = await getManualSales(admin);
+    list.push({ id: crypto.randomUUID(), amount, note: (input.note || "").trim().slice(0, 100), date });
+    const { error } = await saveManualSales(admin, list);
+    if (error) return { ok: false, error: error.message };
+    revalidatePath("/admin", "layout");
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Could not save." };
+  }
+}
+
+export async function removeManualSale(id: string): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const admin = await guard();
+    const list = (await getManualSales(admin)).filter((x) => x.id !== id);
+    const { error } = await saveManualSales(admin, list);
+    if (error) return { ok: false, error: error.message };
+    revalidatePath("/admin", "layout");
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Could not remove." };
   }
 }

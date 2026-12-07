@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { LiveNow } from "./LiveNow";
+import { ManualSales } from "./ManualSales";
+import { getManualSales } from "@/lib/manualSales";
 import { OrdersTable } from "./OrdersTable";
 import { createAdminClient, hasAdminKey } from "@/lib/supabase/admin";
 
@@ -20,13 +22,16 @@ export default async function AdminOverview() {
       .limit(8),
   ]);
 
+  const manual = await getManualSales(admin);
   const orders = paid ?? [];
-  const total = orders.reduce((s, o) => s + (o.amount as number), 0);
+  const manualTotal = manual.reduce((s, m) => s + m.amount, 0);
+  const total = orders.reduce((s, o) => s + (o.amount as number), 0) + manualTotal;
   const students = new Set(orders.map((o) => o.user_id)).size;
   const since = Date.now() - 30 * 24 * 3600 * 1000;
   const last30 = orders
     .filter((o) => o.paid_at && new Date(o.paid_at as string).getTime() > since)
-    .reduce((s, o) => s + (o.amount as number), 0);
+    .reduce((s, o) => s + (o.amount as number), 0) +
+    manual.filter((m) => new Date(m.date).getTime() > since).reduce((s, m) => s + m.amount, 0);
 
   const stats: { label: string; value: string; href?: string }[] = [
     { label: "Total sales", value: rupees(total) },
@@ -55,6 +60,8 @@ export default async function AdminOverview() {
           ),
         )}
       </div>
+
+      <ManualSales list={manual} />
 
       <div>
         <div className="flex items-center justify-between">
